@@ -1,0 +1,1256 @@
+{
+  "$schema": "./regions.schema.json",
+  "version": 1,
+  "source": "AJG regional sites spreadsheet (Footer Links sheet)",
+  "defaultRegion": "us",
+  "languageFallbacks": {
+    "fr-ch": "fr-be"
+  },
+  "regions": {
+    "uk": {
+      "name": "AJG United Kingdom",
+      "path": "/uk/100/",
+      "defaultLanguage": "en-gb",
+      "closingUrl": "https://www.ajg.com/uk/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/uk/global-privacy-notice/",
+          "labels": {
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "legal-regulatory-information",
+          "url": "https://www.ajg.com/uk/legal-and-regulatory-information/",
+          "labels": {
+            "en": "Legal & Regulatory Information"
+          }
+        },
+        {
+          "id": "modern-slavery",
+          "url": "https://www.ajg.com/uk/about-us/modern-slavery/",
+          "labels": {
+            "en": "Modern Slavery"
+          }
+        }
+      ],
+      "social": {
+        "instagram": "https://www.instagram.com/gallagherglobal/?hl=en",
+        "linkedin": "https://www.linkedin.com/showcase/gallagher-uk/",
+        "x": "https://twitter.com/gallagheruk",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "us": {
+      "name": "AJG United States",
+      "path": "/100/",
+      "defaultLanguage": "en-us",
+      "closingUrl": "https://www.ajg.com/home/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/global-privacy-notice/",
+          "labels": {
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "contact-us",
+          "url": "https://www.ajg.com/contact-us/",
+          "labels": {
+            "en": "Contact Us"
+          }
+        },
+        {
+          "id": "terms-of-use",
+          "url": "https://www.ajg.com/terms-of-use/",
+          "labels": {
+            "en": "Terms of Use"
+          }
+        },
+        {
+          "id": "do-not-sell-or-share-my-personal-information-us-residents",
+          "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.html",
+          "labels": {
+            "en": "Do Not Sell or Share My Personal Information - US Residents"
+          }
+        }
+      ],
+      "social": {
+        "facebook": "https://www.facebook.com/GallagherGlobal/",
+        "instagram": "https://www.instagram.com/gallagherglobal/",
+        "linkedin": "https://www.linkedin.com/company/gallagher-global",
+        "x": "https://twitter.com/GallagherGlobal",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "au": {
+      "name": "AJG Austraila",
+      "path": "/au/100/",
+      "defaultLanguage": "en-au",
+      "closingUrl": "https://www.ajg.com/au/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/au/global-privacy-notice/",
+          "labels": {
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "policies-and-codes",
+          "url": "https://www.ajg.com/au/policies-and-codes/",
+          "labels": {
+            "en": "Policies and Codes"
+          }
+        },
+        {
+          "id": "gallagher-brokerage-legal-and-regulatory-information",
+          "url": "https://www.ajg.com/au/policies-and-codes/gallagher-brokerage-legal-regulatory-information/",
+          "labels": {
+            "en": "Gallagher Brokerage Legal and Regulatory Information"
+          }
+        },
+        {
+          "id": "gallagher-benefit-legal-and-regulatory-information",
+          "url": "https://www.ajg.com/au/policies-and-codes/benefits-legal-regulatory-information/",
+          "labels": {
+            "en": "Gallagher Benefit Legal and Regulatory Information"
+          }
+        },
+        {
+          "id": "investor-relations",
+          "url": "https://investor.ajg.com/",
+          "labels": {
+            "en": "Investor Relations"
+          }
+        },
+        {
+          "id": "stamp-duty-declaration-form",
+          "url": "https://www.ajg.com/au/-/media/files/gallagher/au/nsw-stamp-duty-exemption.pdf",
+          "labels": {
+            "en": "Stamp Duty Declaration Form"
+          }
+        }
+      ],
+      "social": {
+        "facebook": "https://www.facebook.com/Gallagher.AUS",
+        "instagram": "https://www.instagram.com/gallagher_australia/",
+        "linkedin": "https://www.linkedin.com/showcase/arthur-j-gallagher---australia/",
+        "x": "https://twitter.com/Gallagher_AUS",
+        "youtube": "https://www.youtube.com/c/ArthurJGallagherAustralia"
+      }
+    },
+    "ca": {
+      "name": "AJG Canada",
+      "path": "/ca/100/",
+      "defaultLanguage": "en-ca",
+      "closingUrl": "https://www.ajg.com/ca/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/ca/privacy-policy/",
+          "labels": {
+            "en": "Privacy Policy"
+          }
+        },
+        {
+          "id": "terms-of-use",
+          "url": "https://www.ajg.com/ca/terms-of-use/",
+          "labels": {
+            "en": "Terms of Use"
+          }
+        },
+        {
+          "id": "accessibility",
+          "url": "https://www.ajg.com/ca/accessibility/",
+          "labels": {
+            "en": "Accessibility"
+          }
+        },
+        {
+          "id": "broker-disclosure",
+          "url": "https://www.ajg.com/ca/broker-disclosure/",
+          "labels": {
+            "en": "Broker Disclosure"
+          }
+        },
+        {
+          "id": "compliance-notices",
+          "url": "https://www.ajg.com/ca/compliance-notices/",
+          "labels": {
+            "en": "Compliance Notices"
+          }
+        },
+        {
+          "id": "terms-of-business",
+          "url": "https://www.ajg.com/ca/terms-of-business-agreement/",
+          "labels": {
+            "en": "Terms of Business Agreement"
+          }
+        }
+      ],
+      "social": {
+        "instagram": "https://www.instagram.com/gallagher_canada?igsh=MWJsc3Ridzl6OHUzYg==",
+        "linkedin": "https://www.linkedin.com/showcase/gallagher-canada/"
+      }
+    },
+    "ca-fr": {
+      "name": "AJG Canada French",
+      "path": "/ca-fr/100/",
+      "defaultLanguage": "fr-ca",
+      "closingUrl": "https://www.ajg.com/ca-fr/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/ca-fr/privacy-policy/",
+          "labels": {
+            "fr-ca": "Politique de confidentialité",
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "terms-of-use",
+          "url": "https://www.ajg.com/ca-fr/terms-of-use/",
+          "labels": {
+            "fr-ca": "Conditions d'utilisation",
+            "en": "Terms of Use"
+          }
+        },
+        {
+          "id": "accessibility",
+          "url": "https://www.ajg.com/ca-fr/accessibility/",
+          "labels": {
+            "fr-ca": "Politique d'accessibilité",
+            "en": "Accessibility"
+          }
+        },
+        {
+          "id": "broker-disclosure",
+          "url": "https://www.ajg.com/ca-fr/broker-disclosure/",
+          "labels": {
+            "fr-ca": "Divulgation des courtiers",
+            "en": "Broker Disclosure"
+          }
+        },
+        {
+          "id": "compliance-notices",
+          "url": "https://www.ajg.com/ca-fr/compliance-notices/",
+          "labels": {
+            "fr-ca": "Avis de conformité",
+            "en": "Compliance Notices"
+          }
+        },
+        {
+          "id": "terms-of-business",
+          "url": "https://www.ajg.com/ca-fr/terms-of-business-agreement/",
+          "labels": {
+            "fr-ca": "Conditions d'affaires",
+            "en": "Terms of Business"
+          }
+        }
+      ],
+      "social": {
+        "instagram": "https://www.instagram.com/gallagher_canada?igsh=MWJsc3Ridzl6OHUzYg==",
+        "linkedin": "https://www.linkedin.com/showcase/gallagher-canada/"
+      }
+    },
+    "be": {
+      "name": "AJG Belgium",
+      "path": "/be/100/",
+      "defaultLanguage": "en-be",
+      "closingUrl": "https://www.ajg.com/be/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/se-en/eea-privacy-notice/",
+          "labels": {
+            "en": "Privacy Notice"
+          }
+        },
+        {
+          "id": "complaints",
+          "url": "https://www.ajg.com/be/complaints/",
+          "labels": {
+            "en": "Complaints Process"
+          }
+        }
+      ],
+      "social": {
+        "facebook": "https://www.facebook.com/GallagherGlobal/",
+        "instagram": "https://www.instagram.com/gallagherglobal/?no=en",
+        "linkedin": "https://www.linkedin.com/company/gallagher-global",
+        "x": "https://www.twitter.com/GallagherGlobal",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "be-fr": {
+      "name": "AJG Belgium French",
+      "path": "/be-fr/100/",
+      "defaultLanguage": "fr-be",
+      "closingUrl": "https://www.ajg.com/be-fr/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/se-en/eea-privacy-notice/",
+          "labels": {
+            "fr-be": "Politique de confidentialité",
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "complaints",
+          "url": "https://www.ajg.com/be-fr/complaints/",
+          "labels": {
+            "fr-be": "Plaintes",
+            "en": "Complaints"
+          }
+        }
+      ],
+      "social": {
+        "facebook": "https://www.facebook.com/GallagherGlobal/",
+        "instagram": "https://www.instagram.com/gallagherglobal/?no=en",
+        "linkedin": "https://www.linkedin.com/company/gallagher-global",
+        "x": "https://www.twitter.com/GallagherGlobal",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "be-nl": {
+      "name": "AJG Belgium Dutch",
+      "path": "/be-nl/100/",
+      "defaultLanguage": "nl-be",
+      "closingUrl": "https://www.ajg.com/be-nl/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/se-en/eea-privacy-notice/",
+          "labels": {
+            "nl-be": "Privacybeleid",
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "complaints",
+          "url": "https://www.ajg.com/be-nl/complaints/",
+          "labels": {
+            "nl-be": "Klachten",
+            "en": "Complaints"
+          }
+        }
+      ],
+      "social": {
+        "facebook": "https://www.facebook.com/GallagherGlobal/",
+        "instagram": "https://www.instagram.com/gallagherglobal/?no=en",
+        "linkedin": "https://www.linkedin.com/company/gallagher-global",
+        "x": "https://www.twitter.com/GallagherGlobal",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "br": {
+      "name": "AJG Brazil",
+      "path": "/br/100/",
+      "defaultLanguage": "pt-br",
+      "closingUrl": "https://www.ajg.com/br/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/br/politica-privacidade-da-gallagher/",
+          "labels": {
+            "pt-br": "Aviso de Privacidade",
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "toba",
+          "url": "https://www.ajg.com/br/-/media/files/gallagher/br/2025/gallagher-brasil-termo-de-acordo-comercial.pdf",
+          "labels": {
+            "pt-br": "TOBA",
+            "en": "TOBA"
+          }
+        },
+        {
+          "id": "toba-sme",
+          "url": "https://www.ajg.com/br/-/media/files/gallagher/br/2025/gallagher-brasil-termo-de-acordo-comercial-sme.pdf",
+          "labels": {
+            "pt-br": "TOBA SME",
+            "en": "TOBA SME"
+          }
+        }
+      ],
+      "social": {
+        "instagram": "https://www.instagram.com/gallagherbrasil_seguros/?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw%3D%3D#",
+        "linkedin": "https://www.linkedin.com/showcase/gallagher-brasil/?viewAsMember=true",
+        "youtube": "https://youtube.com/playlist?list=PLOvx4ui51lOBN34FiD3uZjO-Tts1UthaZ&si=trAVw0bkymwDS_7l"
+      }
+    },
+    "caribbean-islands": {
+      "name": "AJG Caribbean Islands",
+      "path": "/caribbean-islands/100/",
+      "defaultLanguage": "en-gb",
+      "closingUrl": "https://www.ajg.com/caribbean-islands/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/caribbean-islands/global-privacy-notice/",
+          "labels": {
+            "en": "Privacy Notice"
+          }
+        },
+        {
+          "id": "contact-us",
+          "url": "https://www.ajg.com/caribbean-islands/contact-us/",
+          "labels": {
+            "en": "Contact Us"
+          }
+        },
+        {
+          "id": "terms-of-use",
+          "url": "https://www.ajg.com/caribbean-islands/terms-of-use/",
+          "labels": {
+            "en": "Terms of Use"
+          }
+        },
+        {
+          "id": "complaints",
+          "url": "https://www.ajg.com/caribbean-islands/complaints-handling-policy/",
+          "labels": {
+            "en": "Complaints Handling Policy"
+          }
+        },
+        {
+          "id": "compensation-disclosure",
+          "url": "https://www.ajg.com/caribbean-islands/compensation-disclosure/",
+          "labels": {
+            "en": "Compensation Disclosure"
+          }
+        },
+        {
+          "id": "gallagher-step-request-form",
+          "url": "https://www.ajg.com/gallagher-step/form/",
+          "labels": {
+            "en": "Gallagher STEP Request Form"
+          }
+        }
+      ],
+      "social": {
+        "facebook": "https://www.facebook.com/GallagherGlobal/",
+        "instagram": "https://www.instagram.com/gallagherglobal/",
+        "linkedin": "https://www.linkedin.com/showcase/79387036/admin/feed/posts/",
+        "x": "https://twitter.com/GallagherGlobal",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "cl": {
+      "name": "AJG Chile",
+      "path": "/cl/100/",
+      "defaultLanguage": "es-cl",
+      "closingUrl": "https://www.ajg.com/cl/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/cl/politica-de-privacidad-global/",
+          "labels": {
+            "es-cl": "Política de Privacidad",
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "cumplimiento-y-responsabilidad-corporativa",
+          "url": "https://www.ajg.com/cl/politica-de-privacidad-global/cumplimiento-y-responsabilidad-corporativa/",
+          "labels": {
+            "es-cl": "Cumplimiento y responsabilidad corporativa",
+            "en": "Cumplimiento y responsabilidad corporativa"
+          }
+        }
+      ],
+      "social": {}
+    },
+    "co": {
+      "name": "AJG Colombia",
+      "path": "/co/100/",
+      "defaultLanguage": "es-co",
+      "closingUrl": "https://www.ajg.com/co/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/co/politica-privacidad-global/",
+          "labels": {
+            "es-co": "Aviso de Privacidad",
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "legal-regulatory-information",
+          "url": "https://www.ajg.com/co/informacion-regulatoria/",
+          "labels": {
+            "es-co": "Información reglamentaria",
+            "en": "Legal & Regulatory Information"
+          }
+        },
+        {
+          "id": "terms-of-use",
+          "url": "https://www.ajg.com/us/terms-of-use/",
+          "labels": {
+            "es-co": "Términos de uso (en inglés)",
+            "en": "Terms of Use"
+          }
+        },
+        {
+          "id": "defensor-del-consumidor-financiero",
+          "url": "https://www.ajg.com/co/-/media/files/gallagher/co/defensor-del-consumidor-financiero.pdf",
+          "labels": {
+            "es-co": "Defensor del Consumidor Financiero",
+            "en": "Defensor del Consumidor Financiero"
+          }
+        }
+      ],
+      "social": {}
+    },
+    "ae": {
+      "name": "AJG Dubai",
+      "path": "/ae/100/",
+      "defaultLanguage": "en-ae",
+      "closingUrl": "https://www.ajg.com/ae/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/ae/global-privacy-notice/",
+          "labels": {
+            "en": "Global Privacy Notice"
+          }
+        }
+      ],
+      "social": {
+        "facebook": "https://www.facebook.com/GallagherGlobal/",
+        "instagram": "https://www.instagram.com/gallagherglobal/",
+        "linkedin": "https://www.linkedin.com/company/gallagher-global",
+        "x": "https://twitter.com/GallagherGlobal",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "gallagherre": {
+      "name": "AJG GallagherRe",
+      "path": "/gallagherre/100/",
+      "defaultLanguage": "en-gb",
+      "closingUrl": "https://www.ajg.com/gallagherre/",
+      "footer": [
+        {
+          "id": "modern-slavery",
+          "url": "https://www.ajg.com/uk/about-us/modern-slavery/",
+          "labels": {
+            "en": "Modern Slavery"
+          }
+        },
+        {
+          "id": "do-not-sell-or-share-my-personal-information-us-residents",
+          "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.html",
+          "labels": {
+            "en": "Do Not Sell or Share My Personal Information - US Residents"
+          }
+        },
+        {
+          "id": "gallagher-securities-global-privacy-notice",
+          "url": "https://www.ajg.com/gallagherre/gallagher-securities-global-privacy-notice/",
+          "labels": {
+            "en": "Gallagher Securities Global Privacy Notice"
+          }
+        },
+        {
+          "id": "oneplace-login",
+          "url": "https://auth.willistowerswatson.com/auth.willistowerswatson.com/oauth2/v2.0/authorize?p=b2c_1a_hcb_oneplace_signuporsignin&client_id=8703959d-87ab-4d81-ac81-d3eadbead636&redirect_uri=https%3a%2f%2foneplacelogin.willistowerswatson.com%2f&response_mode=form_post&response_type=id_token&scope=openid+offline_access&state=OpenIdConnect.AuthenticationProperties%3dnK1WFIKCGy7AwMrgHkGepDSgMEJEoh5QJRTNYLhQFXpqmAoM3jvs1rVlhKn_BYEjFzO1D-bMX548g_6S6uhIHPfuaNZPUjn5wua2XRHBx1oVkHLYbuvBFW9QulOOwW6dS1FTdFJo3vKx0NVqaRGW0SsIuqrxPE_FF5hem0qlOEbbwN6q4hWemXFwfO_wa_8pO5y5qgYXivJ7lNJZpEv6nAqre9tW8-o74QeClVQmQOwb1w2_fYTPmmHDU1ak5TXHqgbcptccVzyi2LmLvSi7XUbaZzM_XbjzP-MyO7OgXeIrlr_SapmBozvP3n8a4CnDTTE0al_ExA8e7xHtdcALuQAjcerMefFBlxnw9mz4b1xa0GGYVk9_zfHB3BDIv_zpQn20OyWo5uGe6O0FE5CJZ1EePRTvzmE2-6gPNGX0oswbWa7HOT24LIIZi8ZlJ2bDsDKtXcc5sUda_CALmtwrYkQBNyqJDWzvc0-BWpv6GpsG_t4Y4NQEU6p69xW1SheQIoqIEWa0ksofpqp4HTxd9RTBDfFR-FIFlz_snlo6kqc2ix3ERvgeH6w8OhU3ycWQwIIPsTJ4beGfZ0EMDrftAA&nonce=637738091882837212.MGZiMDhkY2UtNzQwOS00MTQ0LWE2YjgtODhmZTk0ZTk2OWUxNWE3ZmJhNmMtMjkzZi00YjkxLWJhM2ItNDU2MWVhMWI5NmJh&isFederated=False&gn=OPL&suite=opl&app=opl&client=opl",
+          "labels": {
+            "en": "OnePlace Login"
+          }
+        }
+      ],
+      "social": {
+        "linkedin": "https://www.linkedin.com/company/gallagher-re/",
+        "x": "https://twitter.com/GallagherRe_"
+      }
+    },
+    "gg": {
+      "name": "AJG Guernsey",
+      "path": "/gg/100/",
+      "defaultLanguage": "en-gg",
+      "closingUrl": "https://www.ajg.com/gg/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/gg/global-privacy-notice/",
+          "labels": {
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "terms-of-business",
+          "url": "https://www.ajg.com/gg/-/media/files/gallagher/guernsey/rossborough-terms-of-business.pdf",
+          "labels": {
+            "en": "Terms of Business"
+          }
+        },
+        {
+          "id": "complaints",
+          "url": "https://www.ajg.com/gg/complaints-information/",
+          "labels": {
+            "en": "Complaints Information"
+          }
+        }
+      ],
+      "social": {
+        "instagram": "https://www.instagram.com/gallagherglobal/?hl=en",
+        "linkedin": "https://www.linkedin.com/showcase/gallagher-uk/",
+        "x": "https://twitter.com/gallagheruk",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "in": {
+      "name": "AJG India",
+      "path": "/in/100/",
+      "defaultLanguage": "en-in",
+      "closingUrl": "https://www.ajg.com/in/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/in/global-privacy-notice/",
+          "labels": {
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "code-of-conduct",
+          "url": "https://www.ajg.com/in/-/media/files/gallagher/in/insurance-broker-code-of-conduct-for-india.pdf",
+          "labels": {
+            "en": "Code of Conduct"
+          }
+        },
+        {
+          "id": "email-disclaimer",
+          "url": "https://www.ajg.com/in/email-disclaimer/",
+          "labels": {
+            "en": "Email Disclaimer"
+          }
+        },
+        {
+          "id": "notices",
+          "url": "https://www.ajg.com/in/-/media/files/gallagher/in/notice-of-25th-agm.pdf",
+          "labels": {
+            "en": "Notices"
+          }
+        }
+      ],
+      "social": {
+        "facebook": "https://www.facebook.com/GallagherGlobal/",
+        "instagram": "https://www.instagram.com/gallagherglobal/",
+        "linkedin": "https://www.linkedin.com/company/gallagher-global",
+        "x": "https://twitter.com/GallagherGlobal",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "im": {
+      "name": "AJG Isle of Man",
+      "path": "/im/100/",
+      "defaultLanguage": "en-im",
+      "closingUrl": "https://www.ajg.com/im/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/im/global-privacy-notice/",
+          "labels": {
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "terms-of-business",
+          "url": "https://www.ajg.com/im/-/media/files/gallagher/isle-of-man/rossborough-terms-of-business.pdf",
+          "labels": {
+            "en": "Terms of Business"
+          }
+        },
+        {
+          "id": "complaints",
+          "url": "https://www.ajg.com/im/complaints-information/",
+          "labels": {
+            "en": "Complaints Information"
+          }
+        }
+      ],
+      "social": {
+        "instagram": "https://www.instagram.com/gallagherglobal/?hl=en",
+        "linkedin": "https://www.linkedin.com/showcase/gallagher-uk/",
+        "x": "https://twitter.com/gallagheruk",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "je": {
+      "name": "AJG Jersey",
+      "path": "/je/100/",
+      "defaultLanguage": "en-je",
+      "closingUrl": "https://www.ajg.com/je/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/je/global-privacy-notice/",
+          "labels": {
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "terms-of-business",
+          "url": "https://www.ajg.com/je/-/media/files/gallagher/je/rossborough-terms-of-business.pdf",
+          "labels": {
+            "en": "Terms of Business"
+          }
+        },
+        {
+          "id": "complaints",
+          "url": "https://www.ajg.com/je/complaints-information/",
+          "labels": {
+            "en": "Complaints Information"
+          }
+        }
+      ],
+      "social": {
+        "instagram": "https://www.instagram.com/gallagherglobal/?hl=en",
+        "linkedin": "https://www.linkedin.com/showcase/gallagher-uk/",
+        "x": "https://twitter.com/gallagheruk",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "mt": {
+      "name": "AJG Malta",
+      "path": "/mt/100/",
+      "defaultLanguage": "en-mt",
+      "closingUrl": "https://www.ajg.com/mt/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/mt/global-privacy-notice/",
+          "labels": {
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "terms-of-use",
+          "url": "https://www.ajg.com/mt/terms-of-use/",
+          "labels": {
+            "en": "Terms of Use"
+          }
+        },
+        {
+          "id": "terms-of-business",
+          "url": "https://www.ajg.com/mt/terms-of-business/",
+          "labels": {
+            "en": "Terms of Business"
+          }
+        }
+      ],
+      "social": {
+        "facebook": "https://www.facebook.com/GallagherGlobal/",
+        "instagram": "https://www.instagram.com/gallagherglobal/",
+        "linkedin": "https://www.linkedin.com/company/gallagher-global",
+        "x": "https://twitter.com/GallagherGlobal",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "no": {
+      "name": "AJG Norway",
+      "path": "/no/100/",
+      "defaultLanguage": "en-no",
+      "closingUrl": "https://www.ajg.com/no/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/no/global-privacy-notice/",
+          "labels": {
+            "en": "Global Privacy Notice"
+          }
+        }
+      ],
+      "social": {
+        "facebook": "https://www.facebook.com/GallagherGlobal/",
+        "instagram": "https://www.instagram.com/gallagherglobal/?no=en",
+        "linkedin": "https://www.linkedin.com/company/gallagher-global",
+        "x": "https://www.twitter.com/GallagherGlobal",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "pe": {
+      "name": "AJG Peru",
+      "path": "/pe/100/",
+      "defaultLanguage": "es-pe",
+      "closingUrl": "https://www.ajg.com/pe/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/pe/global-privacy-notice/",
+          "labels": {
+            "es-pe": "Política de Privacidad",
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "terms-of-use",
+          "url": "https://www.ajg.com/pe/terms-of-use/",
+          "labels": {
+            "es-pe": "Condiciones de Uso",
+            "en": "Terms of Use"
+          }
+        },
+        {
+          "id": "complaints",
+          "url": "https://www.ajg.com/pe/insurance-complaints/",
+          "labels": {
+            "es-pe": "Reclamos",
+            "en": "Complaints"
+          }
+        },
+        {
+          "id": "codigo-de-conducta-de-apecose",
+          "url": "https://www.ajg.com/pe/-/media/files/gallagher/pe/codigo-de-conducta-de-apecose.pdf",
+          "labels": {
+            "es-pe": "Código de Conducta de APECOSE",
+            "en": "Código de Conducta de APECOSE"
+          }
+        },
+        {
+          "id": "legal-information",
+          "url": "https://www.ajg.com/pe/legal-information/",
+          "labels": {
+            "es-pe": "Información Legal",
+            "en": "Legal Information"
+          }
+        },
+        {
+          "id": "politica-de-prevencion-de-delitos",
+          "url": "https://www.ajg.com/pe/-/media/files/gallagher/pe/politica-de-prevencion-de-delitos.pdf",
+          "labels": {
+            "es-pe": "Política de Prevención de Delitos",
+            "en": "Política de Prevención de Delitos"
+          }
+        },
+        {
+          "id": "politica-de-proteccion-de-datos-personales",
+          "url": "https://www.ajg.com/pe/-/media/files/gallagher/pe/poltica-de-proteccion-de-datos-personales-seguros-jul-2023.pdf",
+          "labels": {
+            "es-pe": "Política de Protección de Datos Personales",
+            "en": "Política de Protección de Datos Personales"
+          }
+        },
+        {
+          "id": "reaseguros-politica-de-proteccion-de-datos-personales",
+          "url": "https://www.ajg.com/pe/-/media/files/gallagher/pe/poltica-de-proteccion-de-datos-personales-reaseguros-jul-2023.pdf",
+          "labels": {
+            "es-pe": "Reaseguros Política de Protección de Datos Personales",
+            "en": "Reaseguros Política de Protección de Datos Personales"
+          }
+        },
+        {
+          "id": "toba-retail",
+          "url": "https://www.ajg.com/pe/-/media/files/gallagher/pe/2026/gallagher-peru-terminos-y-condiciones.pdf",
+          "labels": {
+            "es-pe": "TOBA Retail",
+            "en": "TOBA Retail"
+          }
+        },
+        {
+          "id": "toba-re",
+          "url": "https://www.ajg.com/pe/-/media/files/gallagher/pe/toba-re-2026.pdf",
+          "labels": {
+            "es-pe": "TOBA Re",
+            "en": "TOBA Re"
+          }
+        }
+      ],
+      "social": {
+        "linkedin": "https://www.linkedin.com/company/gallagher-jao/about/"
+      }
+    },
+    "ph": {
+      "name": "AJG Phipipnes",
+      "path": "/ph/100/",
+      "defaultLanguage": "en-ph",
+      "closingUrl": "https://www.ajg.com/ph/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/ph/privacy-notice/",
+          "labels": {
+            "en": "Gallagher Global Privacy Notice"
+          }
+        },
+        {
+          "id": "legal-regulatory-information",
+          "url": "https://www.ajg.com/ph/legal-regulatory-information/",
+          "labels": {
+            "en": "Legal and Regulatory Information"
+          }
+        },
+        {
+          "id": "make-a-payment",
+          "url": "https://www.ajg.com/ph/make-a-payment/",
+          "labels": {
+            "en": "Make a Payment"
+          }
+        }
+      ],
+      "social": {}
+    },
+    "sg": {
+      "name": "AJG Singapore",
+      "path": "/sg/100/",
+      "defaultLanguage": "en-sg",
+      "closingUrl": "https://www.ajg.com/sg/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/sg/global-privacy-notice/",
+          "labels": {
+            "en": "Global Privacy Policy"
+          }
+        },
+        {
+          "id": "terms-of-use",
+          "url": "https://www.ajg.com/sg/terms-of-use/",
+          "labels": {
+            "en": "Terms of Use"
+          }
+        },
+        {
+          "id": "legal-information",
+          "url": "https://www.ajg.com/sg/legal-information/",
+          "labels": {
+            "en": "Legal Information"
+          }
+        }
+      ],
+      "social": {}
+    },
+    "gallagher-specialty": {
+      "name": "AJG Specialty",
+      "path": "/gallagher-specialty/100/",
+      "defaultLanguage": "en-gb",
+      "closingUrl": "https://www.ajg.com/gallagher-specialty/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/uk/global-privacy-notice/",
+          "labels": {
+            "en": "Global Privacy Policy"
+          }
+        },
+        {
+          "id": "modern-slavery",
+          "url": "https://www.ajg.com/gallagher-specialty/modern-slavery/",
+          "labels": {
+            "en": "Modern Slavery"
+          }
+        },
+        {
+          "id": "do-not-sell-or-share-my-personal-information-us-residents",
+          "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.js",
+          "labels": {
+            "en": "Do Not Sell or Share My Personal Information - US Residents"
+          }
+        },
+        {
+          "id": "terms-of-business",
+          "url": "https://www.ajg.com/uk/legal-and-regulatory-information/",
+          "labels": {
+            "en": "Terms of Business"
+          }
+        }
+      ],
+      "social": {
+        "linkedin": "https://www.linkedin.com/showcase/gallagher-specialty/about/?viewAsMember=true"
+      }
+    },
+    "se": {
+      "name": "AJG Sweden",
+      "path": "/se/100/",
+      "defaultLanguage": "sv-se",
+      "closingUrl": "https://www.ajg.com/se/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/se/integritetspolicy/",
+          "labels": {
+            "sv-se": "Global integritetspolicy",
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "general-terms-and-conditions",
+          "url": "https://www.ajg.com/se/allmanna-leveransvillkor/",
+          "labels": {
+            "sv-se": "Allmänna leveransvillkor",
+            "en": "General Terms and Conditions"
+          }
+        }
+      ],
+      "social": {
+        "instagram": "https://www.instagram.com/gallagherglobal/?no=en",
+        "linkedin": "https://www.linkedin.com/showcase/gallagher-sweden/",
+        "x": "https://www.twitter.com/GallagherGlobal",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "se-en": {
+      "name": "AJG Sweden English",
+      "path": "/se-en/100/",
+      "defaultLanguage": "en-se",
+      "closingUrl": "https://www.ajg.com/se-en/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/se-en/integritetspolicy/",
+          "labels": {
+            "en": "Privacy Policy"
+          }
+        },
+        {
+          "id": "eea-privacy-notice",
+          "url": "https://www.ajg.com/se-en/eea-privacy-notice/",
+          "labels": {
+            "en": "EEA Privacy Notice"
+          }
+        }
+      ],
+      "social": {
+        "instagram": "https://www.instagram.com/gallagherglobal/?no=en",
+        "linkedin": "https://www.linkedin.com/showcase/gallagher-sweden/",
+        "x": "https://www.twitter.com/GallagherGlobal",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "se-fi": {
+      "name": "AJG Sweden Finnish",
+      "path": "/se-fi/100/",
+      "defaultLanguage": "fi-se",
+      "closingUrl": "https://www.ajg.com/se-fi/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/se-fi/integritetspolicy/",
+          "labels": {
+            "fi-se": "Tietosuojaseloste",
+            "en": "Global Privacy Notice"
+          }
+        }
+      ],
+      "social": {
+        "instagram": "https://www.instagram.com/gallagherglobal/?no=en",
+        "linkedin": "https://www.linkedin.com/showcase/gallagher-sweden/",
+        "x": "https://www.twitter.com/GallagherGlobal",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "ch": {
+      "name": "AJG Switzerland",
+      "path": "/ch/100/",
+      "defaultLanguage": "en-ch",
+      "closingUrl": "https://www.ajg.com/ch/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/ch/global-privacy-notice/",
+          "labels": {
+            "en": "Privacy Notice"
+          }
+        },
+        {
+          "id": "legal-disclosure",
+          "url": "https://www.ajg.com/ch/legal-disclosure/",
+          "labels": {
+            "en": "Legal Disclosure"
+          }
+        },
+        {
+          "id": "article-45",
+          "url": "https://www.ajg.com/ch/article-45/",
+          "labels": {
+            "en": "Article 45"
+          }
+        }
+      ],
+      "social": {
+        "facebook": "https://www.facebook.com/GallagherGlobal/",
+        "instagram": "https://www.instagram.com/gallagherglobal/",
+        "linkedin": "https://www.linkedin.com/company/gallagher-global",
+        "x": "https://twitter.com/GallagherGlobal",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "ch-fr": {
+      "name": "AJG Switzerland French",
+      "path": "/ch-fr/100/",
+      "defaultLanguage": "fr-ch",
+      "closingUrl": "https://www.ajg.com/ch-fr/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/ch-fr/global-privacy-notice/",
+          "labels": {
+            "fr-ch": "Politique de confidentialité",
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "legal-disclosure",
+          "url": "https://www.ajg.com/ch-fr/legal-disclosure/",
+          "labels": {
+            "fr-ch": "Legal Disclosure",
+            "en": "Legal Disclosure"
+          }
+        },
+        {
+          "id": "article-45",
+          "url": "https://www.ajg.com/ch-fr/article-45/",
+          "labels": {
+            "fr-ch": "Article 45",
+            "en": "Article 45"
+          }
+        }
+      ],
+      "social": {
+        "facebook": "https://www.facebook.com/GallagherGlobal/",
+        "instagram": "https://www.instagram.com/gallagherglobal/",
+        "linkedin": "https://www.linkedin.com/company/gallagher-global",
+        "x": "https://twitter.com/GallagherGlobal",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "ch-de": {
+      "name": "AJG Switzerland German",
+      "path": "/ch-de/100/",
+      "defaultLanguage": "de-ch",
+      "closingUrl": "https://www.ajg.com/ch-de/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/ch-de/global-privacy-notice/",
+          "labels": {
+            "de-ch": "Datenschutzmitteilung",
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "legal-disclosure",
+          "url": "https://www.ajg.com/ch-de/legal-disclosure/",
+          "labels": {
+            "de-ch": "Legal Disclosure",
+            "en": "Legal Disclosure"
+          }
+        },
+        {
+          "id": "article-45",
+          "url": "https://www.ajg.com/ch-de/article-45/",
+          "labels": {
+            "de-ch": "Article 45",
+            "en": "Article 45"
+          }
+        }
+      ],
+      "social": {
+        "facebook": "https://www.facebook.com/GallagherGlobal/",
+        "instagram": "https://www.instagram.com/gallagherglobal/",
+        "linkedin": "https://www.linkedin.com/company/gallagher-global",
+        "x": "https://twitter.com/GallagherGlobal",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "tw": {
+      "name": "AJG Taiwan",
+      "path": "/tw/100/",
+      "defaultLanguage": "zh-tw",
+      "closingUrl": "https://www.ajg.com/tw/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/tw/global-privacy-notice/",
+          "labels": {
+            "zh-tw": "安睿嘉爾全球隱私通知",
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
+          "id": "contact-us",
+          "url": "https://www.ajg.com/tw/contact-us/",
+          "labels": {
+            "zh-tw": "聯絡我們",
+            "en": "Contact Us"
+          }
+        },
+        {
+          "id": "legal-information",
+          "url": "https://www.ajg.com/tw/legal-information/",
+          "labels": {
+            "zh-tw": "Legal Information",
+            "en": "Legal Information"
+          }
+        },
+        {
+          "id": "locations",
+          "url": "https://www.ajg.com/tw/locations/",
+          "labels": {
+            "zh-tw": "辦公室據點",
+            "en": "Locations"
+          }
+        }
+      ],
+      "social": {}
+    },
+    "tr": {
+      "name": "AJG Turkey",
+      "path": "/tr/100/",
+      "defaultLanguage": "tr-tr",
+      "closingUrl": "https://www.ajg.com/tr/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/tr/global-privacy-notice/",
+          "labels": {
+            "tr-tr": "Gizlilik Bildirimi",
+            "en": "Global Privacy Notice"
+          }
+        }
+      ],
+      "social": {
+        "facebook": "https://www.facebook.com/GallagherGlobal/",
+        "instagram": "https://www.instagram.com/gallagherglobal/?tr=en",
+        "linkedin": "https://www.linkedin.com/company/gallagher-global",
+        "x": "https://www.twitter.com/GallagherGlobal",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    },
+    "tr-en": {
+      "name": "AJG Turkey English",
+      "path": "/tr-en/100/",
+      "defaultLanguage": "en-tr",
+      "closingUrl": "https://www.ajg.com/tr-en/",
+      "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/tr-en/global-privacy-notice/",
+          "labels": {
+            "en": "Privacy Notice"
+          }
+        },
+        {
+          "id": "enlightenment-text",
+          "url": "https://www.ajg.com/tr-en/enlightenment-text/",
+          "labels": {
+            "en": "Enlightenment Text"
+          }
+        }
+      ],
+      "social": {
+        "facebook": "https://www.facebook.com/GallagherGlobal/",
+        "instagram": "https://www.instagram.com/gallagherglobal/?tr=en",
+        "linkedin": "https://www.linkedin.com/company/gallagher-global",
+        "x": "https://www.twitter.com/GallagherGlobal",
+        "youtube": "https://www.youtube.com/GallagherGlobal"
+      }
+    }
+  }
+}

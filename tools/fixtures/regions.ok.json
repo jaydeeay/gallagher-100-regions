@@ -1,0 +1,47 @@
+{
+  "defaultRegion": "us",
+  "languageFallbacks": {
+    "fr-ch": "fr-be"
+  },
+  "regions": {
+    "us": {
+      "path": "/100/",
+      "defaultLanguage": "en-us",
+      "closingUrl": "https://www.ajg.com/home/",
+      "footer": [
+        {
+          "id": "terms",
+          "url": "https://www.ajg.com/terms-of-use/",
+          "labels": {
+            "en": "Terms of Use"
+          }
+        }
+      ],
+      "social": {}
+    },
+    "co": {
+      "path": "/co/100/",
+      "defaultLanguage": "es-co",
+      "closingUrl": "https://www.ajg.com/co/",
+      "footer": [
+        {
+          "id": "cookies",
+          "type": "sitecore-handled",
+          "labels": {
+            "es-co": "Política de cookies",
+            "en": "Cookie Policy"
+          }
+        },
+        {
+          "id": "privacy",
+          "url": "https://www.ajg.com/co/politica-privacidad-global/",
+          "labels": {
+            "es-co": "Aviso de Privacidad",
+            "en": "Privacy Notice"
+          }
+        }
+      ],
+      "social": {}
+    }
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "translations.schema.json",
+  "title": "100 Years of Gallagher - translations per language",
+  "description": "Texts per language. 'en' is not included: it is the Ceros base content. Regional variants (es-pe, fr-ch...) can be added with the same locators.",
+  "type": "object",
+  "required": [
+    "fr-ca",
+    "fr-be",
+    "nl",
+    "es",
+    "tr",
+    "de",
+    "sv",
+    "pt",
+    "zh",
+    "fi"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "fr-ca": {
+      "$ref": "#/$defs/langBlock"
+    },
+    "fr-be": {
+      "$ref": "#/$defs/langBlock"
+    },
+    "nl": {
+      "$ref": "#/$defs/langBlock"
+    },
+    "es": {
+      "$ref": "#/$defs/langBlock"
+    },
+    "tr": {
+      "$ref": "#/$defs/langBlock"
+    },
+    "de": {
+      "$ref": "#/$defs/langBlock"
+    },
+    "sv": {
+      "$ref": "#/$defs/langBlock"
+    },
+    "pt": {
+      "$ref": "#/$defs/langBlock"
+    },
+    "zh": {
+      "$ref": "#/$defs/langBlock"
+    },
+    "fi": {
+      "$ref": "#/$defs/langBlock"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "plain": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(.|\\n)*\\S$|^\\S$"
+    },
+    "rich": {
+      "type": "object",
+      "required": [
+        "text",
+        "bold"
+      ],
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/plain"
+        },
+        "bold": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "value": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/plain"
+        },
+        {
+          "$ref": "#/$defs/rich"
+        }
+      ]
+    },
+    "valueOrEmpty": {
+      "description": "\"\" = hide the element in Ceros (the script hides it, it does not skip it).",
+      "oneOf": [
+        {
+          "const": ""
+        },
+        {
+          "$ref": "#/$defs/value"
+        }
+      ]
+    },
+    "langBlock": {
+      "type": "object",
+      "required": [
+        "hero-heading-1",
+        "hero-heading-2",
+        "hero-heading-3",
+        "intro-heading",
+        "intro-body-1",
+        "intro-body-2",
+        "intro-body-3",
+        "timeline-heading",
+        "timeline-body",
+        "timeline-1927",
+        "timeline-1928",
+        "storybook-heading",
+        "storybook-body-1",
+        "storybook-body-2",
+        "storybook-button",
+        "pillars-title-1",
+        "pillars-title-2",
+        "pillars-title-3",
+        "pillars-body-1",
+        "pillars-body-2",
+        "pillars-body-3",
+        "closing-heading",
+        "closing-body",
+        "closing-body-2",
+        "closing-button"
+      ],
+      "properties": {
+        "hero-heading-1": {
+          "$ref": "#/$defs/value"
+        },
+        "hero-heading-2": {
+          "$ref": "#/$defs/valueOrEmpty"
+        },
+        "hero-heading-3": {
+          "$ref": "#/$defs/valueOrEmpty"
+        },
+        "intro-heading": {
+          "$ref": "#/$defs/value"
+        },
+        "intro-body-1": {
+          "$ref": "#/$defs/value"
+        },
+        "intro-body-2": {
+          "$ref": "#/$defs/value"
+        },
+        "intro-body-3": {
+          "$ref": "#/$defs/value"
+        },
+        "timeline-heading": {
+          "$ref": "#/$defs/value"
+        },
+        "timeline-body": {
+          "$ref": "#/$defs/value"
+        },
+        "timeline-1927": {
+          "$ref": "#/$defs/valueOrEmpty"
+        },
+        "timeline-1928": {
+          "$ref": "#/$defs/valueOrEmpty"
+        },
+        "storybook-heading": {
+          "$ref": "#/$defs/value"
+        },
+        "storybook-body-1": {
+          "$ref": "#/$defs/value"
+        },
+        "storybook-body-2": {
+          "$ref": "#/$defs/value"
+        },
+        "storybook-button": {
+          "$ref": "#/$defs/plain"
+        },
+        "pillars-title-1": {
+          "$ref": "#/$defs/value"
+        },
+        "pillars-title-2": {
+          "$ref": "#/$defs/value"
+        },
+        "pillars-title-3": {
+          "$ref": "#/$defs/value"
+        },
+        "pillars-body-1": {
+          "$ref": "#/$defs/value"
+        },
+        "pillars-body-2": {
+          "$ref": "#/$defs/value"
+        },
+        "pillars-body-3": {
+          "$ref": "#/$defs/value"
+        },
+        "closing-heading": {
+          "$ref": "#/$defs/value"
+        },
+        "closing-body": {
+          "$ref": "#/$defs/value"
+        },
+        "closing-body-2": {
+          "$ref": "#/$defs/value"
+        },
+        "closing-button": {
+          "$ref": "#/$defs/plain"
+        },
+        "language-label": {
+          "type": "string",
+          "deprecated": true,
+          "description": "Ignored: the script uses its internal table."
+        },
+        "language-label-mobile": {
+          "type": "string",
+          "deprecated": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^[a-z]{2}-[a-z]{2}$": {
+      "$ref": "#/$defs/langBlock"
+    }
+  }
+}

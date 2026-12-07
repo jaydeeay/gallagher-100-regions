@@ -1,0 +1,147 @@
+{
+  "defaultRegion": "xx",
+  "regions": {
+    "co": {
+      "path": "/co/100/",
+      "defaultLanguage": "es-co",
+      "closingUrl": "https://stageaz.ajg.com/co/",
+      "footer": [
+        {
+          "id": "cookies",
+          "url": "",
+          "labels": {
+            "es-co": "Politica de Cookies",
+            "en": "Cookie Policy"
+          }
+        },
+        {
+          "id": "contact",
+          "url": "https://stageaz.ajg.com/global-privacy-notice/",
+          "labels": {
+            "es-co": "Contacto",
+            "en": "Contact"
+          }
+        },
+        {
+          "id": "terms",
+          "url": "https://www.ajg.com/terms-of-use/",
+          "labels": {
+            "en": "Terms"
+          }
+        },
+        {
+          "id": "terms",
+          "url": "https://www.ajg.com/x/",
+          "labels": {
+            "es-co": "X",
+            "en": "X"
+          }
+        }
+      ],
+      "social": {
+        "tiktok": "https://t.com/"
+      }
+    },
+    "pe": {
+      "path": "/pe/100/",
+      "defaultLanguage": "es-pe",
+      "closingUrl": "https://www.ajg.com/pe/",
+      "footer": [
+        {
+          "id": "l0",
+          "url": "https://www.ajg.com/pe/0/",
+          "labels": {
+            "es-pe": "L0",
+            "en": "L0"
+          }
+        },
+        {
+          "id": "l1",
+          "url": "https://www.ajg.com/pe/1/",
+          "labels": {
+            "es-pe": "L1",
+            "en": "L1"
+          }
+        },
+        {
+          "id": "l2",
+          "url": "https://www.ajg.com/pe/2/",
+          "labels": {
+            "es-pe": "L2",
+            "en": "L2"
+          }
+        },
+        {
+          "id": "l3",
+          "url": "https://www.ajg.com/pe/3/",
+          "labels": {
+            "es-pe": "L3",
+            "en": "L3"
+          }
+        },
+        {
+          "id": "l4",
+          "url": "https://www.ajg.com/pe/4/",
+          "labels": {
+            "es-pe": "L4",
+            "en": "L4"
+          }
+        },
+        {
+          "id": "l5",
+          "url": "https://www.ajg.com/pe/5/",
+          "labels": {
+            "es-pe": "L5",
+            "en": "L5"
+          }
+        },
+        {
+          "id": "l6",
+          "url": "https://www.ajg.com/pe/6/",
+          "labels": {
+            "es-pe": "L6",
+            "en": "L6"
+          }
+        },
+        {
+          "id": "l7",
+          "url": "https://www.ajg.com/pe/7/",
+          "labels": {
+            "es-pe": "L7",
+            "en": "L7"
+          }
+        },
+        {
+          "id": "l8",
+          "url": "https://www.ajg.com/pe/8/",
+          "labels": {
+            "es-pe": "L8",
+            "en": "L8"
+          }
+        },
+        {
+          "id": "l9",
+          "url": "https://www.ajg.com/pe/9/",
+          "labels": {
+            "es-pe": "L9",
+            "en": "L9"
+          }
+        },
+        {
+          "id": "l10",
+          "url": "https://www.ajg.com/pe/10/",
+          "labels": {
+            "es-pe": "L10",
+            "en": "L10"
+          }
+        }
+      ]
+    },
+    "xy": {
+      "path": "/xy/100/",
+      "defaultLanguage": "ja-jp",
+      "closingUrl": "https://www.ajg.com/xy/",
+      "footer": []
+    }
+  }
+}

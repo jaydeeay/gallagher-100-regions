@@ -1,0 +1,127 @@
+"""
+Builds, from src/gallagher-100.js and data/:
+  1. sitecore/100 Years Full HTML.txt  -> what is sent to the web team (embed + script, ready to paste).
+  2. <out>/                            -> test site that mimics Sitecore: one page per region at its
+                                          path (/co/100/, /pe/100/, /100/ for the US) + index + data/.
+
+Usage:
+    python tools/build.py --data-base https://USER.github.io/REPO/data [--out site]
+                          [--manifest URL] [--analytics enabled|disabled] [--no-snippet]
+
+--data-base : where regions.json and translations.json are hosted (absolute URL for Sitecore).
+--manifest  : manifest.v1.json of the published Ceros experience to use.
+"""
+import argparse
+import html
+import json
+import os
+import shutil
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_MANIFEST = "https://arthur-j-gallagher.ceros.site/100-years/manifest.v1.json"
+
+
+def snippet(script, manifest, analytics, region_id, data_base):
+    code = script.replace("__G100_DATA_BASE__", data_base.rstrip("/"))
+    return f"""<!-- ============================================================
+  GALLAGHER 100 YEARS — Ceros Flex Inline + host script
+  On each regional page ONLY data-gallagher-region changes
+  (see WEB_TEAM_INSTRUCTIONS.md). Region of this copy: {region_id}
+============================================================ -->
+<div data-flex-inline style="height: 100vh" data-flex-manifest-url="{manifest}" data-ceros-analytics="{analytics}" data-gallagher-region="{region_id}"></div>
+<script src="https://assets.ceros.site/js/flex-client.js"></script>
+
+<script type="module">
+{code.strip()}
+</script>
+"""
+
+
+PAGE = """<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<style>
+  body {{ margin: 0; font-family: Arial, sans-serif; }}
+  .g100-test-bar {{ position: fixed; z-index: 2147483647; right: 8px; bottom: 8px; background: #1b2a49; color: #fff;
+    font: 12px/1.4 Arial, sans-serif; padding: 6px 10px; border-radius: 4px; opacity: .85; }}
+  .g100-test-bar a {{ color: #ffd200; }}
+</style>
+</head>
+<body>
+<!-- ===== Start of Sitecore snippet ===== -->
+{snippet}
+<!-- ===== End of Sitecore snippet ===== -->
+<div class="g100-test-bar">TEST · region <b>{region_id}</b> · <a href="{index}">all regions</a></div>
+</body>
+</html>
+"""
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data-base", required=True)
+    ap.add_argument("--out", default=os.path.join(ROOT, "site"))
+    ap.add_argument("--manifest", default=DEFAULT_MANIFEST)
+    ap.add_argument("--analytics", default="enabled", choices=["enabled", "disabled"])
+    ap.add_argument("--no-snippet", action="store_true", help="do not regenerate sitecore/100 Years Full HTML.txt")
+    a = ap.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
+
+    script = open(os.path.join(ROOT, "src", "gallagher-100.js"), encoding="utf-8").read()
+    regions = json.load(open(os.path.join(ROOT, "data", "regions.json"), encoding="utf-8"))
+    default_id = regions["defaultRegion"]
+
+    if not a.no_snippet:
+        os.makedirs(os.path.join(ROOT, "sitecore"), exist_ok=True)
+        path = os.path.join(ROOT, "sitecore", "100 Years Full HTML.txt")
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(snippet(script, a.manifest, "enabled", default_id, a.data_base))
+        print("snippet ->", path)
+
+    out = os.path.abspath(a.out)
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    os.makedirs(os.path.join(out, "data"))
+    for name in ("regions.json", "translations.json", "regions.schema.json", "translations.schema.json"):
+        shutil.copy(os.path.join(ROOT, "data", name), os.path.join(out, "data", name))
+    open(os.path.join(out, ".nojekyll"), "w").close()
+
+    rows = []
+    for rid, r in sorted(regions["regions"].items(), key=lambda kv: kv[1].get("name", kv[0])):
+        rel = r["path"].strip("/")  # "co/100" or "100"
+        page_dir = os.path.join(out, *rel.split("/"))
+        os.makedirs(page_dir, exist_ok=True)
+        depth = len(rel.split("/"))
+        index_link = "../" * depth
+        with open(os.path.join(page_dir, "index.html"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(PAGE.format(
+                lang=r["defaultLanguage"], title=f"100 Years — {html.escape(r.get('name', rid))} (test)",
+                snippet=snippet(script, a.manifest, a.analytics, rid, a.data_base),
+                region_id=rid, index=index_link))
+        rows.append(f'<tr><td>{html.escape(r.get("name", rid))}</td><td><code>{rid}</code></td>'
+                    f'<td>{r["defaultLanguage"]}</td><td>{len(r.get("footer", []))}</td>'
+                    f'<td>{len(r.get("social", {}))}</td><td><a href="{rel}/">{r["path"]}</a></td></tr>')
+
+    with open(os.path.join(out, "index.html"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 Years of Gallagher — test pages by region</title>
+<style>body{{font-family:Arial,sans-serif;max-width:960px;margin:32px auto;padding:0 16px;color:#1b2a49}}
+table{{border-collapse:collapse;width:100%}}td,th{{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}}
+code{{background:#f3f3f3;padding:1px 4px}}</style></head><body>
+<h1>100 Years of Gallagher — test pages by region</h1>
+<p>Each page mimics a regional Sitecore page: it contains exactly the snippet delivered to the web team
+(Ceros inline embed + script), and only <code>data-gallagher-region</code> changes.</p>
+<p>Ceros experience: <code>{html.escape(a.manifest)}</code><br>Data: <code>{html.escape(a.data_base)}</code></p>
+<table><thead><tr><th>Site</th><th>Region</th><th>Language</th><th>Footer links</th><th>Social</th><th>Page</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table></body></html>
+""")
+    print(f"test site -> {out} ({len(rows)} regions)")
+
+
+if __name__ == "__main__":
+    main()

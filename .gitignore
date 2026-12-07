@@ -1,0 +1,7 @@
+# Build output
+site/
+__pycache__/
+*.pyc
+
+# Source spreadsheets are internal
+*.xlsx
