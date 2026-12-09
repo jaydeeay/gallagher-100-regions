@@ -5,7 +5,7 @@ To be made in the working copy of the experience, **not** in the live `/100-year
 The script already works with the current structure (5 slots, current `cml-id`s), but without item 1, regions with more than 5 links are truncated.
 
 ## 1. Footer: up to 10 links (required)
-Row **"Meta Footer Links"** currently has 5 link groups and 4 dividers (`[link, |] ×4 + link`).
+Row **"Meta Footer Links"** currently has 7 link slots (`footer-link-1` … `footer-link-7`) and 6 dividers. Only Peru needs more (10).
 
 | Region | Links |
 |---|---|
@@ -17,15 +17,16 @@ Steps:
 1. Duplicate the [link group + divider group] pair until there are **10 links and 9 dividers**, alternating.
 2. Locators (right panel → *Locator*):
    - links: `footer-link-1` … `footer-link-10` (on the link **group**);
-   - dividers: `footer-divider-1` … `footer-divider-9`.
-3. Each link must remain a text with a link (the script changes the URL and the text of the `<a>`). The placeholder text and URL do not matter.
+   - link texts (optional): `footer-text-1` … `footer-text-10`;
+   - dividers: `footer-divider-1` … `footer-divider-9`. If a divider has no locator, the script uses the element right after the link in the row.
+3. The placeholder text does not matter, and the text does not need a link: if it has none, the script creates it (same look as a Ceros text link).
 4. Check that the row still wraps on mobile.
 
-Without locators the script uses the current `cml-id`s: new slots are not used until they have a locator.
+Without `footer-link-N` locators the script uses the original 5 `cml-id`s.
 
 ## 2. Closing button "Get started with Gallagher" (recommended)
 - Group `abBxhvFD` (contains the text with locator `closing-button`).
-- *Add link* on the **group** with `https://www.ajg.com/` and locator `closing-cta`.
+- *Add link* on the **group** with `https://www.ajg.com/` and locator `closing-cta` (`closing-homepage-button` is also recognized).
 - Without this it still works (the script makes it clickable), but a real link is more accessible and shows the URL on hover.
 
 ## 3. Social links (recommended)

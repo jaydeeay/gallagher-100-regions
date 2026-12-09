@@ -501,14 +501,52 @@ function findFooterSlots() {
   for (let n = 1; n <= CONFIG.MAX_FOOTER_SLOTS; n++) {
     const link = all('footer-link-' + n)[0];
     if (!link) break;
-    slots.push({ group: groupOf(link), divider: groupOf(all('footer-divider-' + n)[0]) });
+    slots.push({
+      group: groupOf(link),
+      text: all('footer-text-' + n)[0] || null,
+      divider: groupOf(all('footer-divider-' + n)[0]),
+    });
   }
-  if (slots.length) return slots;
-  return FALLBACK_IDS.footerSlots
-    .map(s => ({ group: byId(s.group), divider: byId(s.divider) }))
-    .filter(s => s.group);
+  if (!slots.length) {
+    return FALLBACK_IDS.footerSlots
+      .map(s => ({ group: byId(s.group), text: null, divider: byId(s.divider) }))
+      .filter(s => s.group);
+  }
+  // Dividers without a locator: the element right after the link in the row, if it is not another link.
+  const linkElements = new Set(slots.map(s => s.group?.getElement()));
+  slots.forEach((slot, i) => {
+    if (slot.divider || i === slots.length - 1) return;
+    const next = slot.group?.getElement()?.nextElementSibling;
+    if (next && next.tagName.startsWith('CML-') && !linkElements.has(next)) slot.divider = byId(next.getAttribute('cml-id'));
+  });
+  return slots;
 }
-const slotAnchor = slot => slot.group?.getElement()?.querySelector('a.cml-link') || null;
+
+// The group has its own "Add link" in Ceros (the whole group is a link).
+function groupNavigation(slot) {
+  const el = slot.group?.getElement();
+  return el ? [...el.querySelectorAll('a.cml-navigation')].find(a => a.parentElement?.closest('[cml-id]') === el) || null : null;
+}
+function slotParagraph(slot) {
+  const root = slot.group?.getElement();
+  const textEl = slot.text?.getElement?.() || root?.querySelector('cml-text');
+  if (!textEl) return null;
+  return (textEl.querySelector('.text-container.text-host') || textEl).querySelector('p, h1, h2, h3, h4, h5, h6');
+}
+// Link inside the footer text. If the text has none in Ceros, one is created (same look: class cml-link).
+function slotAnchor(slot, create = false) {
+  const root = slot.group?.getElement();
+  if (!root) return null;
+  const existing = root.querySelector('a.cml-link');
+  if (existing || !create || groupNavigation(slot)) return existing;
+  const p = slotParagraph(slot);
+  if (!p) return null;
+  const anchor = document.createElement('a');
+  anchor.className = 'cml-link';
+  while (p.firstChild) anchor.appendChild(p.firstChild);
+  p.appendChild(anchor);
+  return anchor;
+}
 
 function footerLabel(link) {
   const labels = link.labels || {};
@@ -526,9 +564,20 @@ function setAnchorText(anchor, text) {
   }
 }
 function writeSlot(slot) {
-  const anchor = slotAnchor(slot);
   const link = slot.link;
-  if (!anchor || !link) return;
+  if (!link) return;
+  const nav = groupNavigation(slot);
+  if (nav) {
+    // Whole group is a Ceros link: update its URL and the text inside.
+    const el = slot.group.getElement();
+    if (link.type === 'sitecore-handled') { el.dataset.g100Sitecore = link.id; applyComponentLink(slot.group, '#', false); }
+    else { delete el.dataset.g100Sitecore; applyComponentLink(slot.group, link.url, !!link.newTab); }
+    const p = slotParagraph(slot);
+    if (p && p.textContent !== footerLabel(link)) p.textContent = footerLabel(link);
+    return;
+  }
+  const anchor = slotAnchor(slot, true);
+  if (!anchor) return;
   if (link.type === 'sitecore-handled') {
     anchor.setAttribute('href', '#');
     anchor.dataset.g100Sitecore = link.id;
@@ -576,8 +625,10 @@ function applyFooter(signal) {
 
   // If Ceros re-renders a footer text, re-apply it.
   footerObserver = new MutationObserver(() => footerSlots.forEach(s => {
+    if (!s.link) return;
+    if (groupNavigation(s)) { if (slotParagraph(s)?.textContent !== footerLabel(s.link)) writeSlot(s); return; }
     const a = slotAnchor(s);
-    if (a && s.link && (a.dataset.g100Sitecore ? a.getAttribute('href') !== '#' : a.getAttribute('href') !== s.link.url || a.textContent !== footerLabel(s.link))) writeSlot(s);
+    if (!a || (a.dataset.g100Sitecore ? a.getAttribute('href') !== '#' : a.getAttribute('href') !== s.link.url || a.textContent !== footerLabel(s.link))) writeSlot(s);
   }));
   footerSlots.forEach(s => { const el = s.group?.getElement(); if (el) footerObserver.observe(el, { childList: true, subtree: true }); });
   const row = visual(footerSlots[0]?.group)?.parentElement;
@@ -610,7 +661,8 @@ function applySocial() {
 // --- Closing button ------------------------------------------
 
 function applyClosingCta() {
-  const cta = all('closing-cta')[0] || groupOf(all('closing-button')[0]) || byId(FALLBACK_IDS.closingGroup);
+  const cta = all('closing-cta')[0] || all('closing-homepage-button')[0]
+    || groupOf(all('closing-button')[0]) || byId(FALLBACK_IDS.closingGroup);
   if (cta && region.closingUrl) applyComponentLink(cta, region.closingUrl, false);
 }
 

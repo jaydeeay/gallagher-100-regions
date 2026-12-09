@@ -43,8 +43,8 @@ Order: `?g100-region=xx` (only with `data-g100-qa="true"`) → `data-gallagher-r
 - When the page loads in a language other than English, the container is hidden (`visibility:hidden`) until translated (3 s max), then the hero animation is replayed.
 
 ### Footer
-- Slots: locators `footer-link-N` / `footer-divider-N`; otherwise the `cml-id`s of the published experience (5 slots).
-- The `a.cml-link` is written directly (URL and text). `setText` is **not** used because it removes the link.
+- Slots: locators `footer-link-N` / `footer-text-N` / `footer-divider-N`; a divider without a locator is the element right after its link in the row. Without `footer-link-N` locators, the original `cml-id`s are used (5 slots).
+- The `a.cml-link` inside the text is written directly (URL and text). If the text has no link in Ceros, the script creates one with the same class. `setText` is **not** used because it removes the link. If the whole link group has an "Add link" instead, its navigation URL is updated.
 - Unused slots are hidden, as are dividers left at the end of a wrapped line (`ResizeObserver`).
 - A `MutationObserver` re-applies the footer if Ceros re-renders it.
 - `{"type": "sitecore-handled"}` leaves the link to Sitecore (e.g. Cookie Policy in an iframe): `href="#"`, and clicking it dispatches `g100:sitecore-link` on `window` with `{ id, region, language }`.
