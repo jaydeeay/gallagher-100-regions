@@ -42,6 +42,16 @@ Order: `?g100-region=xx` (only with `data-g100-qa="true"`) → `data-gallagher-r
 - An empty `""` text hides the component (e.g. the third hero line in Chinese), except timeline 1927/1928, which keep the Ceros text.
 - When the page loads in a language other than English, the container is hidden (`visibility:hidden`) until translated (3 s max), then the hero animation is replayed.
 
+### Hero animation replay
+The hero intro is a sequence, not a single animation: the background panels wipe in, the "100" SVG zooms in (state "In place", 1 s with an 800 ms delay), the headings slide in, and 5 s later Ceros swaps the still "100" for a looping video (`100 Year Animation.webm`). Replaying only the zoom leaves an empty gap and a giant "100" sweeping behind the video and over text that is already in place.
+
+So, while the loading screen covers the page, `resetHeroAnimation()`:
+- hides the hero components whose entrance animation already ran (`[data-animation-phase]` other than `initial`, inside `hero-section`);
+- hides the hero video;
+- puts the "100" back in its initial state without a transition.
+
+When the loading screen goes away, `playHeroAnimation()` shows those components again (Ceros re-runs an entrance animation when a component is shown) and activates the "100" state in the same frame. It shows the video again after `HERO_VIDEO_DELAY` (5 s), the delay Ceros uses.
+
 ### Footer
 - Slots: locators `footer-link-N` / `footer-text-N` / `footer-divider-N`; a divider without a locator is the element right after its link in the row. Without `footer-link-N` locators, the original `cml-id`s are used (5 slots).
 - The `a.cml-link` inside the text is written directly (URL and text). If the text has no link in Ceros, the script creates one with the same class. `setText` is **not** used because it removes the link. If the whole link group has an "Add link" instead, its navigation URL is updated.

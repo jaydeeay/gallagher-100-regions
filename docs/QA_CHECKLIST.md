@@ -20,7 +20,7 @@ Test at 1500 px, 768 px and 375 px (DevTools → device mode). Reload with Ctrl+
 
 ## Language switch
 - [ ] Picking another language: loading screen, translated texts, footer labels in that language (URLs do not change).
-- [ ] The "100" animation replays.
+- [ ] The hero intro replays as on first load: panels wipe in, the "100" zooms in, the headings slide in. No small "100" stays on screen during the zoom, and there is no pause with an empty hero.
 - [ ] The page URL does not change (no jump to `#`).
 - [ ] Going back to the region language uses the regional variant (e.g. es-co).
 

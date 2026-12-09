@@ -46,6 +46,7 @@ const CONFIG = {
   CONNECT_TIMEOUT: 15000,
   REVEAL_TIMEOUT: 3000,          // max time hidden while translating on load
   LOADING_TIME: 1200,            // loading screen when switching language
+  HERO_VIDEO_DELAY: 5000,        // same delay Ceros uses to show the "100" video
   BOLD_RENDER_DELAY: 150,
   BOLD_RETRIES: 6,
   BOLD_RETRY_DELAY: 100,
@@ -908,7 +909,43 @@ function heroAnimations() {
     return states.length ? { component, state: states[0], visual: visual(component) } : null;
   }).filter(Boolean);
 }
+// The hero intro is a sequence: background panels wipe in, the "100" zooms in
+// (a state with an 800 ms delay) and the headings slide in. Replaying only the
+// zoom leaves an empty gap and a giant "100" sweeping over finished text, so
+// the whole sequence is replayed. Ceros re-runs a component's entrance
+// animation when it is shown again, so the animated hero components are
+// hidden behind the loading screen and shown together with the zoom.
+// Once the zoom is done, Ceros swaps the still "100" for a looping video
+// (shown 5 s after the hero comes into view); it is hidden during the replay
+// and shown again after the same delay, or it would sit on top of the zoom.
+let heroIntroHidden = [];
+let heroVideosHidden = [];
+let heroVideoTimer = null;
+function heroElement() { return all('hero-section')[0]?.getElement?.() || null; }
+function componentsOf(elements) {
+  return elements.map(el => byId(el.closest('[cml-id]')?.getAttribute('cml-id'))).filter(Boolean);
+}
+function heroIntroComponents() {
+  const hero = heroElement();
+  if (!hero) return [];
+  // Only components whose entrance animation already started; the ones still
+  // "initial" never ran at this breakpoint and must stay as they are.
+  return componentsOf([...hero.querySelectorAll('[data-animation-phase]')]
+    .filter(el => el.dataset.animationPhase !== 'initial'));
+}
+function heroVideos() {
+  const hero = heroElement();
+  if (!hero) return [];
+  return componentsOf([...hero.querySelectorAll('cml-video')]).filter(c => {
+    try { return !c.visibility.isHidden(); } catch { return false; }
+  });
+}
 function resetHeroAnimation() {
+  clearTimeout(heroVideoTimer);
+  heroIntroHidden = heroIntroComponents();
+  heroIntroHidden.forEach(hide);
+  heroVideosHidden = [...new Set([...heroVideosHidden, ...heroVideos()])];
+  heroVideosHidden.forEach(hide);
   heroAnimations().forEach(({ component, state, visual: v }) => {
     v.style.setProperty('--cml-transition-duration', '0ms');
     v.style.setProperty('--cml-transition-delay', '0ms');
@@ -917,11 +954,25 @@ function resetHeroAnimation() {
   });
 }
 function playHeroAnimation() {
-  heroAnimations().forEach(({ component, state, visual: v }) => {
+  const intro = heroIntroHidden;
+  heroIntroHidden = [];
+  heroAnimations().forEach(({ visual: v }) => {
     v.style.removeProperty('--cml-transition-duration');
     v.style.removeProperty('--cml-transition-delay');
     void v.offsetWidth;
-    requestAnimationFrame(() => { try { component.states.activate(state); } catch {} });
+  });
+  requestAnimationFrame(() => {
+    intro.forEach(show);
+    heroAnimations().forEach(({ component, state }) => { try { component.states.activate(state); } catch {} });
+    if (!heroVideosHidden.length) return;
+    heroVideoTimer = setTimeout(() => {
+      heroVideosHidden.forEach(video => {
+        const media = video.getElement?.()?.querySelector('video');
+        if (media) media.currentTime = 0;
+        show(video);
+      });
+      heroVideosHidden = [];
+    }, CONFIG.HERO_VIDEO_DELAY);
   });
 }
 
