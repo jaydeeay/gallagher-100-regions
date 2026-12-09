@@ -27,7 +27,7 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - name: Build region pages
-        # analytics disabled: the test site uses the live experience and must not add views.
+        # analytics disabled: the test site must not add views to the Ceros experience.
         run: >
           python tools/build.py
           --data-base "${{ steps.pages.outputs.base_url }}/data"

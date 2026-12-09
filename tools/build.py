@@ -22,7 +22,7 @@ import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_MANIFEST = "https://arthur-j-gallagher.ceros.site/100-years/manifest.v1.json"
+DEFAULT_MANIFEST = "https://arthur-j-gallagher.ceros.site/100-years-of-gallagher-miltiligual-copy/manifest.v1.json"
 
 
 def snippet(script, manifest, analytics, data_base):

@@ -505,6 +505,7 @@ function navigateTo(url, newTab) {
 // --- Footer --------------------------------------------------
 
 let footerSlots = [];
+let footerFixed = null; // Ceros item after the slots, not written by the script
 let footerObserver = null;
 let footerResize = null;
 let dividerFrame = null;
@@ -604,7 +605,7 @@ function updateFooterLabels() { footerSlots.forEach(writeSlot); }
 
 function fixDividerWraps() {
   // Hide the divider left at the end of a line when the row wraps (mobile/tablet).
-  const used = footerSlots.filter(s => s.link);
+  const used = [...footerSlots.filter(s => s.link), ...(footerFixed ? [footerFixed] : [])];
   used.forEach(s => { const v = visual(s.divider); if (v) v.style.removeProperty('display'); });
   for (let i = 0; i < used.length - 1; i++) {
     const a = visual(used[i].group)?.getBoundingClientRect();
@@ -618,28 +619,41 @@ function scheduleDividerFix() {
   dividerFrame = requestAnimationFrame(() => { dividerFrame = null; fixDividerWraps(); });
 }
 
+function sameText(text) { return String(text || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
 function applyFooter(signal) {
-  footerSlots = findFooterSlots();
+  const slots = findFooterSlots();
+  // Ceros element after the slots (locator "cookie-policy", today "Do Not Sell or Share My
+  // Personal Information"): left as it is in Ceros, but taken into account for the dividers.
+  const fixedText = all('cookie-policy')[0];
+  const fixed = fixedText ? groupOf(fixedText) : null;
+  const fixedShown = !!fixed && isRendered(fixed);
+  let fixedLabel = '';
+  try { if (fixedShown) fixedLabel = sameText(fixedText.text?.getText() ?? fixedText.getElement()?.querySelector('a')?.textContent); } catch {}
   // Region links to CookieReports (e.g. "Do Not Sell or Share My Personal Information") work the same way.
-  const regionLinks = (region.footer || []).map(link => isCookieReportsUrl(link.url)
-    ? { ...link, type: 'cookie-policy', url: cookiePageUrl(link.url) } : link);
+  // A region link with the same text as that Ceros element is skipped, so it is not shown twice.
+  const regionLinks = (region.footer || [])
+    .filter(link => !fixedLabel || !Object.values(link.labels || {}).some(label => sameText(label) === fixedLabel))
+    .map(link => isCookieReportsUrl(link.url) ? { ...link, type: 'cookie-policy', url: cookiePageUrl(link.url) } : link);
   const cookie = cookiePolicyLink();
-  const total = regionLinks.length + (cookie ? 1 : 0);
-  let links = cookie ? [...regionLinks, cookie] : regionLinks;
-  if (total > footerSlots.length) {
-    // Not enough slots in Ceros: the Cookie Policy stays, the last region links are left out.
-    const room = Math.max(footerSlots.length - (cookie ? 1 : 0), 0);
-    links = [...regionLinks.slice(0, room), ...(cookie && footerSlots.length ? [cookie] : [])];
-    warn(`Region "${regionId}" has ${total} footer links but the Ceros footer only has ${footerSlots.length} slots `
-      + `(footer-link-1..${footerSlots.length}); not shown: ${regionLinks.slice(room).map(l => l.id).join(', ')}. `
-      + `Add slots in Ceros to show them all.`);
+  // The Cookie Policy takes the slot after the region links.
+  const room = Math.max(slots.length - (cookie ? 1 : 0), 0);
+  if (regionLinks.length > room) {
+    warn(`Region "${regionId}" has ${regionLinks.length} footer links${cookie ? ' plus the Cookie Policy' : ''} `
+      + `but the Ceros footer only has ${slots.length} slots (footer-link-1..${slots.length}); `
+      + `not shown: ${regionLinks.slice(room).map(l => l.id).join(', ')}. Add slots in Ceros to show them all.`);
   }
-  const used = Math.min(links.length, footerSlots.length);
+  const shown = regionLinks.slice(0, room);
+  const links = cookie && slots.length ? [...shown, cookie] : shown;
+  slots.forEach((slot, i) => { slot.link = links[i] || null; });
+  footerSlots = slots;
+  // A divider is shown when a visible item follows it in the row.
+  const last = fixedShown ? footerSlots.length : footerSlots.reduce((at, slot, i) => (slot.link ? i : at), -1);
   footerSlots.forEach((slot, i) => {
-    slot.link = links[i] || null;
     if (slot.link) { show(slot.group); writeSlot(slot); } else hide(slot.group);
-    if (slot.divider) { if (i < used - 1) show(slot.divider); else hide(slot.divider); }
+    if (slot.divider) { if (slot.link && i < last) show(slot.divider); else hide(slot.divider); }
   });
+  footerFixed = fixedShown ? { group: fixed, link: true, divider: null, fixed: true } : null;
+  const used = footerSlots.filter(slot => slot.link).length;
 
   // If Ceros re-renders a footer text, re-apply it.
   footerObserver = new MutationObserver(() => footerSlots.forEach(s => {
@@ -659,8 +673,9 @@ function applyFooter(signal) {
 // --- Cookie Policy ------------------------------------------
 
 // The Cookie Policy is the last footer link of every region (regions.json:
-// "cookiePolicy", which a region can override or turn off with false). Other
-// footer links to policy.cookiereports.com are handled the same way.
+// "cookiePolicy", which a region can override or turn off with false). It takes
+// the footer-link slot after the region links. Other footer links to
+// policy.cookiereports.com are handled the same way.
 // On ajg.com, CookieReports opens its cookie panel when a link to
 // policy.cookiereports.com is clicked, but it looks for those links in the
 // page (document), and the Ceros footer is inside a shadow root it cannot see.

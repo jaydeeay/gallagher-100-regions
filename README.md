@@ -18,6 +18,6 @@ python tools/build.py --data-base https://<user>.github.io/gallagher-100-regions
 
 ## Documentation
 - [Architecture](docs/ARCHITECTURE.md)
-- [Pending changes in Ceros](docs/CEROS_CHANGES.md)
+- [Changes in Ceros](docs/CEROS_CHANGES.md)
 - [Data hosting](docs/DATA_HOSTING.md)
 - [QA checklist](docs/QA_CHECKLIST.md)

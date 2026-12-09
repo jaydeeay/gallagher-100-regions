@@ -1,46 +1,29 @@
-# Changes needed in Ceros
+# Changes in Ceros
 
-To be made in the working copy of the experience, **not** in the live `/100-years` experience. When done, the copy must be **published**: inline mode needs its public `manifest.v1.json` (the preview URL does not work).
+Made in the working copy of the experience, **not** in the live `/100-years` experience. When done, the copy must be **published**: inline mode needs its public `manifest.v1.json` (the preview URL does not work).
 
-The script already works with the current structure, but without item 1, Peru's footer is truncated.
+Working copy: `100-years-of-gallagher-miltiligual-copy` (published; the build and the test site use its manifest).
 
-## 1. Footer: up to 11 links (required for Peru)
-Row **"Meta Footer Links"** currently has 7 link slots (`footer-link-1` … `footer-link-7`) and 6 dividers. Every region also gets the Cookie Policy as its last link, so the slots needed are:
+## 1. Footer (done in the working copy)
+Row **"Meta Footer Links"** has 11 link slots (`footer-link-1` … `footer-link-11`, `footer-text-1` … `footer-text-11`, `footer-divider-1` … `footer-divider-11`), then the "Do Not Sell or Share My Personal Information - US Residents" link (text locator `cookie-policy`), which the script leaves as it is in Ceros. The region links and the Cookie Policy go in the slots: Peru needs all 11 (10 + Cookie Policy).
 
-| Region | Links (Cookie Policy included) |
-|---|---|
-| pe | 11 (10 + Cookie Policy) |
-| au, ca, ca-fr, caribbean-islands | 7 |
-| all others | ≤ 5 |
+To add more slots later: duplicate the [link group + divider group] pair before the "Do Not Sell…" link, and give it the next numbers (`footer-link-12`, `footer-text-12`, `footer-divider-12`). The placeholder text and URL do not matter: the script writes them.
 
-With 7 slots, Peru shows its first 6 links and the Cookie Policy; the browser console lists the links left out.
+## 2. Closing button "Get started with Gallagher" (done in the working copy)
+- Group `abBxhvFD` has the locator `closing-cta` (`closing-homepage-button` is also recognized). With an *Add link* on the group, the script updates its URL; without one, the script makes it clickable.
 
-Steps:
-1. Duplicate the [link group + divider group] pair until there are **11 links and 10 dividers**, alternating.
-2. Locators (right panel → *Locator*):
-   - links: `footer-link-1` … `footer-link-11` (on the link **group**);
-   - link texts (optional): `footer-text-1` … `footer-text-11`;
-   - dividers: `footer-divider-1` … `footer-divider-10`. If a divider has no locator, the script uses the element right after the link in the row.
-3. The placeholder text does not matter, and the text does not need a link: if it has none, the script creates it (same look as a Ceros text link).
-4. Check that the row still wraps on mobile.
+## 3. Social links (optional)
+The script finds every social element by its `cml-id` when it has no locator, so this works today. Locators make it independent of the ids:
 
-Without `footer-link-N` locators the script uses the original 5 `cml-id`s.
-
-## 2. Closing button "Get started with Gallagher" (recommended)
-- Group `abBxhvFD` (contains the text with locator `closing-button`).
-- *Add link* on the **group** with `https://www.ajg.com/` and locator `closing-cta` (`closing-homepage-button` is also recognized).
-- Without this it still works (the script makes it clickable), but a real link is more accessible and shows the URL on hover.
-
-## 3. Social links (recommended)
-| Element | Current cml-id | Suggested locator |
-|---|---|---|
-| "Find us on social media" heading | `HVDRZQrD` | `footer-social-heading` |
-| Icons group | `WdxqGDB7` | `footer-social` |
-| Facebook | `GNEdjCpm` | `footer-social-facebook` |
-| Instagram | `tRozqO5V` | `footer-social-instagram` |
-| YouTube | `gB7KTIaq` | `footer-social-youtube` |
-| X | `flSnpHrM` | `footer-social-x` |
-| LinkedIn | `teDjR5ul` | `footer-social-linkedin` |
+| Element | cml-id | Locator | In the working copy |
+|---|---|---|---|
+| "Find us on social media" heading | `HVDRZQrD` | `footer-social-heading` | done |
+| Icons group | `WdxqGDB7` | `footer-social` | missing |
+| Facebook | `GNEdjCpm` | `footer-social-facebook` | missing |
+| Instagram | `tRozqO5V` | `footer-social-instagram` | set as `footer-social-` (incomplete) |
+| YouTube | `gB7KTIaq` | `footer-social-youtube` | missing |
+| X | `flSnpHrM` | `footer-social-x` | missing |
+| LinkedIn | `teDjR5ul` | `footer-social-linkedin` | done |
 
 Add a placeholder link (*Add link* → `https://www.ajg.com/`) on each icon so the script has an `<a>` to update.
 
@@ -50,5 +33,5 @@ Add a placeholder link (*Add link* → `https://www.ajg.com/`) on each icon so t
 - Page animations on a language change: the script replays the "on view" interactions defined in Ceros, whatever they are.
 - SEO: pending.
 
-## After publishing the copy
-Point the build to the copy's manifest (`python tools/build.py --manifest <copy>/manifest.v1.json …`, and the same in `.github/workflows/pages.yml`) and run `python tools/validate.py --manifest <copy>/manifest.v1.json` to confirm the slot count.
+## After republishing the copy
+Run `python tools/validate.py --manifest https://arthur-j-gallagher.ceros.site/100-years-of-gallagher-miltiligual-copy/manifest.v1.json` to confirm the slot count. The build already uses that manifest by default (`tools/build.py`, and therefore `.github/workflows/pages.yml`). If the copy is published under another URL, change `DEFAULT_MANIFEST` in `tools/build.py`.

@@ -3,7 +3,7 @@
 ## Pieces
 
 ```
-Ceros Flex experience (/100-years)          ← design, English texts, animations
+Ceros Flex experience (working copy: /100-years-of-gallagher-miltiligual-copy)  ← design, English texts, animations
         │  manifest.v1.json (public once published)
         ▼
 Host page (Sitecore or the test site)
@@ -61,10 +61,11 @@ Left alone: the loading screen, the language dropdown, the decades bar, the slid
 - The `a.cml-link` inside the text is written directly (URL and text). If the text has no link in Ceros, the script creates one with the same class. `setText` is **not** used because it removes the link. If the whole link group has an "Add link" instead, its navigation URL is updated.
 - Unused slots are hidden, as are dividers left at the end of a wrapped line (`ResizeObserver`).
 - A `MutationObserver` re-applies the footer if Ceros re-renders it.
-- More links than slots: the Cookie Policy is kept as the last link, the last region links are left out and a `console.warn` lists them.
+- More links than slots: the Cookie Policy is kept, the last region links are left out and a `console.warn` lists them.
+- The Ceros item after the slots (text with locator `cookie-policy`, today "Do Not Sell or Share My Personal Information - US Residents") is not written by the script; it only counts for the dividers, so the divider before it is shown. A region link with the same text is skipped, so it is not shown twice (US, Gallagher Re, Gallagher Specialty).
 
 ### Cookie Policy
-- `cookiePolicy` in `regions.json` (`url` + `labels`) adds a link at the end of every region's footer. A region can replace the URL or some labels (`"cookiePolicy": { "url": … }`) or have none (`"cookiePolicy": false`).
+- `cookiePolicy` in `regions.json` (`url` + `labels`) adds a link at the end of every region's footer. It takes the `footer-link-N` slot after the region links. A region can replace the URL or some labels (`"cookiePolicy": { "url": … }`) or have none (`"cookiePolicy": false`).
 - On ajg.com the CookieReports script opens its cookie panel when a link matching `a[href*="policy.cookiereports.com/"], .CookieReportsLink` is clicked. It binds those links and a delegated handler on `document`, so it never sees links inside the Ceros shadow root: the click would just follow the `href`.
 - The footer link keeps the real policy URL in `href` and the `CookieReportsLink` class. On click the script cancels the navigation and dispatches a click on a hidden `<a class="CookieReportsLink">` in the page with the same URL. CookieReports handles it (and stops it) as one of its own links. If the click reaches `window`, nobody handled it (no CookieReports on the page): the policy page opens in a new tab.
 - A panel script URL (`…/<id>_panel-<lang>.js`) is turned into its policy page (`…/<id>-<lang>.html`), so the link never opens a JavaScript file.

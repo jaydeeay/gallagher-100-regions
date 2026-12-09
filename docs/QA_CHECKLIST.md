@@ -18,7 +18,8 @@ Test at 1500 px, 768 px and 375 px (DevTools → device mode). Reload with Ctrl+
 - [ ] Number, text and URL of the links match `regions.json` (labels in the region language).
 - [ ] No stray "|" dividers at the start or end of a line (check 375 px especially).
 - [ ] The last link is the Cookie Policy, in the region language.
-- [ ] Regions with more links than slots (Peru until the Ceros changes are made): a `console.warn` lists the links left out, and the Cookie Policy is still shown.
+- [ ] Peru shows its 10 links plus the Cookie Policy. No `console.warn` about footer slots.
+- [ ] The "Do Not Sell or Share My Personal Information - US Residents" link from Ceros stays at the end of the row, with a divider before it.
 - [ ] Cookie Policy on ajg.com (Sitecore): opens the CookieReports panel, as the link in the site footer does, and the page does not navigate. Without CookieReports (test site): the policy page opens in a new tab.
 - [ ] Social links: only the region's. No social links → "Find us on social media" is hidden.
 
