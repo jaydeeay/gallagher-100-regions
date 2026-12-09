@@ -1,15 +1,28 @@
 # 100 Years of Gallagher — web team instructions
 
 ## What changes compared to the previous file
-- The **4 previous scripts** are replaced by **a single one** (same behavior: full height, timeline, language dropdown, translations).
-- New: based on the region, the script sets the initial language, the "Get started with Gallagher" button link, the meta-footer links and the social links. The data is read from a public JSON file, so **changing a link does not require touching Sitecore**.
-- New: the hero "100" animation replays when the language changes.
+- The **5 previous scripts** (full height, timeline, language dropdown, translations, regional configuration) are replaced by **a single one**, with the same behavior and one Ceros connection instead of five.
+- Based on the region, the script sets the initial language, the "Get started with Gallagher" button link, the meta-footer links, the Cookie Policy link and the social links. The data is read from public JSON files, so **changing a link or a text does not require touching Sitecore**.
+- When the language changes, the whole page replays its animations, as on first load.
+- The Cookie Policy link in the Ceros footer opens the site's CookieReports panel (see below).
+- UK English (`en-gb`) uses British spelling where the Ceros text differs.
 
 ## What to paste
 The full content of `100 Years Full HTML.txt` (embed + `flex-client.js` + `<script type="module">`), as before, in an HTML block on each region's `/…/100/` page.
 
-## The only thing that changes per region
-The `data-gallagher-region` attribute on the container:
+**The same file goes on every regional page, unchanged.** The script finds the region from the page path, as listed in `regions.json`:
+
+| Page | Region | Page | Region |
+|---|---|---|---|
+| ajg.com/100/ (US) | `us` | /uk/100/ | `uk` |
+| /au/100/ | `au` | /ca/100/ · /ca-fr/100/ | `ca` · `ca-fr` |
+| /co/100/ · /pe/100/ · /cl/100/ · /br/100/ | `co` · `pe` · `cl` · `br` | /be/100/ · /be-fr/100/ · /be-nl/100/ | `be` · `be-fr` · `be-nl` |
+| /ch/100/ · /ch-de/100/ · /ch-fr/100/ | `ch` · `ch-de` · `ch-fr` | /se/100/ · /se-en/100/ · /se-fi/100/ | `se` · `se-en` · `se-fi` |
+| /tr/100/ · /tr-en/100/ | `tr` · `tr-en` | /no · /mt · /gg · /je · /im | same as the segment |
+| /ae · /in · /ph · /sg · /tw | same as the segment | /caribbean-islands/100/ | `caribbean-islands` |
+| /gallagherre/100/ · /gallagher-specialty/100/ | same as the segment | | |
+
+If a page lives at another path, either update its `path` in `regions.json`, or force the region on the container:
 
 ```html
 <div data-flex-inline style="height: 100vh"
@@ -18,32 +31,23 @@ The `data-gallagher-region` attribute on the container:
      data-gallagher-region="co"></div>
 ```
 
-| Site | Value | Site | Value |
-|---|---|---|---|
-| ajg.com (US) | `us` | ajg.com/uk | `uk` |
-| /au | `au` | /ca · /ca-fr | `ca` · `ca-fr` |
-| /co · /pe · /cl · /br | `co` · `pe` · `cl` · `br` | /be · /be-fr · /be-nl | `be` · `be-fr` · `be-nl` |
-| /ch · /ch-de · /ch-fr | `ch` · `ch-de` · `ch-fr` | /se · /se-en · /se-fi | `se` · `se-en` · `se-fi` |
-| /tr · /tr-en | `tr` · `tr-en` | /no · /mt · /gg · /je · /im | same as the segment |
-| /ae · /in · /ph · /sg · /tw | same as the segment | /caribbean-islands | `caribbean-islands` |
-| /gallagherre · /gallagher-specialty | same as the segment | | |
-
-General rule: **the value is the site's URL segment**. If the attribute is missing, the script tries to infer it from the page path (`/be-fr/100/` → `be-fr`) and otherwise uses `us`.
+A page that matches no region uses `us`.
 
 ## Optional settings (same container, no code changes)
+- `data-gallagher-region="xx"` — force the region (see above).
 - `data-g100-regions-url="…"` / `data-g100-translations-url="…"` — another location for the JSON files (e.g. a fixed version for production).
 - `data-g100-debug="true"` — detailed console logs.
 - `data-g100-qa="true"` — allows forcing the region with `?g100-region=xx` (test environments only).
 
 ## Cookie Policy
-Not part of the JSON today. If Sitecore should handle it inside the Ceros footer, an entry `{"type": "sitecore-handled", "id": "cookie-policy", …}` in `regions.json` sets the link to `href="#"`, and clicking it dispatches:
+Every region gets a Cookie Policy link as the last item of the Ceros meta-footer (`cookiePolicy` in `regions.json`, the same URL for all regions for now; a region can have its own URL or none).
 
-```js
-window.addEventListener('g100:sitecore-link', e => {
-  // e.detail = { id: 'cookie-policy', region: 'co', language: 'es-co' }
-  // open the Sitecore iframe / modal here
-});
-```
+On ajg.com the CookieReports script opens its cookie panel when a link to `policy.cookiereports.com` is clicked. It only finds links in the page itself, and the Ceros footer is rendered inside a shadow root, so on its own the link would just open the policy page. The script handles it:
+- the footer link keeps the real policy URL in its `href` and the `CookieReportsLink` class;
+- a click on it is passed to a hidden copy of the link in the page, which CookieReports handles as its own and opens the same panel as the site footer;
+- if CookieReports is not on the page, the policy page opens in a new tab.
+
+No extra code is needed in Sitecore: only the CookieReports script the site already loads. Other footer links to `policy.cookiereports.com` (e.g. "Do Not Sell or Share My Personal Information") work the same way.
 
 ## Other events
 - `g100:ready` on `window` when the page is ready; `window.g100` exposes `{ version, region, language, setLanguage(code) }`.
@@ -53,4 +57,4 @@ window.addEventListener('g100:sitecore-link', e => {
 - The page must be able to `fetch` the JSON URL (GitHub Pages / jsDelivr, open CORS). With a CSP, add that domain to `connect-src` and `assets.ceros.site` to `script-src`.
 
 ## Test site
-Each region has a page containing exactly this snippet: see the index on this repo's GitHub Pages URL.
+Each region has a page at its path containing exactly this snippet: see the index on this repo's GitHub Pages URL.

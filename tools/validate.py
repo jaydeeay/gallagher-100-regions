@@ -3,7 +3,7 @@ Validates the 100 Years landing page data before publishing it.
 
 Usage:
     python tools/validate.py [--regions data/regions.json] [--translations data/translations.json]
-                             [--max-links 10] [--manifest path/or/url/manifest.v1.json]
+                             [--max-links 11] [--manifest path/or/url/manifest.v1.json]
 
 Exits with code 1 on errors (suitable for a GitHub Action). Standard library only;
 if `jsonschema` is installed it is used for schema validation, otherwise a built-in minimal validator is used.
@@ -12,10 +12,11 @@ Checks:
   - Schema (data/regions.schema.json and data/translations.schema.json).
   - defaultRegion exists; link ids are unique within a region.
   - Every region has a language that can be displayed (specific, general or English translation).
-  - Non-empty https URLs (except "sitecore-handled" links) and no staging URLs (stageaz.).
+  - Non-empty https URLs and no staging URLs (stageaz.).
   - Every link has a label in the region language (or 'en' for English regions).
   - Bold phrases exist in their text.
-  - No region has more links than footer slots (--max-links or the --manifest locators).
+  - No region has more links than footer slots, counting the Cookie Policy link
+    (--max-links or the --manifest locators).
 """
 import argparse
 import json
@@ -197,6 +198,10 @@ def check(regions, translations, max_links, manifest=None):
             warnings.append(f"The manifest has {links} footer-link but only {dividers} footer-divider (expected {links - 1}).")
         max_links = links
 
+    cookie = regions.get("cookiePolicy")
+    if cookie and "stageaz." in (cookie.get("url") or "").lower():
+        errors.append(f"cookiePolicy.url: staging URL ({cookie.get('url')})")
+
     for rid, r in R.items():
         lang = r.get("defaultLanguage", "")
         shown = resolve_language(lang, T, fallbacks)
@@ -207,17 +212,27 @@ def check(regions, translations, max_links, manifest=None):
 
         urls = [("closingUrl", r.get("closingUrl", ""))] + [(f"social.{k}", u) for k, u in (r.get("social") or {}).items()]
         footer = r.get("footer") or []
-        if len(footer) > max_links:
-            errors.append(f"[{rid}] has {len(footer)} links but the footer only has {max_links} slots")
+        own_cookie = r.get("cookiePolicy")
+        has_cookie = bool(cookie or own_cookie) and own_cookie is not False
+        if isinstance(own_cookie, dict):
+            urls.append(("cookiePolicy.url", own_cookie.get("url", "")))
+            if not cookie and not own_cookie.get("url"):
+                errors.append(f"[{rid}] cookiePolicy: no URL (and no top-level cookiePolicy)")
+        if has_cookie and not lang.startswith("en"):
+            labels = {**((cookie or {}).get("labels") or {}), **(own_cookie.get("labels") or {} if isinstance(own_cookie, dict) else {})}
+            if not {lang, shown, lang.split("-")[0]} & set(labels):
+                warnings.append(f"[{rid}] cookiePolicy: no '{lang}' or '{shown}' label, the English one is used")
+        total = len(footer) + (1 if has_cookie else 0)
+        if total > max_links:
+            errors.append(f"[{rid}] has {total} footer links{' (Cookie Policy included)' if has_cookie else ''} but the footer only has {max_links} slots")
         ids = [l.get("id") for l in footer]
         for dup in {i for i in ids if ids.count(i) > 1}:
             errors.append(f"[{rid}] duplicate link id: '{dup}'")
         for i, link in enumerate(footer):
             where = f"[{rid}] footer[{i}] '{link.get('id')}'"
-            if link.get("type", "url") == "url":
-                if not (link.get("url") or "").strip():
-                    errors.append(f"{where}: empty URL (if Sitecore handles it, use \"type\": \"sitecore-handled\")")
-                urls.append((f"footer[{i}]", link.get("url", "")))
+            if not (link.get("url") or "").strip():
+                errors.append(f"{where}: empty URL")
+            urls.append((f"footer[{i}]", link.get("url", "")))
             labels = link.get("labels") or {}
             needed = "en" if lang.startswith("en") else lang
             if needed not in labels:
@@ -251,7 +266,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Validate regions.json and translations.json")
     ap.add_argument("--regions", default=os.path.join(ROOT, "data", "regions.json"))
     ap.add_argument("--translations", default=os.path.join(ROOT, "data", "translations.json"))
-    ap.add_argument("--max-links", type=int, default=10)
+    ap.add_argument("--max-links", type=int, default=11)
     ap.add_argument("--manifest", help="path or URL of manifest.v1.json used to count footer slots")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")

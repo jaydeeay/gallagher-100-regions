@@ -3,6 +3,13 @@
   "languageFallbacks": {
     "fr-ch": "fr-be"
   },
+  "cookiePolicy": {
+    "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.html",
+    "labels": {
+      "en": "Cookie Policy",
+      "es": "Política de Cookies"
+    }
+  },
   "regions": {
     "us": {
       "path": "/100/",
@@ -17,21 +24,14 @@
           }
         }
       ],
-      "social": {}
+      "social": {},
+      "cookiePolicy": false
     },
     "co": {
       "path": "/co/100/",
       "defaultLanguage": "es-co",
       "closingUrl": "https://www.ajg.com/co/",
       "footer": [
-        {
-          "id": "cookies",
-          "type": "sitecore-handled",
-          "labels": {
-            "es-co": "Política de cookies",
-            "en": "Cookie Policy"
-          }
-        },
         {
           "id": "privacy",
           "url": "https://www.ajg.com/co/politica-privacidad-global/",

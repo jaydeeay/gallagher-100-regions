@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "translations.schema.json",
   "title": "100 Years of Gallagher - translations per language",
-  "description": "Texts per language. 'en' is not included: it is the Ceros base content. Regional variants (es-pe, fr-ch...) can be added with the same locators.",
+  "description": "Texts per language. 'en' is not included: it is the Ceros base content. Regional variants (es-pe, fr-ch...) can be added with the same locators. English variants (en-gb...) list only the texts that differ from the Ceros English.",
   "type": "object",
   "required": [
     "fr-ca",
@@ -53,6 +53,11 @@
     },
     "fi": {
       "$ref": "#/$defs/langBlock"
+    }
+  },
+  "patternProperties": {
+    "^en-[a-z]{2}$": {
+      "$ref": "#/$defs/englishVariant"
     }
   },
   "additionalProperties": false,
@@ -221,11 +226,43 @@
         }
       },
       "additionalProperties": false
-    }
-  },
-  "patternProperties": {
-    "^[a-z]{2}-[a-z]{2}$": {
-      "$ref": "#/$defs/langBlock"
+    },
+    "englishVariant": {
+      "description": "Only the texts that differ from the Ceros English (e.g. British spelling). The others keep the Ceros text. Without \"bold\", the bold of the Ceros text is kept when the phrase is still there.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "enum": [
+          "hero-heading-1",
+          "hero-heading-2",
+          "hero-heading-3",
+          "intro-heading",
+          "intro-body-1",
+          "intro-body-2",
+          "intro-body-3",
+          "timeline-heading",
+          "timeline-body",
+          "timeline-1927",
+          "timeline-1928",
+          "storybook-heading",
+          "storybook-body-1",
+          "storybook-body-2",
+          "storybook-button",
+          "pillars-title-1",
+          "pillars-title-2",
+          "pillars-title-3",
+          "pillars-body-1",
+          "pillars-body-2",
+          "pillars-body-3",
+          "closing-heading",
+          "closing-body",
+          "closing-body-2",
+          "closing-button"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/value"
+      }
     }
   }
 }

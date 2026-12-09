@@ -16,6 +16,7 @@
       "propertyNames": { "$ref": "#/$defs/lang" },
       "additionalProperties": { "$ref": "#/$defs/lang" }
     },
+    "cookiePolicy": { "$ref": "#/$defs/cookiePolicy" },
     "regions": {
       "type": "object",
       "minProperties": 1,
@@ -59,22 +60,40 @@
     },
     "footerLink": {
       "type": "object",
-      "required": ["id", "labels"],
+      "required": ["id", "url", "labels"],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
-        "type": {
-          "description": "url (default): the script sets the URL. sitecore-handled: Sitecore handles the link (e.g. Cookie Policy in an iframe); the script sets no URL and dispatches the g100:sitecore-link event.",
-          "enum": ["url", "sitecore-handled"]
-        },
-        "url": { "type": "string" },
+        "url": { "$ref": "#/$defs/httpsUrl" },
         "labels": { "$ref": "#/$defs/labels" },
         "newTab": { "type": "boolean" }
       },
       "patternProperties": { "^x-": {} },
-      "additionalProperties": false,
-      "if": { "required": ["type"], "properties": { "type": { "const": "sitecore-handled" } } },
-      "then": { "properties": { "url": { "maxLength": 0 } } },
-      "else": { "required": ["url"], "properties": { "url": { "$ref": "#/$defs/httpsUrl" } } }
+      "additionalProperties": false
+    },
+    "cookiePolicy": {
+      "description": "Cookie Policy link, added as the last footer link of every region. Links to policy.cookiereports.com open the CookieReports panel when the page has it (ajg.com), otherwise the policy page.",
+      "type": "object",
+      "required": ["url", "labels"],
+      "properties": {
+        "url": { "$ref": "#/$defs/httpsUrl" },
+        "labels": { "$ref": "#/$defs/labels" }
+      },
+      "additionalProperties": false
+    },
+    "regionCookiePolicy": {
+      "description": "false: no Cookie Policy link in this region. Object: replaces the URL and/or some labels of the top-level cookiePolicy.",
+      "oneOf": [
+        { "const": false },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "url": { "$ref": "#/$defs/httpsUrl" },
+            "labels": { "type": "object", "propertyNames": { "$ref": "#/$defs/lang" }, "additionalProperties": { "type": "string", "minLength": 1 } }
+          },
+          "additionalProperties": false
+        }
+      ]
     },
     "region": {
       "type": "object",
@@ -85,6 +104,7 @@
         "defaultLanguage": { "$ref": "#/$defs/lang" },
         "closingUrl": { "$ref": "#/$defs/httpsUrl" },
         "footer": { "type": "array", "items": { "$ref": "#/$defs/footerLink" } },
+        "cookiePolicy": { "$ref": "#/$defs/regionCookiePolicy" },
         "social": {
           "type": "object",
           "propertyNames": { "enum": ["facebook", "instagram", "linkedin", "x", "youtube"] },

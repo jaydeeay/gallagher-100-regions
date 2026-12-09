@@ -6,6 +6,22 @@
   "languageFallbacks": {
     "fr-ch": "fr-be"
   },
+  "cookiePolicy": {
+    "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.html",
+    "labels": {
+      "en": "Cookie Policy",
+      "es": "Política de Cookies",
+      "pt": "Notificação de Cookie",
+      "nl": "Cookiebeleid",
+      "fr-be": "Politique en matière de cookies",
+      "fr-ca": "Politique relative aux témoins",
+      "de": "Cookie Policy",
+      "sv": "Cookiepolicy",
+      "fi": "Evästekäytäntö",
+      "tr": "Tanımlama Bilgisi Politikası",
+      "zh": "Cookie政策"
+    }
+  },
   "regions": {
     "uk": {
       "name": "AJG United Kingdom",

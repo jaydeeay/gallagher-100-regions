@@ -9,11 +9,13 @@ Sheet read: "Footer Links"
   - Cols D..AR = meta-footer links (cell = URL or "x"). The text shown on the site is the
     tooltip of the cell hyperlink; the column header is used as the English label.
   - Cols AS..AW = social links (Facebook, Instagram, LinkedIn, X (Twitter), YouTube).
-Cookie Policy is intentionally excluded from the spreadsheet (Sitecore handles it).
+The spreadsheet has no Cookie Policy column: the "cookiePolicy" settings of the current
+regions.json (top level and per region) are kept when it is regenerated.
 
 Requires openpyxl (pip install openpyxl).
 """
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -119,12 +121,23 @@ def main(xlsx_path, out_path):
             "social": social,
         }
 
+    # Settings that are not in the spreadsheet (Cookie Policy) are kept from the current file.
+    previous = {}
+    if os.path.exists(out_path):
+        with open(out_path, encoding="utf-8") as fh:
+            previous = json.load(fh)
+    for sid, r in regions.items():
+        kept = (previous.get("regions", {}).get(sid) or {}).get("cookiePolicy")
+        if kept is not None:
+            r["cookiePolicy"] = kept
+
     data = {
         "$schema": "./regions.schema.json",
         "version": 1,
         "source": "AJG regional sites spreadsheet (Footer Links sheet)",
         "defaultRegion": "us",
         "languageFallbacks": LANGUAGE_FALLBACKS,
+        **({"cookiePolicy": previous["cookiePolicy"]} if previous.get("cookiePolicy") else {}),
         "regions": regions,
     }
     with open(out_path, "w", encoding="utf-8", newline="\n") as fh:

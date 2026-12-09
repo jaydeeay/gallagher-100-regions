@@ -618,5 +618,15 @@
       ]
     },
     "closing-button": "Aloita yhteistyö Gallagherin kanssa"
+  },
+  "en-gb": {
+    "intro-body-3": {
+      "text": "Our centennial is a moment to honour the people who made that progress possible: our colleagues, clients, carriers, partners and communities. It is also a moment to look ahead, because the values that carried us here are the same ones that will take us forward.",
+      "bold": [
+        "Our centennial is a moment to honour the people who made that progress possible: our colleagues, clients, carriers, partners and communities."
+      ]
+    },
+    "pillars-body-1": "For a century, our work has started with the needs of the people and organisations we serve. We listen, learn and build something better. New risk structures. New claims capabilities. New ways to protect what matters.\n\nThe solutions have changed with the world. The commitment behind them has not: understand the challenge, take responsibility and do the work.",
+    "closing-body": "To everyone who helped bring us here, thank you. The best way we know to honour you is to keep building."
   }
 }

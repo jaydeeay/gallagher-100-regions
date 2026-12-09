@@ -2,13 +2,17 @@
 ============================================================
 GALLAGHER 100 YEARS — HOST SCRIPT (Sitecore + Ceros Flex Inline)
 ============================================================
-Replaces the 4 previous scripts (full height, timeline, language
-dropdown scroll and translations) with a SINGLE Ceros connection, and adds:
+Replaces the previous scripts (full height, timeline, language
+dropdown scroll, translations and regional configuration) with a
+SINGLE Ceros connection, and adds:
   - Region: initial language, closing button link, meta-footer
-    links and social links, from regions.json.
-  - The hero "100" animation replays on every language change.
+    links, Cookie Policy and social links, from regions.json.
+  - The whole page replays its animations on every language
+    change, as on first load.
 
-Only the container attribute changes per regional page:
+The same snippet goes on every regional page: the region comes from
+the page path (/co/100/, /pe/100/, /100/ for the US...), as listed in
+regions.json. To force a region, add it to the container:
   <div data-flex-inline ... data-gallagher-region="co"></div>
 
 Optional settings on the same container (no code changes needed):
@@ -22,7 +26,7 @@ the Custom HTML stored in the experience.
 
 import { connect } from 'https://assets.ceros.site/js/flex-experience-sdk.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 
 // ==========================================================
 // 1. CONFIGURATION
@@ -37,7 +41,6 @@ const CONFIG = {
   CONNECT_TIMEOUT: 15000,
   REVEAL_TIMEOUT: 3000,          // max time hidden while translating on load
   LOADING_TIME: 1200,            // loading screen when switching language
-  HERO_VIDEO_DELAY: 5000,        // same delay Ceros uses to show the "100" video
   BOLD_RENDER_DELAY: 150,
   BOLD_RETRIES: 6,
   BOLD_RETRY_DELAY: 100,
@@ -107,7 +110,7 @@ const KEEP_BASE_LOCATORS = new Set(['timeline-1927', 'timeline-1928']);
 
 // cml-id fallback for the currently published experience (no footer/CTA/social locators).
 // If the experience has the locators footer-link-N, footer-divider-N, closing-cta,
-// footer-social-*, hero-100, those are used and this is ignored.
+// footer-social-*, those are used and this is ignored.
 const FALLBACK_IDS = {
   footerSlots: [
     { group: 'pEr8Jdrx', divider: 'DwIO9Swy' },
@@ -120,7 +123,6 @@ const FALLBACK_IDS = {
   socialHeading: 'HVDRZQrD',
   socialGroup: 'WdxqGDB7',
   social: { facebook: 'GNEdjCpm', instagram: 'tRozqO5V', youtube: 'gB7KTIaq', x: 'flSnpHrM', linkedin: 'teDjR5ul' },
-  hero100: 'lx0QdKdi',
 };
 const SOCIAL_NETWORKS = ['facebook', 'instagram', 'linkedin', 'x', 'youtube'];
 
@@ -128,6 +130,7 @@ const SOCIAL_NETWORKS = ['facebook', 'instagram', 'linkedin', 'x', 'youtube'];
 const FALLBACK_REGIONS = {
   defaultRegion: 'us',
   languageFallbacks: { 'fr-ch': 'fr-be' },
+  cookiePolicy: { url: 'https://policy.cookiereports.com/7ec1a71b-en-gb.html', labels: { en: 'Cookie Policy' } },
   regions: {
     us: {
       path: '/100/', defaultLanguage: 'en-us', closingUrl: 'https://www.ajg.com/home/',
@@ -450,6 +453,15 @@ function contentLanguage(code, seen = new Set()) {
   const base = code.split('-')[0];
   return translations[base] ? base : 'en';
 }
+// English variant with its own texts (en-gb: British spelling), or null. It only
+// lists the texts that differ; the rest stays as in Ceros. languageFallbacks
+// can point other English regions to it (e.g. "en-au": "en-gb").
+function englishVariant(code, seen = new Set()) {
+  if (!code || seen.has(code) || !code.startsWith('en-')) return null;
+  seen.add(code);
+  if (translations[code]) return code;
+  return englishVariant((regionsData.languageFallbacks || {})[code], seen);
+}
 // Selector button that represents a language (fr-ch → fr-be, es-pe → es, en-gb → en).
 function selectorLanguage(code, seen = new Set()) {
   if (!code || seen.has(code)) return 'en';
@@ -571,25 +583,20 @@ function writeSlot(slot) {
   if (nav) {
     // Whole group is a Ceros link: update its URL and the text inside.
     const el = slot.group.getElement();
-    if (link.type === 'sitecore-handled') { el.dataset.g100Sitecore = link.id; applyComponentLink(slot.group, '#', false); }
-    else { delete el.dataset.g100Sitecore; applyComponentLink(slot.group, link.url, !!link.newTab); }
+    applyComponentLink(slot.group, link.url, !!link.newTab);
+    if (link.type === 'cookie-policy') { el.dataset.g100Cookie = link.url; nav.classList.add(COOKIE_CLASS); }
+    else { delete el.dataset.g100Cookie; nav.classList.remove(COOKIE_CLASS); }
     const p = slotParagraph(slot);
     if (p && p.textContent !== footerLabel(link)) p.textContent = footerLabel(link);
     return;
   }
   const anchor = slotAnchor(slot, true);
   if (!anchor) return;
-  if (link.type === 'sitecore-handled') {
-    anchor.setAttribute('href', '#');
-    anchor.dataset.g100Sitecore = link.id;
-    anchor.target = '_self';
-    anchor.removeAttribute('rel');
-  } else {
-    delete anchor.dataset.g100Sitecore;
-    if (anchor.getAttribute('href') !== link.url) anchor.setAttribute('href', link.url);
-    anchor.target = link.newTab ? '_blank' : '_self';
-    if (link.newTab) anchor.rel = 'noopener'; else anchor.removeAttribute('rel');
-  }
+  if (anchor.getAttribute('href') !== link.url) anchor.setAttribute('href', link.url);
+  anchor.target = link.newTab ? '_blank' : '_self';
+  if (link.newTab) anchor.rel = 'noopener'; else anchor.removeAttribute('rel');
+  if (link.type === 'cookie-policy') { anchor.dataset.g100Cookie = link.url; anchor.classList.add(COOKIE_CLASS); }
+  else { delete anchor.dataset.g100Cookie; anchor.classList.remove(COOKIE_CLASS); }
   anchor.removeAttribute('aria-label');
   setAnchorText(anchor, footerLabel(link));
 }
@@ -613,9 +620,19 @@ function scheduleDividerFix() {
 
 function applyFooter(signal) {
   footerSlots = findFooterSlots();
-  const links = region.footer || [];
-  if (links.length > footerSlots.length) {
-    warn(`Region "${regionId}" has ${links.length} links but the footer only has ${footerSlots.length} slots; showing the first ${footerSlots.length}.`);
+  // Region links to CookieReports (e.g. "Do Not Sell or Share My Personal Information") work the same way.
+  const regionLinks = (region.footer || []).map(link => isCookieReportsUrl(link.url)
+    ? { ...link, type: 'cookie-policy', url: cookiePageUrl(link.url) } : link);
+  const cookie = cookiePolicyLink();
+  const total = regionLinks.length + (cookie ? 1 : 0);
+  let links = cookie ? [...regionLinks, cookie] : regionLinks;
+  if (total > footerSlots.length) {
+    // Not enough slots in Ceros: the Cookie Policy stays, the last region links are left out.
+    const room = Math.max(footerSlots.length - (cookie ? 1 : 0), 0);
+    links = [...regionLinks.slice(0, room), ...(cookie && footerSlots.length ? [cookie] : [])];
+    warn(`Region "${regionId}" has ${total} footer links but the Ceros footer only has ${footerSlots.length} slots `
+      + `(footer-link-1..${footerSlots.length}); not shown: ${regionLinks.slice(room).map(l => l.id).join(', ')}. `
+      + `Add slots in Ceros to show them all.`);
   }
   const used = Math.min(links.length, footerSlots.length);
   footerSlots.forEach((slot, i) => {
@@ -629,7 +646,7 @@ function applyFooter(signal) {
     if (!s.link) return;
     if (groupNavigation(s)) { if (slotParagraph(s)?.textContent !== footerLabel(s.link)) writeSlot(s); return; }
     const a = slotAnchor(s);
-    if (!a || (a.dataset.g100Sitecore ? a.getAttribute('href') !== '#' : a.getAttribute('href') !== s.link.url || a.textContent !== footerLabel(s.link))) writeSlot(s);
+    if (!a || a.getAttribute('href') !== s.link.url || a.textContent !== footerLabel(s.link)) writeSlot(s);
   }));
   footerSlots.forEach(s => { const el = s.group?.getElement(); if (el) footerObserver.observe(el, { childList: true, subtree: true }); });
   const row = visual(footerSlots[0]?.group)?.parentElement;
@@ -637,6 +654,60 @@ function applyFooter(signal) {
   signal.addEventListener('abort', () => { footerObserver?.disconnect(); footerResize?.disconnect(); });
   scheduleDividerFix();
   log('Footer:', used, 'of', footerSlots.length, 'slots used');
+}
+
+// --- Cookie Policy ------------------------------------------
+
+// The Cookie Policy is the last footer link of every region (regions.json:
+// "cookiePolicy", which a region can override or turn off with false). Other
+// footer links to policy.cookiereports.com are handled the same way.
+// On ajg.com, CookieReports opens its cookie panel when a link to
+// policy.cookiereports.com is clicked, but it looks for those links in the
+// page (document), and the Ceros footer is inside a shadow root it cannot see.
+// So the footer link keeps its real href (and the CookieReportsLink class),
+// and a click on it is passed to a hidden copy of the link in the page, which
+// CookieReports handles as its own. Without CookieReports (e.g. the test
+// site), the policy page opens in a new tab.
+const COOKIE_CLASS = 'CookieReportsLink';
+let cookieProxy = null;
+
+function isCookieReportsUrl(url) {
+  try { return new URL(url, location.href).hostname === 'policy.cookiereports.com'; } catch { return false; }
+}
+function cookiePageUrl(url) {
+  // A panel script URL (…/<id>_panel-<lang>.js) is turned into its policy page (…/<id>-<lang>.html).
+  return /\.js(\?|#|$)/.test(url) ? url.replace('_panel-', '-').replace(/\.js(?=\?|#|$)/, '.html') : url;
+}
+function cookiePolicyLink() {
+  const base = regionsData.cookiePolicy;
+  const own = region.cookiePolicy;
+  if (!base && !own || own === false) return null;
+  const url = (own && own.url) || base?.url;
+  if (!url) return null;
+  return {
+    id: 'cookie-policy',
+    type: 'cookie-policy',
+    url: cookiePageUrl(url),
+    labels: { ...(base?.labels || {}), ...((own && own.labels) || {}) },
+  };
+}
+function openCookiePolicy(url) {
+  if (!cookieProxy || !cookieProxy.isConnected) {
+    cookieProxy = document.createElement('a');
+    cookieProxy.className = COOKIE_CLASS;
+    cookieProxy.hidden = true;
+    cookieProxy.setAttribute('aria-hidden', 'true');
+    cookieProxy.tabIndex = -1;
+    document.body.appendChild(cookieProxy);
+  }
+  cookieProxy.href = url;
+  // CookieReports stops the click when it handles it; if it reaches window, nobody did.
+  let unhandled = false;
+  const fallback = event => { if (event.target === cookieProxy) { unhandled = true; event.preventDefault(); } };
+  window.addEventListener('click', fallback);
+  try { cookieProxy.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window })); }
+  finally { window.removeEventListener('click', fallback); }
+  if (unhandled) window.open(url, '_blank', 'noopener');
 }
 
 // --- Social links --------------------------------------------
@@ -672,12 +743,11 @@ function applyClosingCta() {
 function bindClicks(root, signal) {
   root.addEventListener('click', event => {
     const path = event.composedPath();
-    const sitecore = path.find(n => n.dataset?.g100Sitecore);
-    if (sitecore) {
+    const cookie = path.find(n => n.dataset?.g100Cookie);
+    if (cookie) {
       event.preventDefault();
-      window.dispatchEvent(new CustomEvent('g100:sitecore-link', {
-        detail: { id: sitecore.dataset.g100Sitecore, region: regionId, language: currentLanguage },
-      }));
+      event.stopPropagation();
+      openCookiePolicy(cookie.dataset.g100Cookie);
       return;
     }
     // EN/ES link to a non-existent page in Ceros: cancel it (the language switch still runs).
@@ -688,7 +758,10 @@ function bindClicks(root, signal) {
   }, { capture: true, signal });
   root.addEventListener('keydown', event => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
-    const linked = event.composedPath().find(n => n.dataset?.g100Href);
+    const path = event.composedPath();
+    const cookie = path.find(n => n.dataset?.g100Cookie);
+    if (cookie && !path.some(n => n.tagName === 'A')) { event.preventDefault(); openCookiePolicy(cookie.dataset.g100Cookie); return; }
+    const linked = path.find(n => n.dataset?.g100Href);
     if (linked) { event.preventDefault(); navigateTo(linked.dataset.g100Href, linked.dataset.g100NewTab === '1'); }
   }, { capture: true, signal });
 }
@@ -806,7 +879,15 @@ function entryFor(locator, dictKey, logical) {
   const overrides = region?.overrides || {};
   const override = overrides[logical]?.[locator] ?? overrides[dictKey]?.[locator];
   if (override !== undefined) return normalizeEntry(override);
-  if (dictKey === 'en') return null;
+  if (dictKey === 'en') {
+    const variant = englishVariant(logical);
+    const entry = variant ? normalizeEntry(translations[variant][locator]) : null;
+    // Without its own "bold", it keeps the Ceros bold phrases that are still in the text.
+    if (entry && !entry.bold.length) {
+      entry.bold = (originalEnglish[locator]?.[0]?.bold || []).filter(phrase => entry.text.includes(phrase));
+    }
+    return entry;
+  }
   return normalizeEntry(translations[dictKey]?.[locator]);
 }
 
@@ -889,82 +970,153 @@ function updateLanguageSelector(selectorCode, logical = selectorCode) {
   });
 }
 
-// --- Hero "100" animation -------------------------------------
+// --- Page animation replay ("like a reload") ---------------
 
-function heroAnimations() {
-  const found = all('hero-100');
-  const list = found.length ? found : [byId(FALLBACK_IDS.hero100)].filter(Boolean);
-  return list.map(component => {
-    let states = [];
-    try { states = component.states?.list() || []; } catch {}
-    return states.length ? { component, state: states[0], visual: visual(component) } : null;
-  }).filter(Boolean);
+// Ceros starts a component's "on view" interactions (entrance animations,
+// state transitions, delayed show) when it comes into view, and starts them
+// again when the component is hidden and shown. To replay the whole page on a
+// language change, behind the loading screen the script:
+//   - puts the targets of "on view" state transitions back in their initial
+//     state, without a transition (e.g. the hero "100" zoom, the pillars);
+//   - hides the targets of "on view" delayed shows (e.g. the "100" video);
+//   - hides every component that has "on view" interactions.
+// When the loading screen goes away it shows those components again, so Ceros
+// replays everything as on first load: what is in view animates at once, the
+// rest when the visitor scrolls to it. The interactions are read from the
+// Ceros markup, so no component ids are needed.
+// Left alone: the loading screen, the language dropdown and the decades bar
+// (driven by this script). In the timelines (mobile strip and desktop
+// carousel) the slides themselves are left alone, so the strip keeps its
+// layout and position; the content inside each slide is replayed.
+const REPLAY_EXCLUDE = ['loading-screen', 'expand-languages', 'decades-scroll', 'decades-labels', 'decades-dot', 'decade-label'];
+const REPLAY_KEEP_SLIDES = ['swipe-area', 'slides-strip'];
+let replay = null;
+
+function experienceRoot() {
+  const anchor = all('hero-section')[0] || all('loading-screen')[0];
+  return anchor ? rootOf(anchor) : null;
 }
-// The hero intro is a sequence: background panels wipe in, the "100" zooms in
-// (a state with an 800 ms delay) and the headings slide in. Replaying only the
-// zoom leaves an empty gap and a giant "100" sweeping over finished text, so
-// the whole sequence is replayed. Ceros re-runs a component's entrance
-// animation when it is shown again, so the animated hero components are
-// hidden behind the loading screen and shown together with the zoom.
-// Once the zoom is done, Ceros swaps the still "100" for a looping video
-// (shown 5 s after the hero comes into view); it is hidden during the replay
-// and shown again after the same delay, or it would sit on top of the zoom.
-let heroIntroHidden = [];
-let heroVideosHidden = [];
-let heroVideoTimer = null;
-function heroElement() { return all('hero-section')[0]?.getElement?.() || null; }
-function componentsOf(elements) {
-  return elements.map(el => byId(el.closest('[cml-id]')?.getAttribute('cml-id'))).filter(Boolean);
-}
-function heroIntroComponents() {
-  const hero = heroElement();
-  if (!hero) return [];
-  // Only components whose entrance animation already started; the ones still
-  // "initial" never ran at this breakpoint and must stay as they are.
-  return componentsOf([...hero.querySelectorAll('[data-animation-phase]')]
-    .filter(el => el.dataset.animationPhase !== 'initial'));
-}
-function heroVideos() {
-  const hero = heroElement();
-  if (!hero) return [];
-  return componentsOf([...hero.querySelectorAll('cml-video')]).filter(c => {
-    try { return !c.visibility.isHidden(); } catch { return false; }
+function viewInteractions(root) {
+  const triggers = new Map(); // component id -> list of { kind, targets }
+  const carousels = new Set(); // Ceros carousels: their slides must keep their layout
+  const add = (id, entry) => { if (!triggers.has(id)) triggers.set(id, []); triggers.get(id).push(entry); };
+  root.querySelectorAll('script[type="application/cml-interactions+json"]').forEach(script => {
+    let data;
+    try { data = JSON.parse(script.textContent); } catch { return; }
+    (data?.interactions || []).forEach(it => {
+      if (it.action === 'carousel') { carousels.add(it.props?.['target-id'] || data.component); return; }
+      if (it.on !== 'view' || !data.component) return;
+      if (it.action === 'animation') add(data.component, { kind: 'animation', targets: [] });
+      else if (it.action === 'show-hide') {
+        add(data.component, {
+          kind: it.props?.modifier === 'show' ? 'show' : 'other',
+          targets: String(it.props?.['target-ids'] || '').split(/[\s,]+/).filter(Boolean),
+        });
+      }
+    });
   });
+  root.querySelectorAll('cml-interaction[on="view"][action="transition-object-state"]').forEach(el => {
+    const owner = el.closest('cml-defs')?.getAttribute('cml-id')?.split(':')[0];
+    const target = el.getAttribute('target');
+    if (owner && target) add(owner, { kind: 'state', targets: [target] });
+  });
+  // A state target driven by several triggers is an indicator (e.g. the
+  // desktop decades bar follows the timeline slide in view), not an intro.
+  const stateOwners = new Map();
+  triggers.forEach((list, id) => list.forEach(it => {
+    if (it.kind === 'state') it.targets.forEach(t => stateOwners.set(t, (stateOwners.get(t) || 0) + 1));
+  }));
+  const indicators = new Set([...stateOwners].filter(([, n]) => n > 1).map(([t]) => t));
+  return { triggers, carousels, indicators };
 }
-function resetHeroAnimation() {
-  clearTimeout(heroVideoTimer);
-  heroIntroHidden = heroIntroComponents();
-  heroIntroHidden.forEach(hide);
-  heroVideosHidden = [...new Set([...heroVideosHidden, ...heroVideos()])];
-  heroVideosHidden.forEach(hide);
-  heroAnimations().forEach(({ component, state, visual: v }) => {
+function isRendered(component) {
+  try { if (component.visibility.isHidden()) return false; } catch { return false; }
+  const v = visual(component);
+  return !!v && getComputedStyle(v).display !== 'none';
+}
+function resetPageAnimations() {
+  const root = experienceRoot();
+  if (!root) return;
+  if (replay) playPageAnimations(); // a replay still pending: finish it first
+  const { triggers: interactions, carousels, indicators } = viewInteractions(root);
+  const elements = list => list.map(c => c?.getElement?.()).filter(Boolean);
+  const excluded = elements(REPLAY_EXCLUDE.flatMap(l => all(l)));
+  const slideHosts = elements([...REPLAY_KEEP_SLIDES.flatMap(l => all(l)), ...[...carousels].map(byId)]);
+  const isSlide = el => slideHosts.some(host => host === el || el.parentElement?.closest('[cml-id]') === host);
+  const usable = id => {
+    if (indicators.has(id)) return null;
+    const component = byId(id);
+    const el = component?.getElement();
+    return el && !isSlide(el) && !excluded.some(x => x === el || x.contains(el)) ? component : null;
+  };
+  const triggers = new Map(); // id -> { component, shows: [ids] }
+  const stateTargets = new Set();
+  interactions.forEach((list, id) => {
+    const component = usable(id);
+    if (!component || !isRendered(component)) return;
+    // Skip triggers that drive excluded components or swap content ("show-hide-others").
+    if (!list.every(it => it.kind !== 'other' && it.targets.every(usable))) return;
+    triggers.set(id, { component, shows: list.filter(it => it.kind === 'show').flatMap(it => it.targets) });
+    list.forEach(it => { if (it.kind === 'state') it.targets.forEach(t => stateTargets.add(t)); });
+  });
+  // Delayed-show targets are hidden too; Ceros shows them again when their
+  // trigger comes back (chains included, e.g. a sequence of reveals).
+  const showTargets = new Set();
+  triggers.forEach(({ shows }) => shows.forEach(t => { if (byId(t) && isRendered(byId(t))) showTargets.add(t); }));
+
+  // Hiding components shortens the page for a moment, and the browser's scroll
+  // anchoring would then move the view: hold the scroll position until done.
+  const scroller = root.getElementById?.('experience-canvas') || document.scrollingElement;
+  replay = { scroller, scrollTop: scroller?.scrollTop || 0, windowY: window.scrollY, hidden: [], states: [] };
+  if (scroller) scroller.style.overflowAnchor = 'none';
+  stateTargets.forEach(id => {
+    const component = byId(id);
+    let current = null;
+    try { current = component?.states?.current(); } catch {}
+    const v = visual(component);
+    if (!current || !v) return;
     v.style.setProperty('--cml-transition-duration', '0ms');
     v.style.setProperty('--cml-transition-delay', '0ms');
-    try { component.states.deactivate(state); } catch {}
+    try { component.states.deactivate(current); } catch {}
     void v.offsetWidth; // apply the initial state without animation
+    replay.states.push(v);
   });
+  const hideForReplay = (component, reshow) => {
+    if (!component || replay.hidden.some(h => h.component === component)) return;
+    replay.hidden.push({ component, reshow, override: component.getElement().visibilityOverride ?? null });
+    hide(component);
+  };
+  showTargets.forEach(id => hideForReplay(byId(id), false));
+  triggers.forEach(({ component }, id) => hideForReplay(component, !showTargets.has(id)));
 }
-function playHeroAnimation() {
-  const intro = heroIntroHidden;
-  heroIntroHidden = [];
-  heroAnimations().forEach(({ visual: v }) => {
+function playPageAnimations() {
+  const pending = replay;
+  replay = null;
+  if (!pending) return;
+  pending.states.forEach(v => {
     v.style.removeProperty('--cml-transition-duration');
     v.style.removeProperty('--cml-transition-delay');
     void v.offsetWidth;
   });
-  requestAnimationFrame(() => {
-    intro.forEach(show);
-    heroAnimations().forEach(({ component, state }) => { try { component.states.activate(state); } catch {} });
-    if (!heroVideosHidden.length) return;
-    heroVideoTimer = setTimeout(() => {
-      heroVideosHidden.forEach(video => {
-        const media = video.getElement?.()?.querySelector('video');
-        if (media) media.currentTime = 0;
-        show(video);
-      });
-      heroVideosHidden = [];
-    }, CONFIG.HERO_VIDEO_DELAY);
+  pending.hidden.filter(h => h.reshow).forEach(({ component, override }) => {
+    show(component);
+    // Give the visibility back to Ceros (breakpoint rules) if it had no override.
+    if (override === null) { try { component.getElement().visibilityOverride = null; } catch {} }
   });
+  // Ceros lays the shown components out on its next frames: restore the
+  // scroll position until the layout is back, then give anchoring back.
+  const restoreScroll = () => {
+    const { scroller } = pending;
+    if (scroller && scroller.scrollTop !== pending.scrollTop) scroller.scrollTop = pending.scrollTop;
+    if (Math.abs(window.scrollY - pending.windowY) > 1) window.scrollTo({ top: pending.windowY, behavior: 'instant' });
+  };
+  restoreScroll();
+  const until = performance.now() + 300;
+  const hold = () => {
+    if (performance.now() < until) { restoreScroll(); requestAnimationFrame(hold); return; }
+    if (pending.scroller) pending.scroller.style.overflowAnchor = '';
+  };
+  requestAnimationFrame(hold);
 }
 
 // --- Language switch -----------------------------------------
@@ -976,9 +1128,9 @@ async function setLanguage(logical, { initial = false } = {}) {
   if (!initial) all('loading-screen').forEach(show);
   const start = performance.now();
   try {
-    if (!initial) { await sleep(50); resetHeroAnimation(); }
+    if (!initial) { await sleep(50); resetPageAnimations(); }
     CONTENT_LOCATORS.forEach(l => all(l).forEach(clearCustomBold));
-    if (!(initial && dictKey === 'en')) applyTranslations(dictKey, logical);
+    if (!(initial && dictKey === 'en' && !englishVariant(logical))) applyTranslations(dictKey, logical);
     currentLanguage = logical;
     updateLanguageSelector(selectorLanguage(logical), logical);
     if (region) { updateFooterLabels(); scheduleDividerFix(); }
@@ -995,7 +1147,7 @@ async function setLanguage(logical, { initial = false } = {}) {
   } finally {
     if (!initial) {
       all('loading-screen').forEach(hide);
-      playHeroAnimation();
+      playPageAnimations();
       isChangingLanguage = false;
     }
   }
@@ -1029,9 +1181,9 @@ function reveal(reason) {
   if (!hiddenForInitial || container.style.visibility !== 'hidden') return;
   container.style.visibility = '';
   log('Visible:', reason);
-  // The hero animation may have run while hidden: replay it.
-  resetHeroAnimation();
-  requestAnimationFrame(playHeroAnimation);
+  // The intro animations may have run while hidden: replay them.
+  resetPageAnimations();
+  requestAnimationFrame(playPageAnimations);
 }
 
 async function bindPage() {
@@ -1087,7 +1239,7 @@ async function init() {
   log('Region:', regionId, `(${source})`, '— language:', currentLanguage);
 
   // Hide only when translating on load (avoids a flash of English).
-  if (contentLanguage(currentLanguage) !== 'en') hideUntilReady();
+  if (contentLanguage(currentLanguage) !== 'en' || englishVariant(currentLanguage)) hideUntilReady();
 
   try {
     await connectAndBind();

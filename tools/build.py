@@ -1,8 +1,11 @@
 """
 Builds, from src/gallagher-100.js and data/:
-  1. sitecore/100 Years Full HTML.txt  -> what is sent to the web team (embed + script, ready to paste).
+  1. sitecore/100 Years Full HTML.txt  -> what is sent to the web team (embed + script, ready to paste,
+                                          the same on every regional page).
   2. <out>/                            -> test site that mimics Sitecore: one page per region at its
                                           path (/co/100/, /pe/100/, /100/ for the US) + index + data/.
+                                          Every page has the same snippet; the script finds the region
+                                          from the path.
 
 Usage:
     python tools/build.py --data-base https://USER.github.io/REPO/data [--out site]
@@ -22,19 +25,33 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_MANIFEST = "https://arthur-j-gallagher.ceros.site/100-years/manifest.v1.json"
 
 
-def snippet(script, manifest, analytics, region_id, data_base):
+def snippet(script, manifest, analytics, data_base):
     code = script.replace("__G100_DATA_BASE__", data_base.rstrip("/"))
-    return f"""<!-- ============================================================
-  GALLAGHER 100 YEARS — Ceros Flex Inline + host script
-  On each regional page ONLY data-gallagher-region changes
-  (see WEB_TEAM_INSTRUCTIONS.md). Region of this copy: {region_id}
-============================================================ -->
-<div data-flex-inline style="height: 100vh" data-flex-manifest-url="{manifest}" data-ceros-analytics="{analytics}" data-gallagher-region="{region_id}"></div>
+    return f"""<!-- ========================================================= -->
+<!-- GALLAGHER 100-YEAR ANNIVERSARY                            -->
+<!-- SITECORE FLEX INLINE IMPLEMENTATION                       -->
+<!-- ONE EMBED + ONE SCRIPT, THE SAME ON EVERY REGIONAL PAGE   -->
+<!-- ========================================================= -->
+
+<!-- CEROS FLEX INLINE EMBED -->
+
+<div data-flex-inline style="height: 100vh" data-flex-manifest-url="{manifest}" data-ceros-analytics="{analytics}"></div>
 <script src="https://assets.ceros.site/js/flex-client.js"></script>
+
+
+<!-- ========================================================= -->
+<!-- GALLAGHER 100 YEARS: HOST SCRIPT                          -->
+<!-- Region from the page path (/co/100/, /pe/100/, /100/...)  -->
+<!-- Data: regions.json + translations.json                    -->
+<!-- ========================================================= -->
 
 <script type="module">
 {code.strip()}
 </script>
+
+<!-- ========================================================= -->
+<!-- END: GALLAGHER 100-YEAR SITECORE IMPLEMENTATION           -->
+<!-- ========================================================= -->
 """
 
 
@@ -73,13 +90,12 @@ def main():
 
     script = open(os.path.join(ROOT, "src", "gallagher-100.js"), encoding="utf-8").read()
     regions = json.load(open(os.path.join(ROOT, "data", "regions.json"), encoding="utf-8"))
-    default_id = regions["defaultRegion"]
 
     if not a.no_snippet:
         os.makedirs(os.path.join(ROOT, "sitecore"), exist_ok=True)
         path = os.path.join(ROOT, "sitecore", "100 Years Full HTML.txt")
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(snippet(script, a.manifest, "enabled", default_id, a.data_base))
+            fh.write(snippet(script, a.manifest, "enabled", a.data_base))
         print("snippet ->", path)
 
     out = os.path.abspath(a.out)
@@ -100,10 +116,10 @@ def main():
         with open(os.path.join(page_dir, "index.html"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(PAGE.format(
                 lang=r["defaultLanguage"], title=f"100 Years — {html.escape(r.get('name', rid))} (test)",
-                snippet=snippet(script, a.manifest, a.analytics, rid, a.data_base),
+                snippet=snippet(script, a.manifest, a.analytics, a.data_base),
                 region_id=rid, index=index_link))
         rows.append(f'<tr><td>{html.escape(r.get("name", rid))}</td><td><code>{rid}</code></td>'
-                    f'<td>{r["defaultLanguage"]}</td><td>{len(r.get("footer", []))}</td>'
+                    f'<td>{r["defaultLanguage"]}</td><td>{len(r.get("footer", [])) + (0 if r.get("cookiePolicy") is False or not (regions.get("cookiePolicy") or r.get("cookiePolicy")) else 1)}</td>'
                     f'<td>{len(r.get("social", {}))}</td><td><a href="{rel}/">{r["path"]}</a></td></tr>')
 
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8", newline="\n") as fh:
@@ -115,9 +131,9 @@ table{{border-collapse:collapse;width:100%}}td,th{{border-bottom:1px solid #ddd;
 code{{background:#f3f3f3;padding:1px 4px}}</style></head><body>
 <h1>100 Years of Gallagher — test pages by region</h1>
 <p>Each page mimics a regional Sitecore page: it contains exactly the snippet delivered to the web team
-(Ceros inline embed + script), and only <code>data-gallagher-region</code> changes.</p>
+(Ceros inline embed + script), the same on every page. The script finds the region from the page path.</p>
 <p>Ceros experience: <code>{html.escape(a.manifest)}</code><br>Data: <code>{html.escape(a.data_base)}</code></p>
-<table><thead><tr><th>Site</th><th>Region</th><th>Language</th><th>Footer links</th><th>Social</th><th>Page</th></tr></thead>
+<table><thead><tr><th>Site</th><th>Region</th><th>Language</th><th>Footer links (incl. Cookie Policy)</th><th>Social</th><th>Page</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></body></html>
 """)
     print(f"test site -> {out} ({len(rows)} regions)")
