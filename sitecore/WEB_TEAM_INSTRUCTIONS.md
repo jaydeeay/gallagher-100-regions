@@ -3,7 +3,7 @@
 ## What changes compared to the previous file
 - The **5 previous scripts** (full height, timeline, language dropdown, translations, regional configuration) are replaced by **a single one**, with the same behavior and one Ceros connection instead of five.
 - Based on the region, the script sets the initial language, the "Get started with Gallagher" button link, the meta-footer links, the Cookie Policy link and the social links. The data is read from public JSON files, so **changing a link or a text does not require touching Sitecore**.
-- When the language changes, the whole page replays its animations, as on first load.
+- Every text, English included, comes from `translations.json`, so switching back to English keeps its formatting.
 - The Cookie Policy link in the Ceros footer opens the site's CookieReports panel (see below).
 - UK English (`en-gb`) uses British spelling where the Ceros text differs.
 
@@ -40,7 +40,7 @@ A page that matches no region uses `us`.
 - `data-g100-qa="true"` — allows forcing the region with `?g100-region=xx` (test environments only).
 
 ## Cookie Policy
-Every region gets a Cookie Policy link as the last item of the Ceros meta-footer (`cookiePolicy` in `regions.json`, the same URL for all regions for now; a region can have its own URL or none).
+Every region gets a Cookie Policy link as the last item of the Ceros meta-footer (`cookiePolicy` in `regions.json`): its place follows the region's official footer and its `href` is the region's CookieReports policy page in the region's language. When the page is shown in another language, the label says so, e.g. "Cookie Policy (in Spanish)". Philippines and Sweden (Finnish) have none, as on their sites.
 
 On ajg.com the CookieReports script opens its cookie panel when a link to `policy.cookiereports.com` is clicked. It only finds links in the page itself, and the Ceros footer is rendered inside a shadow root, so on its own the link would just open the policy page. The script handles it:
 - the footer link keeps the real policy URL in its `href` and the `CookieReportsLink` class;

@@ -7,7 +7,18 @@
     "fr-ch": "fr-be"
   },
   "cookiePolicy": {
-    "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.html",
+    "url": "https://policy.cookiereports.com/d98d36c8-en-gb.html",
+    "urls": {
+      "es": "https://policy.cookiereports.com/d98d36c8-es.html",
+      "pt": "https://policy.cookiereports.com/d98d36c8-pt-br.html",
+      "zh": "https://policy.cookiereports.com/d98d36c8-zh-tw.html",
+      "fr-be": "https://policy.cookiereports.com/d98d36c8-fr.html",
+      "fr-ca": "https://policy.cookiereports.com/d98d36c8-fr.html",
+      "nl": "https://policy.cookiereports.com/d98d36c8-nl.html",
+      "sv": "https://policy.cookiereports.com/d98d36c8-sv-se.html",
+      "de": "https://policy.cookiereports.com/d98d36c8-de.html",
+      "tr": "https://policy.cookiereports.com/d98d36c8-tr.html"
+    },
     "labels": {
       "en": "Cookie Policy",
       "es": "Política de Cookies",
@@ -15,11 +26,738 @@
       "nl": "Cookiebeleid",
       "fr-be": "Politique en matière de cookies",
       "fr-ca": "Politique relative aux témoins",
-      "de": "Cookie Policy",
+      "de": "Cookie-Richtlinie",
       "sv": "Cookiepolicy",
       "fi": "Evästekäytäntö",
       "tr": "Tanımlama Bilgisi Politikası",
       "zh": "Cookie政策"
+    },
+    "languageNotes": {
+      "en": {
+        "en": "(in English)",
+        "es": "(en inglés)",
+        "pt": "(em inglês)",
+        "fr-be": "(en anglais)",
+        "fr-ca": "(en anglais)",
+        "nl": "(in het Engels)",
+        "de": "(auf Englisch)",
+        "sv": "(på engelska)",
+        "fi": "(englanniksi)",
+        "tr": "(İngilizce)",
+        "zh": "（英文）"
+      },
+      "es": {
+        "en": "(in Spanish)",
+        "es": "(en español)",
+        "pt": "(em espanhol)",
+        "fr-be": "(en espagnol)",
+        "fr-ca": "(en espagnol)",
+        "nl": "(in het Spaans)",
+        "de": "(auf Spanisch)",
+        "sv": "(på spanska)",
+        "fi": "(espanjaksi)",
+        "tr": "(İspanyolca)",
+        "zh": "（西班牙文）"
+      },
+      "pt": {
+        "en": "(in Portuguese)",
+        "es": "(en portugués)",
+        "pt": "(em português)",
+        "fr-be": "(en portugais)",
+        "fr-ca": "(en portugais)",
+        "nl": "(in het Portugees)",
+        "de": "(auf Portugiesisch)",
+        "sv": "(på portugisiska)",
+        "fi": "(portugaliksi)",
+        "tr": "(Portekizce)",
+        "zh": "（葡萄牙文）"
+      },
+      "fr": {
+        "en": "(in French)",
+        "es": "(en francés)",
+        "pt": "(em francês)",
+        "fr-be": "(en français)",
+        "fr-ca": "(en français)",
+        "nl": "(in het Frans)",
+        "de": "(auf Französisch)",
+        "sv": "(på franska)",
+        "fi": "(ranskaksi)",
+        "tr": "(Fransızca)",
+        "zh": "（法文）"
+      },
+      "nl": {
+        "en": "(in Dutch)",
+        "es": "(en neerlandés)",
+        "pt": "(em neerlandês)",
+        "fr-be": "(en néerlandais)",
+        "fr-ca": "(en néerlandais)",
+        "nl": "(in het Nederlands)",
+        "de": "(auf Niederländisch)",
+        "sv": "(på nederländska)",
+        "fi": "(hollanniksi)",
+        "tr": "(Felemenkçe)",
+        "zh": "（荷蘭文）"
+      },
+      "de": {
+        "en": "(in German)",
+        "es": "(en alemán)",
+        "pt": "(em alemão)",
+        "fr-be": "(en allemand)",
+        "fr-ca": "(en allemand)",
+        "nl": "(in het Duits)",
+        "de": "(auf Deutsch)",
+        "sv": "(på tyska)",
+        "fi": "(saksaksi)",
+        "tr": "(Almanca)",
+        "zh": "（德文）"
+      },
+      "sv": {
+        "en": "(in Swedish)",
+        "es": "(en sueco)",
+        "pt": "(em sueco)",
+        "fr-be": "(en suédois)",
+        "fr-ca": "(en suédois)",
+        "nl": "(in het Zweeds)",
+        "de": "(auf Schwedisch)",
+        "sv": "(på svenska)",
+        "fi": "(ruotsiksi)",
+        "tr": "(İsveççe)",
+        "zh": "（瑞典文）"
+      },
+      "tr": {
+        "en": "(in Turkish)",
+        "es": "(en turco)",
+        "pt": "(em turco)",
+        "fr-be": "(en turc)",
+        "fr-ca": "(en turc)",
+        "nl": "(in het Turks)",
+        "de": "(auf Türkisch)",
+        "sv": "(på turkiska)",
+        "fi": "(turkiksi)",
+        "tr": "(Türkçe)",
+        "zh": "（土耳其文）"
+      },
+      "zh": {
+        "en": "(in Chinese)",
+        "es": "(en chino)",
+        "pt": "(em chinês)",
+        "fr-be": "(en chinois)",
+        "fr-ca": "(en chinois)",
+        "nl": "(in het Chinees)",
+        "de": "(auf Chinesisch)",
+        "sv": "(på kinesiska)",
+        "fi": "(kiinaksi)",
+        "tr": "(Çince)",
+        "zh": "（中文）"
+      }
+    }
+  },
+  "footerLabels": {
+    "Accessibility": {
+      "es": "Accesibilidad",
+      "pt": "Acessibilidade",
+      "fr-be": "Accessibilité",
+      "fr-ca": "Politique d'accessibilité",
+      "nl": "Toegankelijkheid",
+      "de": "Barrierefreiheit",
+      "sv": "Tillgänglighet",
+      "fi": "Saavutettavuus",
+      "tr": "Erişilebilirlik",
+      "zh": "無障礙"
+    },
+    "Article 45": {
+      "es": "Artículo 45",
+      "pt": "Artigo 45",
+      "fr-be": "Article 45",
+      "fr-ca": "Article 45",
+      "nl": "Artikel 45",
+      "de": "Artikel 45",
+      "sv": "Artikel 45",
+      "fi": "Artikla 45",
+      "tr": "Madde 45",
+      "zh": "第 45 條"
+    },
+    "Broker Disclosure": {
+      "es": "Divulgación del corredor",
+      "pt": "Divulgação do corretor",
+      "fr-be": "Informations sur le courtier",
+      "fr-ca": "Divulgation des courtiers",
+      "nl": "Informatie over de makelaar",
+      "de": "Offenlegung des Maklers",
+      "sv": "Mäklarinformation",
+      "fi": "Meklarin tiedot",
+      "tr": "Broker Bilgilendirmesi",
+      "zh": "經紀人揭露事項"
+    },
+    "Code of Conduct": {
+      "es": "Código de Conducta",
+      "pt": "Código de Conduta",
+      "fr-be": "Code de conduite",
+      "fr-ca": "Code de conduite",
+      "nl": "Gedragscode",
+      "de": "Verhaltenskodex",
+      "sv": "Uppförandekod",
+      "fi": "Toimintaohjeet",
+      "tr": "Davranış Kuralları",
+      "zh": "行為準則"
+    },
+    "Compensation Disclosure": {
+      "es": "Divulgación de compensaciones",
+      "pt": "Divulgação de remuneração",
+      "fr-be": "Divulgation de la rémunération",
+      "fr-ca": "Divulgation de la rémunération",
+      "nl": "Informatie over vergoedingen",
+      "de": "Offenlegung der Vergütung",
+      "sv": "Information om ersättning",
+      "fi": "Palkkiotiedot",
+      "tr": "Ücret Bilgilendirmesi",
+      "zh": "報酬揭露"
+    },
+    "Complaints": {
+      "es": "Reclamos",
+      "pt": "Reclamações",
+      "fr-be": "Plaintes",
+      "fr-ca": "Plaintes",
+      "nl": "Klachten",
+      "de": "Beschwerden",
+      "sv": "Klagomål",
+      "fi": "Valitukset",
+      "tr": "Şikayetler",
+      "zh": "申訴"
+    },
+    "Complaints Handling Policy": {
+      "es": "Política de gestión de reclamos",
+      "pt": "Política de tratamento de reclamações",
+      "fr-be": "Politique de traitement des plaintes",
+      "fr-ca": "Politique de traitement des plaintes",
+      "nl": "Klachtenbeleid",
+      "de": "Richtlinie zum Beschwerdemanagement",
+      "sv": "Policy för klagomålshantering",
+      "fi": "Valitusten käsittelyperiaatteet",
+      "tr": "Şikayet Yönetimi Politikası",
+      "zh": "申訴處理政策"
+    },
+    "Complaints Information": {
+      "es": "Información sobre reclamos",
+      "pt": "Informações sobre reclamações",
+      "fr-be": "Informations sur les plaintes",
+      "fr-ca": "Informations sur les plaintes",
+      "nl": "Informatie over klachten",
+      "de": "Informationen zu Beschwerden",
+      "sv": "Information om klagomål",
+      "fi": "Tietoa valituksista",
+      "tr": "Şikayetlerle İlgili Bilgiler",
+      "zh": "申訴資訊"
+    },
+    "Complaints Process": {
+      "es": "Proceso de reclamos",
+      "pt": "Processo de reclamações",
+      "fr-be": "Processus de traitement des plaintes",
+      "fr-ca": "Processus de traitement des plaintes",
+      "nl": "Klachtenprocedure",
+      "de": "Beschwerdeverfahren",
+      "sv": "Klagomålsprocess",
+      "fi": "Valitusprosessi",
+      "tr": "Şikayet Süreci",
+      "zh": "申訴流程"
+    },
+    "Compliance Notices": {
+      "es": "Avisos de cumplimiento",
+      "pt": "Avisos de conformidade",
+      "fr-be": "Avis de conformité",
+      "fr-ca": "Avis de conformité",
+      "nl": "Nalevingsberichten",
+      "de": "Compliance-Hinweise",
+      "sv": "Efterlevnadsmeddelanden",
+      "fi": "Vaatimustenmukaisuusilmoitukset",
+      "tr": "Uyum Bildirimleri",
+      "zh": "法規遵循聲明"
+    },
+    "Contact Us": {
+      "es": "Contáctenos",
+      "pt": "Fale conosco",
+      "fr-be": "Nous contacter",
+      "fr-ca": "Nous joindre",
+      "nl": "Contact",
+      "de": "Kontakt",
+      "sv": "Kontakta oss",
+      "fi": "Ota yhteyttä",
+      "tr": "Bize Ulaşın",
+      "zh": "聯絡我們"
+    },
+    "Cumplimiento y responsabilidad corporativa": {
+      "en": "Compliance and Corporate Responsibility",
+      "es": "Cumplimiento y responsabilidad corporativa",
+      "pt": "Conformidade e responsabilidade corporativa",
+      "fr-be": "Conformité et responsabilité d'entreprise",
+      "fr-ca": "Conformité et responsabilité d'entreprise",
+      "nl": "Compliance en maatschappelijk verantwoord ondernemen",
+      "de": "Compliance und Unternehmensverantwortung",
+      "sv": "Regelefterlevnad och företagsansvar",
+      "fi": "Vaatimustenmukaisuus ja yritysvastuu",
+      "tr": "Uyum ve Kurumsal Sorumluluk",
+      "zh": "法規遵循與企業責任"
+    },
+    "Código de Conducta de APECOSE": {
+      "en": "APECOSE Code of Conduct",
+      "es": "Código de Conducta de APECOSE",
+      "pt": "Código de Conduta da APECOSE",
+      "fr-be": "Code de conduite de l'APECOSE",
+      "fr-ca": "Code de conduite de l'APECOSE",
+      "nl": "Gedragscode van APECOSE",
+      "de": "Verhaltenskodex der APECOSE",
+      "sv": "APECOSE:s uppförandekod",
+      "fi": "APECOSEn toimintaohjeet",
+      "tr": "APECOSE Davranış Kuralları",
+      "zh": "APECOSE 行為準則"
+    },
+    "Defensor del Consumidor Financiero": {
+      "en": "Financial Consumer Ombudsman",
+      "es": "Defensor del Consumidor Financiero",
+      "pt": "Ouvidoria do Consumidor Financeiro",
+      "fr-be": "Médiateur du consommateur financier",
+      "fr-ca": "Médiateur du consommateur financier",
+      "nl": "Ombudsman voor financiële consumenten",
+      "de": "Ombudsstelle für Finanzverbraucher",
+      "sv": "Ombudsman för finansiella konsumenter",
+      "fi": "Rahoituspalvelujen kuluttaja-asiamies",
+      "tr": "Finansal Tüketici Ombudsmanı",
+      "zh": "金融消費者申訴專員"
+    },
+    "Do Not Sell or Share My Personal Information - US Residents": {
+      "es": "No vender ni compartir mi información personal - Residentes de EE. UU.",
+      "pt": "Não vender nem compartilhar minhas informações pessoais - Residentes nos EUA",
+      "fr-be": "Ne pas vendre ni partager mes informations personnelles - Résidents des États-Unis",
+      "fr-ca": "Ne pas vendre ni partager mes renseignements personnels - Résidents des États-Unis",
+      "nl": "Mijn persoonsgegevens niet verkopen of delen - Inwoners van de VS",
+      "de": "Meine personenbezogenen Daten nicht verkaufen oder weitergeben - Einwohner der USA",
+      "sv": "Sälj eller dela inte mina personuppgifter - Invånare i USA",
+      "fi": "Älä myy tai jaa henkilötietojani - Yhdysvaltojen asukkaat",
+      "tr": "Kişisel Bilgilerimi Satmayın veya Paylaşmayın - ABD'de Yaşayanlar",
+      "zh": "請勿出售或分享我的個人資訊 - 美國居民"
+    },
+    "EEA Privacy Notice": {
+      "es": "Aviso de privacidad del EEE",
+      "pt": "Aviso de privacidade do EEE",
+      "fr-be": "Avis de confidentialité EEE",
+      "fr-ca": "Avis de confidentialité EEE",
+      "nl": "Privacyverklaring EER",
+      "de": "Datenschutzhinweis für den EWR",
+      "sv": "Integritetsmeddelande för EES",
+      "fi": "ETA-alueen tietosuojaseloste",
+      "tr": "AEA Gizlilik Bildirimi",
+      "zh": "歐洲經濟區隱私權聲明"
+    },
+    "Email Disclaimer": {
+      "es": "Aviso legal sobre correo electrónico",
+      "pt": "Aviso legal sobre e-mail",
+      "fr-be": "Avertissement relatif aux courriels",
+      "fr-ca": "Avis de non-responsabilité relatif aux courriels",
+      "nl": "Disclaimer voor e-mail",
+      "de": "E-Mail-Haftungsausschluss",
+      "sv": "Ansvarsfriskrivning för e-post",
+      "fi": "Sähköpostin vastuuvapauslauseke",
+      "tr": "E-posta Sorumluluk Reddi",
+      "zh": "電子郵件免責聲明"
+    },
+    "Enlightenment Text": {
+      "es": "Texto informativo",
+      "pt": "Texto informativo",
+      "fr-be": "Note d'information",
+      "fr-ca": "Note d'information",
+      "nl": "Informatieve tekst",
+      "de": "Informationstext",
+      "sv": "Informationstext",
+      "fi": "Tiedote",
+      "tr": "Aydınlatma Metni",
+      "zh": "告知事項"
+    },
+    "Gallagher Benefit Legal and Regulatory Information": {
+      "es": "Información legal y regulatoria de Gallagher Benefit",
+      "pt": "Informações legais e regulatórias da Gallagher Benefit",
+      "fr-be": "Informations juridiques et réglementaires de Gallagher Benefit",
+      "fr-ca": "Informations juridiques et réglementaires de Gallagher Benefit",
+      "nl": "Juridische en regelgevende informatie van Gallagher Benefit",
+      "de": "Rechtliche und regulatorische Informationen von Gallagher Benefit",
+      "sv": "Juridisk och regulatorisk information för Gallagher Benefit",
+      "fi": "Gallagher Benefitin juridiset ja sääntelytiedot",
+      "tr": "Gallagher Benefit Yasal ve Düzenleyici Bilgiler",
+      "zh": "Gallagher Benefit 法律與監管資訊"
+    },
+    "Gallagher Brokerage Legal and Regulatory Information": {
+      "es": "Información legal y regulatoria de Gallagher Brokerage",
+      "pt": "Informações legais e regulatórias da Gallagher Brokerage",
+      "fr-be": "Informations juridiques et réglementaires de Gallagher Brokerage",
+      "fr-ca": "Informations juridiques et réglementaires de Gallagher Brokerage",
+      "nl": "Juridische en regelgevende informatie van Gallagher Brokerage",
+      "de": "Rechtliche und regulatorische Informationen von Gallagher Brokerage",
+      "sv": "Juridisk och regulatorisk information för Gallagher Brokerage",
+      "fi": "Gallagher Brokeragen juridiset ja sääntelytiedot",
+      "tr": "Gallagher Brokerage Yasal ve Düzenleyici Bilgiler",
+      "zh": "Gallagher Brokerage 法律與監管資訊"
+    },
+    "Gallagher Global Privacy Notice": {
+      "es": "Aviso de privacidad global de Gallagher",
+      "pt": "Aviso de privacidade global da Gallagher",
+      "fr-be": "Avis de confidentialité mondial de Gallagher",
+      "fr-ca": "Avis de confidentialité mondial de Gallagher",
+      "nl": "Wereldwijde privacyverklaring van Gallagher",
+      "de": "Globale Datenschutzmitteilung von Gallagher",
+      "sv": "Gallaghers globala integritetsmeddelande",
+      "fi": "Gallagherin maailmanlaajuinen tietosuojaseloste",
+      "tr": "Gallagher Küresel Gizlilik Bildirimi",
+      "zh": "安睿嘉爾全球隱私通知"
+    },
+    "Gallagher Securities Global Privacy Notice": {
+      "es": "Aviso de privacidad global de Gallagher Securities",
+      "pt": "Aviso de privacidade global da Gallagher Securities",
+      "fr-be": "Avis de confidentialité mondial de Gallagher Securities",
+      "fr-ca": "Avis de confidentialité mondial de Gallagher Securities",
+      "nl": "Wereldwijde privacyverklaring van Gallagher Securities",
+      "de": "Globale Datenschutzmitteilung von Gallagher Securities",
+      "sv": "Gallagher Securities globala integritetsmeddelande",
+      "fi": "Gallagher Securitiesin maailmanlaajuinen tietosuojaseloste",
+      "tr": "Gallagher Securities Küresel Gizlilik Bildirimi",
+      "zh": "Gallagher Securities 全球隱私通知"
+    },
+    "Gallagher STEP Request Form": {
+      "es": "Formulario de solicitud de Gallagher STEP",
+      "pt": "Formulário de solicitação do Gallagher STEP",
+      "fr-be": "Formulaire de demande Gallagher STEP",
+      "fr-ca": "Formulaire de demande Gallagher STEP",
+      "nl": "Aanvraagformulier Gallagher STEP",
+      "de": "Antragsformular für Gallagher STEP",
+      "sv": "Ansökningsformulär för Gallagher STEP",
+      "fi": "Gallagher STEP -hakulomake",
+      "tr": "Gallagher STEP Talep Formu",
+      "zh": "Gallagher STEP 申請表"
+    },
+    "General Terms and Conditions": {
+      "es": "Términos y condiciones generales",
+      "pt": "Termos e condições gerais",
+      "fr-be": "Conditions générales",
+      "fr-ca": "Conditions générales",
+      "nl": "Algemene voorwaarden",
+      "de": "Allgemeine Geschäftsbedingungen",
+      "sv": "Allmänna villkor",
+      "fi": "Yleiset ehdot",
+      "tr": "Genel Hüküm ve Koşullar",
+      "zh": "一般條款與條件"
+    },
+    "Global Privacy Notice": {
+      "es": "Aviso de privacidad global",
+      "pt": "Aviso de privacidade global",
+      "fr-be": "Avis de confidentialité mondial",
+      "fr-ca": "Avis de confidentialité mondial",
+      "nl": "Wereldwijde privacyverklaring",
+      "de": "Globale Datenschutzmitteilung",
+      "sv": "Globalt integritetsmeddelande",
+      "fi": "Maailmanlaajuinen tietosuojaseloste",
+      "tr": "Küresel Gizlilik Bildirimi",
+      "zh": "全球隱私通知"
+    },
+    "Global Privacy Policy": {
+      "es": "Política de privacidad global",
+      "pt": "Política de privacidade global",
+      "fr-be": "Politique de confidentialité mondiale",
+      "fr-ca": "Politique de confidentialité mondiale",
+      "nl": "Wereldwijd privacybeleid",
+      "de": "Globale Datenschutzrichtlinie",
+      "sv": "Global integritetspolicy",
+      "fi": "Maailmanlaajuinen tietosuojakäytäntö",
+      "tr": "Küresel Gizlilik Politikası",
+      "zh": "全球隱私權政策"
+    },
+    "Investor Relations": {
+      "es": "Relación con inversionistas",
+      "pt": "Relações com investidores",
+      "fr-be": "Relations avec les investisseurs",
+      "fr-ca": "Relations avec les investisseurs",
+      "nl": "Investeerdersrelaties",
+      "de": "Investor Relations",
+      "sv": "Investerarrelationer",
+      "fi": "Sijoittajasuhteet",
+      "tr": "Yatırımcı İlişkileri",
+      "zh": "投資人關係"
+    },
+    "Legal & Regulatory Information": {
+      "es": "Información legal y regulatoria",
+      "pt": "Informações legais e regulatórias",
+      "fr-be": "Informations juridiques et réglementaires",
+      "fr-ca": "Informations juridiques et réglementaires",
+      "nl": "Juridische en regelgevende informatie",
+      "de": "Rechtliche und regulatorische Informationen",
+      "sv": "Juridisk och regulatorisk information",
+      "fi": "Juridiset ja sääntelytiedot",
+      "tr": "Yasal ve Düzenleyici Bilgiler",
+      "zh": "法律與監管資訊"
+    },
+    "Legal and Regulatory Information": {
+      "es": "Información legal y regulatoria",
+      "pt": "Informações legais e regulatórias",
+      "fr-be": "Informations juridiques et réglementaires",
+      "fr-ca": "Informations juridiques et réglementaires",
+      "nl": "Juridische en regelgevende informatie",
+      "de": "Rechtliche und regulatorische Informationen",
+      "sv": "Juridisk och regulatorisk information",
+      "fi": "Juridiset ja sääntelytiedot",
+      "tr": "Yasal ve Düzenleyici Bilgiler",
+      "zh": "法律與監管資訊"
+    },
+    "Legal Disclosure": {
+      "es": "Aviso legal",
+      "pt": "Aviso legal",
+      "fr-be": "Mentions légales",
+      "fr-ca": "Mentions légales",
+      "nl": "Juridische kennisgeving",
+      "de": "Impressum",
+      "sv": "Juridiskt meddelande",
+      "fi": "Oikeudellinen ilmoitus",
+      "tr": "Yasal Bildirim",
+      "zh": "法律聲明"
+    },
+    "Legal Information": {
+      "es": "Información legal",
+      "pt": "Informações legais",
+      "fr-be": "Informations juridiques",
+      "fr-ca": "Informations juridiques",
+      "nl": "Juridische informatie",
+      "de": "Rechtliche Hinweise",
+      "sv": "Juridisk information",
+      "fi": "Oikeudelliset tiedot",
+      "tr": "Yasal Bilgiler",
+      "zh": "法律資訊"
+    },
+    "Locations": {
+      "es": "Ubicaciones",
+      "pt": "Localizações",
+      "fr-be": "Nos bureaux",
+      "fr-ca": "Nos bureaux",
+      "nl": "Locaties",
+      "de": "Standorte",
+      "sv": "Kontor",
+      "fi": "Toimipisteet",
+      "tr": "Ofislerimiz",
+      "zh": "辦公室據點"
+    },
+    "Make a Payment": {
+      "es": "Realizar un pago",
+      "pt": "Fazer um pagamento",
+      "fr-be": "Effectuer un paiement",
+      "fr-ca": "Effectuer un paiement",
+      "nl": "Betaling uitvoeren",
+      "de": "Zahlung vornehmen",
+      "sv": "Gör en betalning",
+      "fi": "Suorita maksu",
+      "tr": "Ödeme Yapın",
+      "zh": "付款"
+    },
+    "Modern Slavery": {
+      "es": "Esclavitud moderna",
+      "pt": "Escravidão moderna",
+      "fr-be": "Esclavage moderne",
+      "fr-ca": "Esclavage moderne",
+      "nl": "Moderne slavernij",
+      "de": "Moderne Sklaverei",
+      "sv": "Modernt slaveri",
+      "fi": "Nykyaikainen orjuus",
+      "tr": "Modern Kölelik",
+      "zh": "現代奴役"
+    },
+    "Notices": {
+      "es": "Avisos",
+      "pt": "Avisos",
+      "fr-be": "Avis",
+      "fr-ca": "Avis",
+      "nl": "Kennisgevingen",
+      "de": "Hinweise",
+      "sv": "Meddelanden",
+      "fi": "Ilmoitukset",
+      "tr": "Bildirimler",
+      "zh": "公告"
+    },
+    "OnePlace Login": {
+      "es": "Iniciar sesión en OnePlace",
+      "pt": "Acesso ao OnePlace",
+      "fr-be": "Connexion à OnePlace",
+      "fr-ca": "Connexion à OnePlace",
+      "nl": "Inloggen bij OnePlace",
+      "de": "OnePlace-Anmeldung",
+      "sv": "Logga in på OnePlace",
+      "fi": "OnePlace-kirjautuminen",
+      "tr": "OnePlace Girişi",
+      "zh": "OnePlace 登入"
+    },
+    "Policies and Codes": {
+      "es": "Políticas y códigos",
+      "pt": "Políticas e códigos",
+      "fr-be": "Politiques et codes",
+      "fr-ca": "Politiques et codes",
+      "nl": "Beleid en codes",
+      "de": "Richtlinien und Kodizes",
+      "sv": "Policyer och koder",
+      "fi": "Toimintaperiaatteet ja ohjeet",
+      "tr": "Politikalar ve Kurallar",
+      "zh": "政策與守則"
+    },
+    "Política de Prevención de Delitos": {
+      "en": "Crime Prevention Policy",
+      "es": "Política de Prevención de Delitos",
+      "pt": "Política de prevenção de crimes",
+      "fr-be": "Politique de prévention des délits",
+      "fr-ca": "Politique de prévention des délits",
+      "nl": "Beleid ter voorkoming van strafbare feiten",
+      "de": "Richtlinie zur Verhinderung von Straftaten",
+      "sv": "Policy för brottsförebyggande arbete",
+      "fi": "Rikosten ennaltaehkäisyn toimintaperiaatteet",
+      "tr": "Suç Önleme Politikası",
+      "zh": "犯罪防制政策"
+    },
+    "Política de Protección de Datos Personales": {
+      "en": "Personal Data Protection Policy",
+      "es": "Política de Protección de Datos Personales",
+      "pt": "Política de proteção de dados pessoais",
+      "fr-be": "Politique de protection des données personnelles",
+      "fr-ca": "Politique de protection des renseignements personnels",
+      "nl": "Beleid inzake de bescherming van persoonsgegevens",
+      "de": "Richtlinie zum Schutz personenbezogener Daten",
+      "sv": "Policy för skydd av personuppgifter",
+      "fi": "Henkilötietojen suojaperiaatteet",
+      "tr": "Kişisel Verilerin Korunması Politikası",
+      "zh": "個人資料保護政策"
+    },
+    "Privacy Notice": {
+      "es": "Aviso de privacidad",
+      "pt": "Aviso de privacidade",
+      "fr-be": "Avis de confidentialité",
+      "fr-ca": "Avis de confidentialité",
+      "nl": "Privacyverklaring",
+      "de": "Datenschutzmitteilung",
+      "sv": "Integritetsmeddelande",
+      "fi": "Tietosuojaseloste",
+      "tr": "Gizlilik Bildirimi",
+      "zh": "隱私權聲明"
+    },
+    "Privacy Policy": {
+      "es": "Política de privacidad",
+      "pt": "Política de privacidade",
+      "fr-be": "Politique de confidentialité",
+      "fr-ca": "Politique de confidentialité",
+      "nl": "Privacybeleid",
+      "de": "Datenschutzrichtlinie",
+      "sv": "Integritetspolicy",
+      "fi": "Tietosuojakäytäntö",
+      "tr": "Gizlilik Politikası",
+      "zh": "隱私權政策"
+    },
+    "Reaseguros Política de Protección de Datos Personales": {
+      "en": "Reinsurance Personal Data Protection Policy",
+      "es": "Reaseguros Política de Protección de Datos Personales",
+      "pt": "Resseguros: Política de proteção de dados pessoais",
+      "fr-be": "Réassurance : Politique de protection des données personnelles",
+      "fr-ca": "Réassurance : Politique de protection des renseignements personnels",
+      "nl": "Herverzekering: beleid inzake de bescherming van persoonsgegevens",
+      "de": "Rückversicherung: Richtlinie zum Schutz personenbezogener Daten",
+      "sv": "Återförsäkring: policy för skydd av personuppgifter",
+      "fi": "Jälleenvakuutus: henkilötietojen suojaperiaatteet",
+      "tr": "Reasürans Kişisel Verilerin Korunması Politikası",
+      "zh": "再保險個人資料保護政策"
+    },
+    "Stamp Duty Declaration Form": {
+      "es": "Formulario de declaración del impuesto de timbre",
+      "pt": "Formulário de declaração do imposto de selo",
+      "fr-be": "Formulaire de déclaration du droit de timbre",
+      "fr-ca": "Formulaire de déclaration du droit de timbre",
+      "nl": "Aangifteformulier zegelrecht",
+      "de": "Erklärungsformular zur Stempelsteuer",
+      "sv": "Deklarationsblankett för stämpelskatt",
+      "fi": "Leimaveroilmoituslomake",
+      "tr": "Damga Vergisi Beyan Formu",
+      "zh": "印花稅申報表"
+    },
+    "Terms of Business": {
+      "es": "Condiciones comerciales",
+      "pt": "Termos comerciais",
+      "fr-be": "Conditions commerciales",
+      "fr-ca": "Conditions d'affaires",
+      "nl": "Zakelijke voorwaarden",
+      "de": "Geschäftsbedingungen",
+      "sv": "Affärsvillkor",
+      "fi": "Liiketoimintaehdot",
+      "tr": "İş Koşulları",
+      "zh": "業務條款"
+    },
+    "Terms of Business Agreement": {
+      "es": "Acuerdo de condiciones comerciales",
+      "pt": "Acordo de termos comerciais",
+      "fr-be": "Accord sur les conditions commerciales",
+      "fr-ca": "Entente sur les conditions d'affaires",
+      "nl": "Overeenkomst zakelijke voorwaarden",
+      "de": "Vereinbarung über Geschäftsbedingungen",
+      "sv": "Avtal om affärsvillkor",
+      "fi": "Liiketoimintaehtosopimus",
+      "tr": "İş Koşulları Sözleşmesi",
+      "zh": "業務條款協議"
+    },
+    "Terms of Use": {
+      "es": "Condiciones de uso",
+      "pt": "Termos de uso",
+      "fr-be": "Conditions d'utilisation",
+      "fr-ca": "Conditions d'utilisation",
+      "nl": "Gebruiksvoorwaarden",
+      "de": "Nutzungsbedingungen",
+      "sv": "Användarvillkor",
+      "fi": "Käyttöehdot",
+      "tr": "Kullanım Koşulları",
+      "zh": "使用條款"
+    },
+    "TOBA": {
+      "es": "TOBA",
+      "pt": "TOBA",
+      "fr-be": "TOBA",
+      "fr-ca": "TOBA",
+      "nl": "TOBA",
+      "de": "TOBA",
+      "sv": "TOBA",
+      "fi": "TOBA",
+      "tr": "TOBA",
+      "zh": "TOBA"
+    },
+    "TOBA Re": {
+      "es": "TOBA Re",
+      "pt": "TOBA Re",
+      "fr-be": "TOBA Re",
+      "fr-ca": "TOBA Re",
+      "nl": "TOBA Re",
+      "de": "TOBA Re",
+      "sv": "TOBA Re",
+      "fi": "TOBA Re",
+      "tr": "TOBA Re",
+      "zh": "TOBA Re"
+    },
+    "TOBA Retail": {
+      "es": "TOBA Retail",
+      "pt": "TOBA Retail",
+      "fr-be": "TOBA Retail",
+      "fr-ca": "TOBA Retail",
+      "nl": "TOBA Retail",
+      "de": "TOBA Retail",
+      "sv": "TOBA Retail",
+      "fi": "TOBA Retail",
+      "tr": "TOBA Retail",
+      "zh": "TOBA Retail"
+    },
+    "TOBA SME": {
+      "es": "TOBA SME",
+      "pt": "TOBA SME",
+      "fr-be": "TOBA SME",
+      "fr-ca": "TOBA SME",
+      "nl": "TOBA SME",
+      "de": "TOBA SME",
+      "sv": "TOBA SME",
+      "fi": "TOBA SME",
+      "tr": "TOBA SME",
+      "zh": "TOBA SME"
     }
   },
   "regions": {
@@ -28,6 +766,12 @@
       "path": "/uk/100/",
       "defaultLanguage": "en-gb",
       "closingUrl": "https://www.ajg.com/uk/",
+      "footerOrder": [
+        "global-privacy-notice",
+        "cookie-policy",
+        "legal-regulatory-information",
+        "modern-slavery"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -63,14 +807,14 @@
       "path": "/100/",
       "defaultLanguage": "en-us",
       "closingUrl": "https://www.ajg.com/home/",
+      "footerOrder": [
+        "contact-us",
+        "terms-of-use",
+        "global-privacy-notice",
+        "cookie-policy",
+        "do-not-sell-or-share-my-personal-information-us-residents"
+      ],
       "footer": [
-        {
-          "id": "global-privacy-notice",
-          "url": "https://www.ajg.com/global-privacy-notice/",
-          "labels": {
-            "en": "Global Privacy Notice"
-          }
-        },
         {
           "id": "contact-us",
           "url": "https://www.ajg.com/contact-us/",
@@ -83,6 +827,13 @@
           "url": "https://www.ajg.com/terms-of-use/",
           "labels": {
             "en": "Terms of Use"
+          }
+        },
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/global-privacy-notice/",
+          "labels": {
+            "en": "Global Privacy Notice"
           }
         },
         {
@@ -99,6 +850,9 @@
         "linkedin": "https://www.linkedin.com/company/gallagher-global",
         "x": "https://twitter.com/GallagherGlobal",
         "youtube": "https://www.youtube.com/GallagherGlobal"
+      },
+      "cookiePolicy": {
+        "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.html"
       }
     },
     "au": {
@@ -106,6 +860,15 @@
       "path": "/au/100/",
       "defaultLanguage": "en-au",
       "closingUrl": "https://www.ajg.com/au/",
+      "footerOrder": [
+        "cookie-policy",
+        "global-privacy-notice",
+        "policies-and-codes",
+        "gallagher-brokerage-legal-and-regulatory-information",
+        "gallagher-benefit-legal-and-regulatory-information",
+        "investor-relations",
+        "stamp-duty-declaration-form"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -156,6 +919,13 @@
         "linkedin": "https://www.linkedin.com/showcase/arthur-j-gallagher---australia/",
         "x": "https://twitter.com/Gallagher_AUS",
         "youtube": "https://www.youtube.com/c/ArthurJGallagherAustralia"
+      },
+      "cookiePolicy": {
+        "url": "https://policy.cookiereports.com/8159494d-en-gb.html",
+        "urls": {
+          "fr-be": "https://policy.cookiereports.com/8159494d-fr.html",
+          "fr-ca": "https://policy.cookiereports.com/8159494d-fr.html"
+        }
       }
     },
     "ca": {
@@ -163,6 +933,15 @@
       "path": "/ca/100/",
       "defaultLanguage": "en-ca",
       "closingUrl": "https://www.ajg.com/ca/",
+      "footerOrder": [
+        "global-privacy-notice",
+        "terms-of-use",
+        "accessibility",
+        "broker-disclosure",
+        "compliance-notices",
+        "terms-of-business",
+        "cookie-policy"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -210,6 +989,13 @@
       "social": {
         "instagram": "https://www.instagram.com/gallagher_canada?igsh=MWJsc3Ridzl6OHUzYg==",
         "linkedin": "https://www.linkedin.com/showcase/gallagher-canada/"
+      },
+      "cookiePolicy": {
+        "url": "https://policy.cookiereports.com/8159494d-en-gb.html",
+        "urls": {
+          "fr-be": "https://policy.cookiereports.com/8159494d-fr.html",
+          "fr-ca": "https://policy.cookiereports.com/8159494d-fr.html"
+        }
       }
     },
     "ca-fr": {
@@ -217,6 +1003,15 @@
       "path": "/ca-fr/100/",
       "defaultLanguage": "fr-ca",
       "closingUrl": "https://www.ajg.com/ca-fr/",
+      "footerOrder": [
+        "global-privacy-notice",
+        "cookie-policy",
+        "terms-of-use",
+        "compliance-notices",
+        "accessibility",
+        "broker-disclosure",
+        "terms-of-business"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -232,6 +1027,14 @@
           "labels": {
             "fr-ca": "Conditions d'utilisation",
             "en": "Terms of Use"
+          }
+        },
+        {
+          "id": "compliance-notices",
+          "url": "https://www.ajg.com/ca-fr/compliance-notices/",
+          "labels": {
+            "fr-ca": "Avis de conformité",
+            "en": "Compliance Notices"
           }
         },
         {
@@ -251,14 +1054,6 @@
           }
         },
         {
-          "id": "compliance-notices",
-          "url": "https://www.ajg.com/ca-fr/compliance-notices/",
-          "labels": {
-            "fr-ca": "Avis de conformité",
-            "en": "Compliance Notices"
-          }
-        },
-        {
           "id": "terms-of-business",
           "url": "https://www.ajg.com/ca-fr/terms-of-business-agreement/",
           "labels": {
@@ -270,6 +1065,13 @@
       "social": {
         "instagram": "https://www.instagram.com/gallagher_canada?igsh=MWJsc3Ridzl6OHUzYg==",
         "linkedin": "https://www.linkedin.com/showcase/gallagher-canada/"
+      },
+      "cookiePolicy": {
+        "url": "https://policy.cookiereports.com/8159494d-en-gb.html",
+        "urls": {
+          "fr-be": "https://policy.cookiereports.com/8159494d-fr.html",
+          "fr-ca": "https://policy.cookiereports.com/8159494d-fr.html"
+        }
       }
     },
     "be": {
@@ -277,19 +1079,24 @@
       "path": "/be/100/",
       "defaultLanguage": "en-be",
       "closingUrl": "https://www.ajg.com/be/",
+      "footerOrder": [
+        "cookie-policy",
+        "complaints",
+        "global-privacy-notice"
+      ],
       "footer": [
-        {
-          "id": "global-privacy-notice",
-          "url": "https://www.ajg.com/se-en/eea-privacy-notice/",
-          "labels": {
-            "en": "Privacy Notice"
-          }
-        },
         {
           "id": "complaints",
           "url": "https://www.ajg.com/be/complaints/",
           "labels": {
             "en": "Complaints Process"
+          }
+        },
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/se-en/eea-privacy-notice/",
+          "labels": {
+            "en": "Privacy Notice"
           }
         }
       ],
@@ -306,6 +1113,11 @@
       "path": "/be-fr/100/",
       "defaultLanguage": "fr-be",
       "closingUrl": "https://www.ajg.com/be-fr/",
+      "footerOrder": [
+        "global-privacy-notice",
+        "cookie-policy",
+        "complaints"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -337,6 +1149,11 @@
       "path": "/be-nl/100/",
       "defaultLanguage": "nl-be",
       "closingUrl": "https://www.ajg.com/be-nl/",
+      "footerOrder": [
+        "global-privacy-notice",
+        "cookie-policy",
+        "complaints"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -368,6 +1185,12 @@
       "path": "/br/100/",
       "defaultLanguage": "pt-br",
       "closingUrl": "https://www.ajg.com/br/",
+      "footerOrder": [
+        "global-privacy-notice",
+        "cookie-policy",
+        "toba",
+        "toba-sme"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -405,26 +1228,21 @@
       "path": "/caribbean-islands/100/",
       "defaultLanguage": "en-gb",
       "closingUrl": "https://www.ajg.com/caribbean-islands/",
+      "footerOrder": [
+        "compensation-disclosure",
+        "complaints",
+        "contact-us",
+        "cookie-policy",
+        "global-privacy-notice",
+        "gallagher-step-request-form",
+        "terms-of-use"
+      ],
       "footer": [
         {
-          "id": "global-privacy-notice",
-          "url": "https://www.ajg.com/caribbean-islands/global-privacy-notice/",
+          "id": "compensation-disclosure",
+          "url": "https://www.ajg.com/caribbean-islands/compensation-disclosure/",
           "labels": {
-            "en": "Privacy Notice"
-          }
-        },
-        {
-          "id": "contact-us",
-          "url": "https://www.ajg.com/caribbean-islands/contact-us/",
-          "labels": {
-            "en": "Contact Us"
-          }
-        },
-        {
-          "id": "terms-of-use",
-          "url": "https://www.ajg.com/caribbean-islands/terms-of-use/",
-          "labels": {
-            "en": "Terms of Use"
+            "en": "Compensation Disclosure"
           }
         },
         {
@@ -435,10 +1253,17 @@
           }
         },
         {
-          "id": "compensation-disclosure",
-          "url": "https://www.ajg.com/caribbean-islands/compensation-disclosure/",
+          "id": "contact-us",
+          "url": "https://www.ajg.com/caribbean-islands/contact-us/",
           "labels": {
-            "en": "Compensation Disclosure"
+            "en": "Contact Us"
+          }
+        },
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/caribbean-islands/global-privacy-notice/",
+          "labels": {
+            "en": "Privacy Notice"
           }
         },
         {
@@ -446,6 +1271,13 @@
           "url": "https://www.ajg.com/gallagher-step/form/",
           "labels": {
             "en": "Gallagher STEP Request Form"
+          }
+        },
+        {
+          "id": "terms-of-use",
+          "url": "https://www.ajg.com/caribbean-islands/terms-of-use/",
+          "labels": {
+            "en": "Terms of Use"
           }
         }
       ],
@@ -462,21 +1294,26 @@
       "path": "/cl/100/",
       "defaultLanguage": "es-cl",
       "closingUrl": "https://www.ajg.com/cl/",
+      "footerOrder": [
+        "cookie-policy",
+        "cumplimiento-y-responsabilidad-corporativa",
+        "global-privacy-notice"
+      ],
       "footer": [
-        {
-          "id": "global-privacy-notice",
-          "url": "https://www.ajg.com/cl/politica-de-privacidad-global/",
-          "labels": {
-            "es-cl": "Política de Privacidad",
-            "en": "Global Privacy Notice"
-          }
-        },
         {
           "id": "cumplimiento-y-responsabilidad-corporativa",
           "url": "https://www.ajg.com/cl/politica-de-privacidad-global/cumplimiento-y-responsabilidad-corporativa/",
           "labels": {
             "es-cl": "Cumplimiento y responsabilidad corporativa",
             "en": "Cumplimiento y responsabilidad corporativa"
+          }
+        },
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/cl/politica-de-privacidad-global/",
+          "labels": {
+            "es-cl": "Política de Privacidad",
+            "en": "Global Privacy Notice"
           }
         }
       ],
@@ -487,7 +1324,22 @@
       "path": "/co/100/",
       "defaultLanguage": "es-co",
       "closingUrl": "https://www.ajg.com/co/",
+      "footerOrder": [
+        "cookie-policy",
+        "terms-of-use",
+        "global-privacy-notice",
+        "legal-regulatory-information",
+        "defensor-del-consumidor-financiero"
+      ],
       "footer": [
+        {
+          "id": "terms-of-use",
+          "url": "https://www.ajg.com/us/terms-of-use/",
+          "labels": {
+            "es-co": "Términos de uso (en inglés)",
+            "en": "Terms of Use"
+          }
+        },
         {
           "id": "global-privacy-notice",
           "url": "https://www.ajg.com/co/politica-privacidad-global/",
@@ -502,14 +1354,6 @@
           "labels": {
             "es-co": "Información reglamentaria",
             "en": "Legal & Regulatory Information"
-          }
-        },
-        {
-          "id": "terms-of-use",
-          "url": "https://www.ajg.com/us/terms-of-use/",
-          "labels": {
-            "es-co": "Términos de uso (en inglés)",
-            "en": "Terms of Use"
           }
         },
         {
@@ -528,6 +1372,10 @@
       "path": "/ae/100/",
       "defaultLanguage": "en-ae",
       "closingUrl": "https://www.ajg.com/ae/",
+      "footerOrder": [
+        "cookie-policy",
+        "global-privacy-notice"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -550,12 +1398,19 @@
       "path": "/gallagherre/100/",
       "defaultLanguage": "en-gb",
       "closingUrl": "https://www.ajg.com/gallagherre/",
+      "footerOrder": [
+        "gallagher-securities-global-privacy-notice",
+        "cookie-policy",
+        "do-not-sell-or-share-my-personal-information-us-residents",
+        "modern-slavery",
+        "oneplace-login"
+      ],
       "footer": [
         {
-          "id": "modern-slavery",
-          "url": "https://www.ajg.com/uk/about-us/modern-slavery/",
+          "id": "gallagher-securities-global-privacy-notice",
+          "url": "https://www.ajg.com/gallagherre/gallagher-securities-global-privacy-notice/",
           "labels": {
-            "en": "Modern Slavery"
+            "en": "Gallagher Securities Global Privacy Notice"
           }
         },
         {
@@ -566,10 +1421,10 @@
           }
         },
         {
-          "id": "gallagher-securities-global-privacy-notice",
-          "url": "https://www.ajg.com/gallagherre/gallagher-securities-global-privacy-notice/",
+          "id": "modern-slavery",
+          "url": "https://www.ajg.com/uk/about-us/modern-slavery/",
           "labels": {
-            "en": "Gallagher Securities Global Privacy Notice"
+            "en": "Modern Slavery"
           }
         },
         {
@@ -583,6 +1438,9 @@
       "social": {
         "linkedin": "https://www.linkedin.com/company/gallagher-re/",
         "x": "https://twitter.com/GallagherRe_"
+      },
+      "cookiePolicy": {
+        "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.html"
       }
     },
     "gg": {
@@ -590,7 +1448,20 @@
       "path": "/gg/100/",
       "defaultLanguage": "en-gg",
       "closingUrl": "https://www.ajg.com/gg/",
+      "footerOrder": [
+        "complaints",
+        "cookie-policy",
+        "global-privacy-notice",
+        "terms-of-business"
+      ],
       "footer": [
+        {
+          "id": "complaints",
+          "url": "https://www.ajg.com/gg/complaints-information/",
+          "labels": {
+            "en": "Complaints Information"
+          }
+        },
         {
           "id": "global-privacy-notice",
           "url": "https://www.ajg.com/gg/global-privacy-notice/",
@@ -603,13 +1474,6 @@
           "url": "https://www.ajg.com/gg/-/media/files/gallagher/guernsey/rossborough-terms-of-business.pdf",
           "labels": {
             "en": "Terms of Business"
-          }
-        },
-        {
-          "id": "complaints",
-          "url": "https://www.ajg.com/gg/complaints-information/",
-          "labels": {
-            "en": "Complaints Information"
           }
         }
       ],
@@ -625,6 +1489,13 @@
       "path": "/in/100/",
       "defaultLanguage": "en-in",
       "closingUrl": "https://www.ajg.com/in/",
+      "footerOrder": [
+        "global-privacy-notice",
+        "cookie-policy",
+        "code-of-conduct",
+        "email-disclaimer",
+        "notices"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -668,7 +1539,20 @@
       "path": "/im/100/",
       "defaultLanguage": "en-im",
       "closingUrl": "https://www.ajg.com/im/",
+      "footerOrder": [
+        "complaints",
+        "cookie-policy",
+        "global-privacy-notice",
+        "terms-of-business"
+      ],
       "footer": [
+        {
+          "id": "complaints",
+          "url": "https://www.ajg.com/im/complaints-information/",
+          "labels": {
+            "en": "Complaints Information"
+          }
+        },
         {
           "id": "global-privacy-notice",
           "url": "https://www.ajg.com/im/global-privacy-notice/",
@@ -681,13 +1565,6 @@
           "url": "https://www.ajg.com/im/-/media/files/gallagher/isle-of-man/rossborough-terms-of-business.pdf",
           "labels": {
             "en": "Terms of Business"
-          }
-        },
-        {
-          "id": "complaints",
-          "url": "https://www.ajg.com/im/complaints-information/",
-          "labels": {
-            "en": "Complaints Information"
           }
         }
       ],
@@ -703,7 +1580,20 @@
       "path": "/je/100/",
       "defaultLanguage": "en-je",
       "closingUrl": "https://www.ajg.com/je/",
+      "footerOrder": [
+        "complaints",
+        "cookie-policy",
+        "global-privacy-notice",
+        "terms-of-business"
+      ],
       "footer": [
+        {
+          "id": "complaints",
+          "url": "https://www.ajg.com/je/complaints-information/",
+          "labels": {
+            "en": "Complaints Information"
+          }
+        },
         {
           "id": "global-privacy-notice",
           "url": "https://www.ajg.com/je/global-privacy-notice/",
@@ -716,13 +1606,6 @@
           "url": "https://www.ajg.com/je/-/media/files/gallagher/je/rossborough-terms-of-business.pdf",
           "labels": {
             "en": "Terms of Business"
-          }
-        },
-        {
-          "id": "complaints",
-          "url": "https://www.ajg.com/je/complaints-information/",
-          "labels": {
-            "en": "Complaints Information"
           }
         }
       ],
@@ -738,6 +1621,12 @@
       "path": "/mt/100/",
       "defaultLanguage": "en-mt",
       "closingUrl": "https://www.ajg.com/mt/",
+      "footerOrder": [
+        "global-privacy-notice",
+        "cookie-policy",
+        "terms-of-business",
+        "terms-of-use"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -747,17 +1636,17 @@
           }
         },
         {
-          "id": "terms-of-use",
-          "url": "https://www.ajg.com/mt/terms-of-use/",
-          "labels": {
-            "en": "Terms of Use"
-          }
-        },
-        {
           "id": "terms-of-business",
           "url": "https://www.ajg.com/mt/terms-of-business/",
           "labels": {
             "en": "Terms of Business"
+          }
+        },
+        {
+          "id": "terms-of-use",
+          "url": "https://www.ajg.com/mt/terms-of-use/",
+          "labels": {
+            "en": "Terms of Use"
           }
         }
       ],
@@ -767,6 +1656,13 @@
         "linkedin": "https://www.linkedin.com/company/gallagher-global",
         "x": "https://twitter.com/GallagherGlobal",
         "youtube": "https://www.youtube.com/GallagherGlobal"
+      },
+      "cookiePolicy": {
+        "url": "https://policy.cookiereports.com/8159494d-en-gb.html",
+        "urls": {
+          "fr-be": "https://policy.cookiereports.com/8159494d-fr.html",
+          "fr-ca": "https://policy.cookiereports.com/8159494d-fr.html"
+        }
       }
     },
     "no": {
@@ -774,6 +1670,10 @@
       "path": "/no/100/",
       "defaultLanguage": "en-no",
       "closingUrl": "https://www.ajg.com/no/",
+      "footerOrder": [
+        "global-privacy-notice",
+        "cookie-policy"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -789,6 +1689,13 @@
         "linkedin": "https://www.linkedin.com/company/gallagher-global",
         "x": "https://www.twitter.com/GallagherGlobal",
         "youtube": "https://www.youtube.com/GallagherGlobal"
+      },
+      "cookiePolicy": {
+        "url": "https://policy.cookiereports.com/8159494d-en-gb.html",
+        "urls": {
+          "fr-be": "https://policy.cookiereports.com/8159494d-fr.html",
+          "fr-ca": "https://policy.cookiereports.com/8159494d-fr.html"
+        }
       }
     },
     "pe": {
@@ -796,29 +1703,26 @@
       "path": "/pe/100/",
       "defaultLanguage": "es-pe",
       "closingUrl": "https://www.ajg.com/pe/",
+      "footerOrder": [
+        "terms-of-use",
+        "codigo-de-conducta-de-apecose",
+        "cookie-policy",
+        "legal-information",
+        "politica-de-prevencion-de-delitos",
+        "global-privacy-notice",
+        "politica-de-proteccion-de-datos-personales",
+        "reaseguros-politica-de-proteccion-de-datos-personales",
+        "complaints",
+        "toba-retail",
+        "toba-re"
+      ],
       "footer": [
-        {
-          "id": "global-privacy-notice",
-          "url": "https://www.ajg.com/pe/global-privacy-notice/",
-          "labels": {
-            "es-pe": "Política de Privacidad",
-            "en": "Global Privacy Notice"
-          }
-        },
         {
           "id": "terms-of-use",
           "url": "https://www.ajg.com/pe/terms-of-use/",
           "labels": {
             "es-pe": "Condiciones de Uso",
             "en": "Terms of Use"
-          }
-        },
-        {
-          "id": "complaints",
-          "url": "https://www.ajg.com/pe/insurance-complaints/",
-          "labels": {
-            "es-pe": "Reclamos",
-            "en": "Complaints"
           }
         },
         {
@@ -846,6 +1750,14 @@
           }
         },
         {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/pe/global-privacy-notice/",
+          "labels": {
+            "es-pe": "Política de Privacidad",
+            "en": "Global Privacy Notice"
+          }
+        },
+        {
           "id": "politica-de-proteccion-de-datos-personales",
           "url": "https://www.ajg.com/pe/-/media/files/gallagher/pe/poltica-de-proteccion-de-datos-personales-seguros-jul-2023.pdf",
           "labels": {
@@ -859,6 +1771,14 @@
           "labels": {
             "es-pe": "Reaseguros Política de Protección de Datos Personales",
             "en": "Reaseguros Política de Protección de Datos Personales"
+          }
+        },
+        {
+          "id": "complaints",
+          "url": "https://www.ajg.com/pe/insurance-complaints/",
+          "labels": {
+            "es-pe": "Reclamos",
+            "en": "Complaints"
           }
         },
         {
@@ -887,6 +1807,11 @@
       "path": "/ph/100/",
       "defaultLanguage": "en-ph",
       "closingUrl": "https://www.ajg.com/ph/",
+      "footerOrder": [
+        "global-privacy-notice",
+        "legal-regulatory-information",
+        "make-a-payment"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -910,13 +1835,20 @@
           }
         }
       ],
-      "social": {}
+      "social": {},
+      "cookiePolicy": false
     },
     "sg": {
       "name": "AJG Singapore",
       "path": "/sg/100/",
       "defaultLanguage": "en-sg",
       "closingUrl": "https://www.ajg.com/sg/",
+      "footerOrder": [
+        "global-privacy-notice",
+        "cookie-policy",
+        "legal-information",
+        "terms-of-use"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -926,17 +1858,17 @@
           }
         },
         {
-          "id": "terms-of-use",
-          "url": "https://www.ajg.com/sg/terms-of-use/",
-          "labels": {
-            "en": "Terms of Use"
-          }
-        },
-        {
           "id": "legal-information",
           "url": "https://www.ajg.com/sg/legal-information/",
           "labels": {
             "en": "Legal Information"
+          }
+        },
+        {
+          "id": "terms-of-use",
+          "url": "https://www.ajg.com/sg/terms-of-use/",
+          "labels": {
+            "en": "Terms of Use"
           }
         }
       ],
@@ -947,6 +1879,13 @@
       "path": "/gallagher-specialty/100/",
       "defaultLanguage": "en-gb",
       "closingUrl": "https://www.ajg.com/gallagher-specialty/",
+      "footerOrder": [
+        "cookie-policy",
+        "global-privacy-notice",
+        "modern-slavery",
+        "terms-of-business",
+        "do-not-sell-or-share-my-personal-information-us-residents"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -963,22 +1902,25 @@
           }
         },
         {
-          "id": "do-not-sell-or-share-my-personal-information-us-residents",
-          "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.js",
-          "labels": {
-            "en": "Do Not Sell or Share My Personal Information - US Residents"
-          }
-        },
-        {
           "id": "terms-of-business",
           "url": "https://www.ajg.com/uk/legal-and-regulatory-information/",
           "labels": {
             "en": "Terms of Business"
           }
+        },
+        {
+          "id": "do-not-sell-or-share-my-personal-information-us-residents",
+          "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.js",
+          "labels": {
+            "en": "Do Not Sell or Share My Personal Information - US Residents"
+          }
         }
       ],
       "social": {
         "linkedin": "https://www.linkedin.com/showcase/gallagher-specialty/about/?viewAsMember=true"
+      },
+      "cookiePolicy": {
+        "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.html"
       }
     },
     "se": {
@@ -986,6 +1928,11 @@
       "path": "/se/100/",
       "defaultLanguage": "sv-se",
       "closingUrl": "https://www.ajg.com/se/",
+      "footerOrder": [
+        "cookie-policy",
+        "global-privacy-notice",
+        "general-terms-and-conditions"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -1016,6 +1963,11 @@
       "path": "/se-en/100/",
       "defaultLanguage": "en-se",
       "closingUrl": "https://www.ajg.com/se-en/",
+      "footerOrder": [
+        "cookie-policy",
+        "global-privacy-notice",
+        "eea-privacy-notice"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -1044,6 +1996,9 @@
       "path": "/se-fi/100/",
       "defaultLanguage": "fi-se",
       "closingUrl": "https://www.ajg.com/se-fi/",
+      "footerOrder": [
+        "global-privacy-notice"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -1059,13 +2014,20 @@
         "linkedin": "https://www.linkedin.com/showcase/gallagher-sweden/",
         "x": "https://www.twitter.com/GallagherGlobal",
         "youtube": "https://www.youtube.com/GallagherGlobal"
-      }
+      },
+      "cookiePolicy": false
     },
     "ch": {
       "name": "AJG Switzerland",
       "path": "/ch/100/",
       "defaultLanguage": "en-ch",
       "closingUrl": "https://www.ajg.com/ch/",
+      "footerOrder": [
+        "cookie-policy",
+        "global-privacy-notice",
+        "legal-disclosure",
+        "article-45"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -1102,6 +2064,12 @@
       "path": "/ch-fr/100/",
       "defaultLanguage": "fr-ch",
       "closingUrl": "https://www.ajg.com/ch-fr/",
+      "footerOrder": [
+        "cookie-policy",
+        "global-privacy-notice",
+        "legal-disclosure",
+        "article-45"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -1141,6 +2109,12 @@
       "path": "/ch-de/100/",
       "defaultLanguage": "de-ch",
       "closingUrl": "https://www.ajg.com/ch-de/",
+      "footerOrder": [
+        "cookie-policy",
+        "global-privacy-notice",
+        "legal-disclosure",
+        "article-45"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -1180,6 +2154,13 @@
       "path": "/tw/100/",
       "defaultLanguage": "zh-tw",
       "closingUrl": "https://www.ajg.com/tw/",
+      "footerOrder": [
+        "global-privacy-notice",
+        "legal-information",
+        "contact-us",
+        "locations",
+        "cookie-policy"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -1190,19 +2171,19 @@
           }
         },
         {
-          "id": "contact-us",
-          "url": "https://www.ajg.com/tw/contact-us/",
-          "labels": {
-            "zh-tw": "聯絡我們",
-            "en": "Contact Us"
-          }
-        },
-        {
           "id": "legal-information",
           "url": "https://www.ajg.com/tw/legal-information/",
           "labels": {
             "zh-tw": "Legal Information",
             "en": "Legal Information"
+          }
+        },
+        {
+          "id": "contact-us",
+          "url": "https://www.ajg.com/tw/contact-us/",
+          "labels": {
+            "zh-tw": "聯絡我們",
+            "en": "Contact Us"
           }
         },
         {
@@ -1221,6 +2202,10 @@
       "path": "/tr/100/",
       "defaultLanguage": "tr-tr",
       "closingUrl": "https://www.ajg.com/tr/",
+      "footerOrder": [
+        "cookie-policy",
+        "global-privacy-notice"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",
@@ -1244,6 +2229,11 @@
       "path": "/tr-en/100/",
       "defaultLanguage": "en-tr",
       "closingUrl": "https://www.ajg.com/tr-en/",
+      "footerOrder": [
+        "cookie-policy",
+        "global-privacy-notice",
+        "enlightenment-text"
+      ],
       "footer": [
         {
           "id": "global-privacy-notice",

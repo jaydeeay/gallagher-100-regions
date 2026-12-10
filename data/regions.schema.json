@@ -4,24 +4,60 @@
   "title": "100 Years of Gallagher — per-region configuration",
   "description": "Each region = one ajg.com site. Defines its language, the closing button URL, the meta-footer links (any number) and its social links.",
   "type": "object",
-  "required": ["defaultRegion", "regions"],
+  "required": [
+    "defaultRegion",
+    "regions"
+  ],
   "properties": {
-    "$schema": { "type": "string" },
-    "version": { "type": "integer", "minimum": 1 },
-    "source": { "type": "string" },
-    "defaultRegion": { "$ref": "#/$defs/regionId" },
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source": {
+      "type": "string"
+    },
+    "defaultRegion": {
+      "$ref": "#/$defs/regionId"
+    },
     "languageFallbacks": {
       "description": "General language to use when there is no specific translation, e.g. fr-ch -> fr-be. If not listed here, the base language is tried (es-pe -> es) and finally the Ceros English.",
       "type": "object",
-      "propertyNames": { "$ref": "#/$defs/lang" },
-      "additionalProperties": { "$ref": "#/$defs/lang" }
+      "propertyNames": {
+        "$ref": "#/$defs/lang"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/lang"
+      }
     },
-    "cookiePolicy": { "$ref": "#/$defs/cookiePolicy" },
+    "cookiePolicy": {
+      "$ref": "#/$defs/cookiePolicy"
+    },
+    "footerLabels": {
+      "description": "Footer link texts in every selector language, keyed by the link's source text (its 'en' label in the region). Used when the visitor picks a language other than the region's; the region's own text in its language always wins. 'en' is only needed when the source text is not English.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "$ref": "#/$defs/lang"
+        },
+        "additionalProperties": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
     "regions": {
       "type": "object",
       "minProperties": 1,
-      "propertyNames": { "$ref": "#/$defs/regionId" },
-      "additionalProperties": { "$ref": "#/$defs/region" }
+      "propertyNames": {
+        "$ref": "#/$defs/regionId"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/region"
+      }
     }
   },
   "additionalProperties": false,
@@ -31,65 +67,188 @@
       "type": "string",
       "pattern": "^[a-z]{2}(-[a-z]{2})?$"
     },
-    "regionId": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
-    "httpsUrl": { "type": "string", "minLength": 9, "pattern": "^https://[^\\s]+$" },
-    "sitePath": { "type": "string", "pattern": "^/([a-z0-9-]+/)*$" },
+    "regionId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "httpsUrl": {
+      "type": "string",
+      "minLength": 9,
+      "pattern": "^https://[^\\s]+$"
+    },
+    "sitePath": {
+      "type": "string",
+      "pattern": "^/([a-z0-9-]+/)*$"
+    },
     "locator": {
-      "enum": ["hero-heading-1", "hero-heading-2", "hero-heading-3", "intro-heading", "intro-body-1", "intro-body-2", "intro-body-3",
-               "timeline-heading", "timeline-body", "storybook-heading", "storybook-body-1", "storybook-body-2", "storybook-button",
-               "pillars-title-1", "pillars-title-2", "pillars-title-3", "pillars-body-1", "pillars-body-2", "pillars-body-3",
-               "closing-heading", "closing-body", "closing-body-2", "closing-button"]
+      "enum": [
+        "hero-heading-1",
+        "hero-heading-2",
+        "hero-heading-3",
+        "intro-heading",
+        "intro-body-1",
+        "intro-body-2",
+        "intro-body-3",
+        "timeline-heading",
+        "timeline-body",
+        "storybook-heading",
+        "storybook-body-1",
+        "storybook-body-2",
+        "storybook-button",
+        "pillars-title-1",
+        "pillars-title-2",
+        "pillars-title-3",
+        "pillars-body-1",
+        "pillars-body-2",
+        "pillars-body-3",
+        "closing-heading",
+        "closing-body",
+        "closing-body-2",
+        "closing-button"
+      ]
     },
     "richText": {
       "oneOf": [
-        { "type": "string" },
         {
-          "type": "object", "required": ["text", "bold"], "additionalProperties": false,
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "required": [
+            "text",
+            "bold"
+          ],
+          "additionalProperties": false,
           "properties": {
-            "text": { "type": "string", "minLength": 1 },
-            "bold": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bold": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
           }
         }
       ]
     },
     "labels": {
       "description": "Link text per language. 'en' is required (used when the visitor switches to a language without a label).",
-      "type": "object", "minProperties": 1, "required": ["en"],
-      "propertyNames": { "$ref": "#/$defs/lang" },
-      "additionalProperties": { "type": "string", "minLength": 1 }
+      "type": "object",
+      "minProperties": 1,
+      "required": [
+        "en"
+      ],
+      "propertyNames": {
+        "$ref": "#/$defs/lang"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
     },
     "footerLink": {
       "type": "object",
-      "required": ["id", "url", "labels"],
+      "required": [
+        "id",
+        "url",
+        "labels"
+      ],
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
-        "url": { "$ref": "#/$defs/httpsUrl" },
-        "labels": { "$ref": "#/$defs/labels" },
-        "newTab": { "type": "boolean" }
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "url": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "labels": {
+          "$ref": "#/$defs/labels"
+        },
+        "newTab": {
+          "type": "boolean"
+        }
       },
-      "patternProperties": { "^x-": {} },
+      "patternProperties": {
+        "^x-": {}
+      },
       "additionalProperties": false
     },
     "cookiePolicy": {
-      "description": "Cookie Policy link, added as the last footer link of every region. Links to policy.cookiereports.com open the CookieReports panel when the page has it (ajg.com), otherwise the policy page.",
+      "description": "Cookie Policy link of every region; its place in the footer comes from the region's footerOrder (last by default). It opens the policy page in the region's language ('urls', keyed by dictionary language), otherwise 'url' (English), whatever language the page is shown in. Links to policy.cookiereports.com open the CookieReports panel when the page has it (ajg.com), otherwise the policy page.",
       "type": "object",
-      "required": ["url", "labels"],
+      "required": [
+        "url",
+        "labels"
+      ],
       "properties": {
-        "url": { "$ref": "#/$defs/httpsUrl" },
-        "labels": { "$ref": "#/$defs/labels" }
+        "url": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "urls": {
+          "description": "Policy page per language (dictionary key, e.g. 'es', 'fr-ca'). The region's language picks the page; without one, 'url'.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/lang"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/httpsUrl"
+          }
+        },
+        "labels": {
+          "$ref": "#/$defs/labels"
+        },
+        "languageNotes": {
+          "description": "Added to the Cookie Policy label when the page is shown in a language other than the policy's: languageNotes[policy language][shown language], e.g. languageNotes.es.en = \"(in Spanish)\".",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
       },
       "additionalProperties": false
     },
     "regionCookiePolicy": {
-      "description": "false: no Cookie Policy link in this region. Object: replaces the URL and/or some labels of the top-level cookiePolicy.",
+      "description": "false: no Cookie Policy link in this region. Object: replaces parts of the top-level cookiePolicy. A region with its own 'url' (another policy) uses only its own 'urls', never the top-level ones.",
       "oneOf": [
-        { "const": false },
+        {
+          "const": false
+        },
         {
           "type": "object",
           "minProperties": 1,
           "properties": {
-            "url": { "$ref": "#/$defs/httpsUrl" },
-            "labels": { "type": "object", "propertyNames": { "$ref": "#/$defs/lang" }, "additionalProperties": { "type": "string", "minLength": 1 } }
+            "url": {
+              "$ref": "#/$defs/httpsUrl"
+            },
+            "urls": {
+              "description": "Policy page per language (dictionary key, e.g. 'es', 'fr-ca'). The region's language picks the page; without one, 'url'.",
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/$defs/lang"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/httpsUrl"
+              }
+            },
+            "labels": {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/$defs/lang"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
           },
           "additionalProperties": false
         }
@@ -97,31 +256,79 @@
     },
     "region": {
       "type": "object",
-      "required": ["path", "defaultLanguage", "closingUrl", "footer"],
+      "required": [
+        "path",
+        "defaultLanguage",
+        "closingUrl",
+        "footer"
+      ],
       "properties": {
-        "name": { "type": "string" },
-        "path": { "$ref": "#/$defs/sitePath" },
-        "defaultLanguage": { "$ref": "#/$defs/lang" },
-        "closingUrl": { "$ref": "#/$defs/httpsUrl" },
-        "footer": { "type": "array", "items": { "$ref": "#/$defs/footerLink" } },
-        "cookiePolicy": { "$ref": "#/$defs/regionCookiePolicy" },
+        "name": {
+          "type": "string"
+        },
+        "path": {
+          "$ref": "#/$defs/sitePath"
+        },
+        "defaultLanguage": {
+          "$ref": "#/$defs/lang"
+        },
+        "closingUrl": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "footerOrder": {
+          "description": "Order of the footer links, as on the region's official site: link ids, plus 'cookie-policy' for the Cookie Policy link. Links not listed go last; without 'cookie-policy' the Cookie Policy goes last.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "footer": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/footerLink"
+          }
+        },
+        "cookiePolicy": {
+          "$ref": "#/$defs/regionCookiePolicy"
+        },
         "social": {
           "type": "object",
-          "propertyNames": { "enum": ["facebook", "instagram", "linkedin", "x", "youtube"] },
-          "additionalProperties": { "$ref": "#/$defs/httpsUrl" }
+          "propertyNames": {
+            "enum": [
+              "facebook",
+              "instagram",
+              "linkedin",
+              "x",
+              "youtube"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/httpsUrl"
+          }
         },
         "overrides": {
           "description": "Region-specific texts per language (optional), e.g. overrides['es-pe']['closing-body'].",
           "type": "object",
-          "propertyNames": { "$ref": "#/$defs/lang" },
+          "propertyNames": {
+            "$ref": "#/$defs/lang"
+          },
           "additionalProperties": {
-            "type": "object", "minProperties": 1,
-            "propertyNames": { "$ref": "#/$defs/locator" },
-            "additionalProperties": { "$ref": "#/$defs/richText" }
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+              "$ref": "#/$defs/locator"
+            },
+            "additionalProperties": {
+              "$ref": "#/$defs/richText"
+            }
           }
         }
       },
-      "patternProperties": { "^x-": {} },
+      "patternProperties": {
+        "^x-": {}
+      },
       "additionalProperties": false
     }
   }

@@ -17,16 +17,20 @@ Test at 1500 px, 768 px and 375 px (DevTools → device mode). Reload with Ctrl+
 ## Footer
 - [ ] Number, text and URL of the links match `regions.json` (labels in the region language).
 - [ ] No stray "|" dividers at the start or end of a line (check 375 px especially).
-- [ ] The last link is the Cookie Policy, in the region language.
+- [ ] The Cookie Policy is where the official site has it, in the region language, and its `href` is the region's policy page in that language (none in ph and se-fi).
 - [ ] Peru shows its 10 links plus the Cookie Policy. No `console.warn` about footer slots.
-- [ ] The "Do Not Sell or Share My Personal Information - US Residents" link from Ceros stays at the end of the row, with a divider before it.
+- [ ] "Do Not Sell or Share My Personal Information - US Residents" appears only in US, Gallagher Re and Gallagher Specialty, once.
 - [ ] Cookie Policy on ajg.com (Sitecore): opens the CookieReports panel, as the link in the site footer does, and the page does not navigate. Without CookieReports (test site): the policy page opens in a new tab.
 - [ ] Social links: only the region's. No social links → "Find us on social media" is hidden.
 
 ## Language switch
-- [ ] Picking another language: loading screen, translated texts, footer labels in that language (URLs do not change).
-- [ ] The whole page replays its animations as on first load (as with F5): in the hero, panels wipe in, the "100" zooms in, the headings slide in. No small "100" stays on screen during the zoom, and there is no pause with an empty hero.
-- [ ] Switching language while scrolled down: the page stays where it was, the sections in view animate again, and the ones above or below animate when scrolled to.
+- [ ] Footer links (Cookie Policy included) in the same order as the region's official site.
+- [ ] Changing language keeps the Cookie Policy `href` on the region's page, and its label names that language (e.g. Colombia in English: "Cookie Policy (in Spanish)"; in Spanish, no note).
+- [ ] Picking another language: loading screen, translated texts and decades, every footer link in that language, the "Do Not Sell…" link included (URLs do not change).
+- [ ] Going back to English: the bold phrases are back (e.g. "A century" in the timeline heading).
+- [ ] Spanish: the flipbook (`storybook-embed`) shows the Spanish edition; other languages show the English one.
+- [ ] Going back to the region language shows the region's own footer texts again.
+- [ ] The page animations are not replayed: the hero stays as it was, and the page stays where it was.
 - [ ] The timeline keeps its position (mobile strip and desktop carousel).
 - [ ] The page URL does not change (no jump to `#`).
 - [ ] Going back to the region language uses the regional variant (e.g. es-co).

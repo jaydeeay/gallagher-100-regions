@@ -3,7 +3,7 @@
 ## Pieces
 
 ```
-Ceros Flex experience (working copy: /100-years-of-gallagher-miltiligual-copy)  ← design, English texts, animations
+Ceros Flex experience (/100-years-of-gallagher)        ← design, English texts, animations
         │  manifest.v1.json (public once published)
         ▼
 Host page (Sitecore or the test site)
@@ -24,11 +24,11 @@ In inline mode Ceros does **not** run the experience's Custom HTML, so all logic
 | Full height for hero and timeline | Script 1 | `bindHeights()` (uses `first()`, not `only()`) |
 | Timeline + decades (mobile only) | Script 2 | `bindTimeline(signal)` |
 | Language dropdown scroll | Script 3 | `bindDropdown(signal)` |
-| Translations | Script 4 | `setLanguage()` + bold phrases + `\n\n` as paragraphs |
+| Translations (English included) and embed players | Script 4 | `setLanguage()` + `<strong>`/`<em>`/`<br>` + `\n\n` as paragraphs |
 | Region: initial language, CTA, footer, social | Script 5 | `resolveRegion()`, `applyFooter()`, `applySocial()`, `applyClosingCta()` |
 | Cookie Policy link (CookieReports panel) | — | `cookiePolicyLink()` + `openCookiePolicy()` |
-| Replay the page animations on language change | — | `resetPageAnimations()` + `playPageAnimations()` |
 
+- Elements are found only by their SDK locator, never by element id, so the script works on any copy of the experience that keeps the locators (see `docs/CEROS_CHANGES.md`).
 - One `connect(container)` call. If Ceros re-renders the page (`flex.page.change`) the script re-binds; previous listeners are cleaned up with `AbortController`.
 - Logs are off (`DEBUG = false`); warnings (`console.warn`) are kept.
 - Exposes `window.g100 = { version, region, language, setLanguage }` and dispatches the `g100:ready` event.
@@ -41,31 +41,31 @@ Order: `?g100-region=xx` (only with `data-g100-qa="true"`) → `data-gallagher-r
 - Content: exact language → `languageFallbacks` (`fr-ch` → `fr-be`) → base language (`es`) → Ceros English.
 - English variants (`en-gb`) only list the texts that differ from the Ceros English (British spelling); the rest keeps the Ceros text. Without its own `bold`, an entry keeps the Ceros bold phrases still found in it. `languageFallbacks` can point another English region to a variant (e.g. `"en-au": "en-gb"`).
 - The selector still shows the 11 Ceros buttons. If the region is `es-pe` and the visitor clicks "ES", the regional variant is used. The label drops the country when the variant does not match ("FR | Français").
-- An empty `""` text hides the component (e.g. the third hero line in Chinese), except timeline 1927/1928, which keep the Ceros text.
-- When the page loads in a language other than the Ceros English (`en-gb` included), the container is hidden (`visibility:hidden`) until translated (3 s max), then the page animations are replayed.
+- An empty `""` text hides the component (e.g. the third hero line in Chinese).
+- When the page loads in a language other than the Ceros English (`en-gb` included), the container is hidden (`visibility:hidden`) until translated (3 s max). A language change shows the loading screen while the texts change; the animations are not replayed.
 
-### Page animation replay
-On a language change the whole page replays its animations, as on first load. Ceros starts a component's "on view" interactions (entrance animations, state transitions, delayed shows) when it comes into view, and starts them again when the component is hidden and shown again. The script reads those interactions from the Ceros markup (`script[type="application/cml-interactions+json"]` and `cml-interaction[on="view"]`), so no component ids are hard-coded.
+### Texts and formatting
+- Every key of `translations.json` is the SDK locator of a Ceros element; the script translates every key the experience has (a key without a locator is ignored, and `tools/validate.py --manifest` lists them). `language-label` is written by the language selector.
+- A text may use `<strong>`/`<b>`, `<em>`/`<i>` and `<br>` (other tags are ignored, entities such as `&amp;` are decoded), or be `{ "text": "…", "bold": ["…"] }`. Bold and italic phrases are wrapped in spans after the text is set, and removed before the next language.
+- `en` is a dictionary too: going back to English sets the English text and its bold again, so no formatting is lost. An element whose Ceros text has the same words keeps its own line breaks (desktop and mobile versions may break lines differently).
+- The original Ceros content of each element is captured once, on first load, and is used for a language without that text.
 
-While the loading screen covers the page, `resetPageAnimations()`:
-- puts the targets of "on view" state transitions back in their initial state without a transition (e.g. the hero "100" zoom, the pillars);
-- hides the targets of "on view" delayed shows (e.g. the looping "100" video, shown 5 s after the hero is in view);
-- hides every visible component that has "on view" interactions.
-
-When the loading screen goes away, `playPageAnimations()` shows those components again: what is in view animates at once, the rest when the visitor scrolls to it, and the delayed shows run again with their own delays. Hiding components shortens the page for a moment, so the scroll position is held (browser scroll anchoring is turned off on the Ceros scroller) until the layout is back.
-
-Left alone: the loading screen, the language dropdown, the decades bar, the slides of the timelines (mobile strip and desktop carousel, so they keep their layout and position; the content inside each slide is replayed), triggers that swap content (`show-hide-others`), and state targets driven by several triggers (indicators such as the desktop decades bar).
+### Embeds
+For an embed element (e.g. `storybook-embed`), the dictionary value is the player URL. Ceros runs an embed inside an isolation iframe whose `src` is a `data:` URL with the embed code; the script decodes it, replaces the `src` of the first `<iframe>` in that code and encodes it again. A language without a URL gets the Ceros embed back. A `MutationObserver` puts the language's player back if Ceros renders the embed again.
 
 ### Footer
-- Slots: locators `footer-link-N` / `footer-text-N` / `footer-divider-N`; a divider without a locator is the element right after its link in the row. Without `footer-link-N` locators, the original `cml-id`s are used (5 slots).
+- Slots: locators `footer-link-N` / `footer-text-N` / `footer-divider-N`.
 - The `a.cml-link` inside the text is written directly (URL and text). If the text has no link in Ceros, the script creates one with the same class. `setText` is **not** used because it removes the link. If the whole link group has an "Add link" instead, its navigation URL is updated.
 - Unused slots are hidden, as are dividers left at the end of a wrapped line (`ResizeObserver`).
+- Links are shown in the order of the region's official footer: `footerOrder` in each region lists the link ids, plus `cookie-policy` for the Cookie Policy. Links it does not list go last. If a region has more links than slots, the last region links are left out (with a console warning), never the Cookie Policy.
+- Link texts follow the language picked by the visitor: the region's own text when the language is the region's (e.g. `es-pe`), otherwise `footerLabels` in `regions.json` (translations shared by every region, keyed by the link's source text, i.e. its `en` label), otherwise English. A regional text that is just the English text (some official footers keep a link in English) gives way to the `footerLabels` translation, so every link is shown in the page's language. Some source texts are not English (Peruvian, Colombian and Chilean links): their `footerLabels` entry also has `en`.
+- The Ceros link after the slots ("Do Not Sell…") keeps its URL and target; only its text is translated, with the same `footerLabels`.
 - A `MutationObserver` re-applies the footer if Ceros re-renders it.
 - More links than slots: the Cookie Policy is kept, the last region links are left out and a `console.warn` lists them.
-- The Ceros item after the slots (text with locator `cookie-policy`, today "Do Not Sell or Share My Personal Information - US Residents") is not written by the script; it only counts for the dividers, so the divider before it is shown. A region link with the same text is skipped, so it is not shown twice (US, Gallagher Re, Gallagher Specialty).
+- The Ceros item after the slots (text with locator `cookie-policy`, today "Do Not Sell or Share My Personal Information - US Residents") is shown only in the regions whose footer has a link with the same text (US, Gallagher Re, Gallagher Specialty), and hidden in the rest. Where it is shown, the region link with that text is skipped so it is not shown twice. If the element is removed in Ceros, the region link takes its place in the official order.
 
 ### Cookie Policy
-- `cookiePolicy` in `regions.json` (`url` + `labels`) adds a link at the end of every region's footer. It takes the `footer-link-N` slot after the region links. A region can replace the URL or some labels (`"cookiePolicy": { "url": … }`) or have none (`"cookiePolicy": false`).
+- `cookiePolicy` in `regions.json` (`url`, `urls` + `labels`) adds a link to every region's footer. Its place is given by `footerOrder` (below); by default it goes last. Its `href` is the policy page in the region's language (`urls`, keyed by dictionary language), otherwise `url` (English), and does not change with the language selector. When the page is shown in another language, the label says which language the policy opens in, from `cookiePolicy.languageNotes[policy language][shown language]`: Colombia shows "Política de Cookies", and "Cookie Policy (in Spanish)" in English. A region with another policy has its own `url`/`urls` (it never takes the shared `urls`), and a region can have none (`"cookiePolicy": false`).
 - On ajg.com the CookieReports script opens its cookie panel when a link matching `a[href*="policy.cookiereports.com/"], .CookieReportsLink` is clicked. It binds those links and a delegated handler on `document`, so it never sees links inside the Ceros shadow root: the click would just follow the `href`.
 - The footer link keeps the real policy URL in `href` and the `CookieReportsLink` class. On click the script cancels the navigation and dispatches a click on a hidden `<a class="CookieReportsLink">` in the page with the same URL. CookieReports handles it (and stops it) as one of its own links. If the click reaches `window`, nobody handled it (no CookieReports on the page): the policy page opens in a new tab.
 - A panel script URL (`…/<id>_panel-<lang>.js`) is turned into its policy page (`…/<id>-<lang>.html`), so the link never opens a JavaScript file.

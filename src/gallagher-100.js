@@ -7,8 +7,12 @@ dropdown scroll, translations and regional configuration) with a
 SINGLE Ceros connection, and adds:
   - Region: initial language, closing button link, meta-footer
     links, Cookie Policy and social links, from regions.json.
-  - The whole page replays its animations on every language
-    change, as on first load.
+  - Texts per language (English included) from translations.json:
+    every key is the SDK locator of a Ceros element. Texts may use
+    <strong>, <em> and <br>; for an embed the value is its player URL.
+
+Elements are only found by their SDK locator (never by element id),
+so the script works on any copy of the experience that keeps them.
 
 The same snippet goes on every regional page: the region comes from
 the page path (/co/100/, /pe/100/, /100/ for the US...), as listed in
@@ -26,7 +30,7 @@ the Custom HTML stored in the experience.
 
 import { connect } from 'https://assets.ceros.site/js/flex-experience-sdk.js';
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 
 // ==========================================================
 // 1. CONFIGURATION
@@ -96,34 +100,10 @@ const LANGUAGES = {
   zh: { label: 'ZH | 繁體中文', mobileLabel: 'ZH', locator: 'language-tw' },
   fi: { label: 'FI | Suomi', mobileLabel: 'FI', locator: 'language-fi' },
 };
-const CONTENT_LOCATORS = [
-  'hero-heading-1', 'hero-heading-2', 'hero-heading-3',
-  'intro-heading', 'intro-body-1', 'intro-body-2', 'intro-body-3',
-  'timeline-heading', 'timeline-body', 'timeline-1927', 'timeline-1928',
-  'storybook-heading', 'storybook-body-1', 'storybook-body-2', 'storybook-button',
-  'pillars-title-1', 'pillars-body-1', 'pillars-title-2', 'pillars-body-2',
-  'pillars-title-3', 'pillars-body-3',
-  'closing-heading', 'closing-body', 'closing-body-2', 'closing-button',
-];
-// Always keep the Ceros text (their translations are intentionally empty).
-const KEEP_BASE_LOCATORS = new Set(['timeline-1927', 'timeline-1928']);
+// The texts to translate are the keys of translations.json (SDK locators); these are left out
+// because the script writes them itself (language selector).
+const SELF_MANAGED_KEYS = new Set(['language-label', 'language-label-mobile']);
 
-// cml-id fallback for the currently published experience (no footer/CTA/social locators).
-// If the experience has the locators footer-link-N, footer-divider-N, closing-cta,
-// footer-social-*, those are used and this is ignored.
-const FALLBACK_IDS = {
-  footerSlots: [
-    { group: 'pEr8Jdrx', divider: 'DwIO9Swy' },
-    { group: 'GCcjdSxZ', divider: 'SojHzkqM' },
-    { group: 'qOvUd042', divider: 'G3qiL7NR' },
-    { group: 'w80cVhb4', divider: 'k68gQ0lF' },
-    { group: 'vsTZr0Ez', divider: null },
-  ],
-  closingGroup: 'abBxhvFD',
-  socialHeading: 'HVDRZQrD',
-  socialGroup: 'WdxqGDB7',
-  social: { facebook: 'GNEdjCpm', instagram: 'tRozqO5V', youtube: 'gB7KTIaq', x: 'flSnpHrM', linkedin: 'teDjR5ul' },
-};
 const SOCIAL_NETWORKS = ['facebook', 'instagram', 'linkedin', 'x', 'youtube'];
 
 // Fallback region if regions.json fails to load (US / global).
@@ -186,7 +166,8 @@ function visual(component) {
   if (!el) return null;
   return el.querySelector(':scope > .cml-visual') || el.querySelector('.cml-visual') || el;
 }
-// If a locator sits on the text instead of its group, go up to the group.
+// If a locator sits on the text instead of its group, go up to the group (found from the
+// located element at run time: no element id is stored in the script).
 function groupOf(component) {
   const el = component?.getElement?.();
   if (!el) return null;
@@ -521,18 +502,7 @@ function findFooterSlots() {
       divider: groupOf(all('footer-divider-' + n)[0]),
     });
   }
-  if (!slots.length) {
-    return FALLBACK_IDS.footerSlots
-      .map(s => ({ group: byId(s.group), text: null, divider: byId(s.divider) }))
-      .filter(s => s.group);
-  }
-  // Dividers without a locator: the element right after the link in the row, if it is not another link.
-  const linkElements = new Set(slots.map(s => s.group?.getElement()));
-  slots.forEach((slot, i) => {
-    if (slot.divider || i === slots.length - 1) return;
-    const next = slot.group?.getElement()?.nextElementSibling;
-    if (next && next.tagName.startsWith('CML-') && !linkElements.has(next)) slot.divider = byId(next.getAttribute('cml-id'));
-  });
+  if (!slots.length) { warn('Footer: no SDK locators footer-link-1, footer-link-2… in the experience.'); return slots; }
   return slots;
 }
 
@@ -562,13 +532,35 @@ function slotAnchor(slot, create = false) {
   return anchor;
 }
 
+// Link text: the region's own text in the current language first, then the shared
+// translations (regions.json "footerLabels", keyed by the link's source text), then English.
 function footerLabel(link) {
   const labels = link.labels || {};
   const lang = currentLanguage;
+  const dictKey = contentLanguage(lang);
   const sameFamily = lang.split('-')[0] === region.defaultLanguage.split('-')[0];
-  return labels[lang] ?? labels[contentLanguage(lang)]
-    ?? (sameFamily ? labels[region.defaultLanguage] : undefined)
+  const shared = regionsData.footerLabels?.[labels.en] || {};
+  // labels.en is the source text, not always English (e.g. Peruvian links): shared.en first.
+  // A regional label that is just the English text (some official footers keep it in
+  // English) gives way to the translation, so every link is shown in the page's language.
+  const own = (lang !== 'en' ? labels[lang] : undefined)
+    ?? (dictKey !== 'en' ? labels[dictKey] : undefined)
+    ?? (sameFamily ? labels[region.defaultLanguage] : undefined);
+  const label = (own !== undefined && !(own === labels.en && dictKey !== 'en' && shared[dictKey]) ? own : undefined)
+    ?? shared[dictKey]
     ?? labels.en ?? Object.values(labels)[0] ?? '';
+  return link.policyLanguage ? label + policyNote(link.policyLanguage) : label;
+}
+const baseLanguage = code => String(code || '').split('-')[0];
+// The Cookie Policy opens in the region's language: when the page is shown in another
+// language, its label says so, e.g. "Cookie Policy (in Spanish)" (regions.json
+// cookiePolicy.languageNotes[policy language][shown language]).
+function policyNote(policyLanguage) {
+  const shown = contentLanguage(currentLanguage);
+  if (baseLanguage(shown) === policyLanguage) return '';
+  const note = regionsData.cookiePolicy?.languageNotes?.[policyLanguage]?.[shown];
+  if (!note) return '';
+  return /^[\u3000-\u303f\uff00-\uffef]/.test(note) ? note : ' ' + note; // full-width brackets: no space
 }
 function setAnchorText(anchor, text) {
   if (anchor.childNodes.length === 1 && anchor.firstChild.nodeType === Node.TEXT_NODE) {
@@ -580,6 +572,16 @@ function setAnchorText(anchor, text) {
 function writeSlot(slot) {
   const link = slot.link;
   if (!link) return;
+  if (slot.fixed) {
+    // Ceros link after the slots: only its text changes (URL and target stay as in Ceros).
+    const anchor = slot.group?.getElement()?.querySelector('a.cml-link');
+    const text = footerLabel(link);
+    if (anchor && anchor.textContent !== text) {
+      setAnchorText(anchor, text);
+      if (text !== link.labels.en) anchor.removeAttribute('aria-label');
+    }
+    return;
+  }
   const nav = groupNavigation(slot);
   if (nav) {
     // Whole group is a Ceros link: update its URL and the text inside.
@@ -593,15 +595,16 @@ function writeSlot(slot) {
   }
   const anchor = slotAnchor(slot, true);
   if (!anchor) return;
-  if (anchor.getAttribute('href') !== link.url) anchor.setAttribute('href', link.url);
+  const url = link.url;
+  if (anchor.getAttribute('href') !== url) anchor.setAttribute('href', url);
   anchor.target = link.newTab ? '_blank' : '_self';
   if (link.newTab) anchor.rel = 'noopener'; else anchor.removeAttribute('rel');
-  if (link.type === 'cookie-policy') { anchor.dataset.g100Cookie = link.url; anchor.classList.add(COOKIE_CLASS); }
+  if (link.type === 'cookie-policy') { anchor.dataset.g100Cookie = url; anchor.classList.add(COOKIE_CLASS); }
   else { delete anchor.dataset.g100Cookie; anchor.classList.remove(COOKIE_CLASS); }
   anchor.removeAttribute('aria-label');
   setAnchorText(anchor, footerLabel(link));
 }
-function updateFooterLabels() { footerSlots.forEach(writeSlot); }
+function updateFooterLabels() { [...footerSlots, ...(footerFixed ? [footerFixed] : [])].forEach(writeSlot); }
 
 function fixDividerWraps() {
   // Hide the divider left at the end of a line when the row wraps (mobile/tablet).
@@ -623,27 +626,48 @@ function sameText(text) { return String(text || '').replace(/\s+/g, ' ').trim().
 function applyFooter(signal) {
   const slots = findFooterSlots();
   // Ceros element after the slots (locator "cookie-policy", today "Do Not Sell or Share My
-  // Personal Information"): left as it is in Ceros, but taken into account for the dividers.
+  // Personal Information"): its URL stays as in Ceros. It is shown only in the regions whose
+  // footer has a link with the same text (US, Gallagher Re, Gallagher Specialty) and hidden in the rest.
   const fixedText = all('cookie-policy')[0];
   const fixed = fixedText ? groupOf(fixedText) : null;
-  const fixedShown = !!fixed && isRendered(fixed);
-  let fixedLabel = '';
-  try { if (fixedShown) fixedLabel = sameText(fixedText.text?.getText() ?? fixedText.getElement()?.querySelector('a')?.textContent); } catch {}
+  // Its original Ceros text (kept on the element, as the script translates it).
+  const fixedEl = fixedText?.getElement();
+  let fixedSource = fixedEl?.dataset.g100Source || '';
+  if (fixedEl && !fixedSource) {
+    try { fixedSource = String(fixedText.text?.getText() ?? fixedEl.querySelector('a')?.textContent ?? '').trim(); } catch {}
+    if (fixedSource) fixedEl.dataset.g100Source = fixedSource;
+  }
+  const fixedLabel = sameText(fixedSource);
+  const regionHasFixed = !!fixedLabel
+    && (region.footer || []).some(link => Object.values(link.labels || {}).some(label => sameText(label) === fixedLabel));
+  if (fixed && !regionHasFixed) hide(fixed);
+  const fixedShown = !!fixed && regionHasFixed && isRendered(fixed);
   // Region links to CookieReports (e.g. "Do Not Sell or Share My Personal Information") work the same way.
   // A region link with the same text as that Ceros element is skipped, so it is not shown twice.
   const regionLinks = (region.footer || [])
     .filter(link => !fixedLabel || !Object.values(link.labels || {}).some(label => sameText(label) === fixedLabel))
     .map(link => isCookieReportsUrl(link.url) ? { ...link, type: 'cookie-policy', url: cookiePageUrl(link.url) } : link);
   const cookie = cookiePolicyLink();
-  // The Cookie Policy takes the slot after the region links.
-  const room = Math.max(slots.length - (cookie ? 1 : 0), 0);
-  if (regionLinks.length > room) {
+  // Order of the region's official footer (footerOrder: link ids and 'cookie-policy').
+  // Links it does not list go last, in data order; so does the Cookie Policy if it is not listed.
+  const order = region.footerOrder || [];
+  const rank = link => { const at = order.indexOf(link.id); return at < 0 ? order.length : at; };
+  const links = [...regionLinks, ...(cookie ? [cookie] : [])]
+    .map((link, at) => ({ link, at }))
+    .sort((a, b) => rank(a.link) - rank(b.link) || a.at - b.at)
+    .map(item => item.link);
+  // Too many links for the slots: the last region links are left out, never the Cookie Policy.
+  const dropped = [];
+  while (links.length > slots.length) {
+    const at = links.map(l => l === cookie).lastIndexOf(false);
+    if (at < 0) { links.length = slots.length; break; }
+    dropped.unshift(links.splice(at, 1)[0]);
+  }
+  if (dropped.length) {
     warn(`Region "${regionId}" has ${regionLinks.length} footer links${cookie ? ' plus the Cookie Policy' : ''} `
       + `but the Ceros footer only has ${slots.length} slots (footer-link-1..${slots.length}); `
-      + `not shown: ${regionLinks.slice(room).map(l => l.id).join(', ')}. Add slots in Ceros to show them all.`);
+      + `not shown: ${dropped.map(l => l.id).join(', ')}. Add slots in Ceros to show them all.`);
   }
-  const shown = regionLinks.slice(0, room);
-  const links = cookie && slots.length ? [...shown, cookie] : shown;
   slots.forEach((slot, i) => { slot.link = links[i] || null; });
   footerSlots = slots;
   // A divider is shown when a visible item follows it in the row.
@@ -652,17 +676,25 @@ function applyFooter(signal) {
     if (slot.link) { show(slot.group); writeSlot(slot); } else hide(slot.group);
     if (slot.divider) { if (slot.link && i < last) show(slot.divider); else hide(slot.divider); }
   });
-  footerFixed = fixedShown ? { group: fixed, link: true, divider: null, fixed: true } : null;
+  footerFixed = fixedShown
+    ? { group: fixed, link: { id: 'ceros-fixed', labels: { en: fixedSource } }, divider: null, fixed: true } : null;
+  if (footerFixed && fixedSource) writeSlot(footerFixed);
   const used = footerSlots.filter(slot => slot.link).length;
 
   // If Ceros re-renders a footer text, re-apply it.
-  footerObserver = new MutationObserver(() => footerSlots.forEach(s => {
-    if (!s.link) return;
-    if (groupNavigation(s)) { if (slotParagraph(s)?.textContent !== footerLabel(s.link)) writeSlot(s); return; }
-    const a = slotAnchor(s);
-    if (!a || a.getAttribute('href') !== s.link.url || a.textContent !== footerLabel(s.link)) writeSlot(s);
-  }));
-  footerSlots.forEach(s => { const el = s.group?.getElement(); if (el) footerObserver.observe(el, { childList: true, subtree: true }); });
+  footerObserver = new MutationObserver(() => {
+    footerSlots.forEach(s => {
+      if (!s.link) return;
+      if (groupNavigation(s)) { if (slotParagraph(s)?.textContent !== footerLabel(s.link)) writeSlot(s); return; }
+      const a = slotAnchor(s);
+      if (!a || a.getAttribute('href') !== s.link.url || a.textContent !== footerLabel(s.link)) writeSlot(s);
+    });
+    if (footerFixed) writeSlot(footerFixed); // only writes when the text differs
+  });
+  [...footerSlots, ...(footerFixed ? [footerFixed] : [])].forEach(s => {
+    const el = s.group?.getElement();
+    if (el) footerObserver.observe(el, { childList: true, subtree: true });
+  });
   const row = visual(footerSlots[0]?.group)?.parentElement;
   if (row) { footerResize = new ResizeObserver(scheduleDividerFix); footerResize.observe(row); }
   signal.addEventListener('abort', () => { footerObserver?.disconnect(); footerResize?.disconnect(); });
@@ -672,10 +704,11 @@ function applyFooter(signal) {
 
 // --- Cookie Policy ------------------------------------------
 
-// The Cookie Policy is the last footer link of every region (regions.json:
-// "cookiePolicy", which a region can override or turn off with false). It takes
-// the footer-link slot after the region links. Other footer links to
-// policy.cookiereports.com are handled the same way.
+// Every region has a Cookie Policy link (regions.json "cookiePolicy", which a region
+// can override or turn off with false), placed as in its official footer
+// ("footerOrder"). It opens the policy in the region's language, whatever language
+// the page is shown in. Other footer links to policy.cookiereports.com are handled
+// the same way.
 // On ajg.com, CookieReports opens its cookie panel when a link to
 // policy.cookiereports.com is clicked, but it looks for those links in the
 // page (document), and the Ceros footer is inside a shadow root it cannot see.
@@ -699,10 +732,15 @@ function cookiePolicyLink() {
   if (!base && !own || own === false) return null;
   const url = (own && own.url) || base?.url;
   if (!url) return null;
+  // A region with its own policy (own.url) never takes the pages of the shared one.
+  const urls = own && own.url ? { ...(own.urls || {}) } : { ...(base?.urls || {}), ...((own && own.urls) || {}) };
+  // The page in the region's language ("urls"), otherwise "url" (English).
+  const key = [region.defaultLanguage, contentLanguage(region.defaultLanguage)].find(k => urls[k]);
   return {
     id: 'cookie-policy',
     type: 'cookie-policy',
-    url: cookiePageUrl(url),
+    url: cookiePageUrl(key ? urls[key] : url),
+    policyLanguage: key ? baseLanguage(key) : 'en',
     labels: { ...(base?.labels || {}), ...((own && own.labels) || {}) },
   };
 }
@@ -727,15 +765,20 @@ function openCookiePolicy(url) {
 
 // --- Social links --------------------------------------------
 
+// SDK locators: footer-social-heading, footer-social (the row of icons, optional) and
+// footer-social-<network>. An icon without its locator keeps its Ceros link.
 function applySocial() {
   const social = region.social || {};
-  const heading = all('footer-social-heading')[0] || byId(FALLBACK_IDS.socialHeading);
-  const group = all('footer-social')[0] || byId(FALLBACK_IDS.socialGroup);
+  const heading = all('footer-social-heading')[0];
+  const group = groupOf(all('footer-social')[0]);
+  const icons = Object.fromEntries(SOCIAL_NETWORKS.map(net => [net, groupOf(all('footer-social-' + net)[0])]));
+  const missing = SOCIAL_NETWORKS.filter(net => !icons[net]).map(net => 'footer-social-' + net);
+  if (missing.length) warn('Social links: no SDK locator', missing.join(', '), '— those icons keep their Ceros link.');
   const available = SOCIAL_NETWORKS.filter(net => social[net]);
-  if (!available.length) { hide(heading); hide(group); return; }
+  if (!available.length) { hide(heading); hide(group); Object.values(icons).forEach(hide); return; }
   show(heading); show(group);
   SOCIAL_NETWORKS.forEach(net => {
-    const icon = groupOf(all('footer-social-' + net)[0]) || byId(FALLBACK_IDS.social[net]);
+    const icon = icons[net];
     if (!icon) return;
     if (social[net]) {
       show(icon);
@@ -748,9 +791,9 @@ function applySocial() {
 // --- Closing button ------------------------------------------
 
 function applyClosingCta() {
-  const cta = all('closing-cta')[0] || all('closing-homepage-button')[0]
-    || groupOf(all('closing-button')[0]) || byId(FALLBACK_IDS.closingGroup);
-  if (cta && region.closingUrl) applyComponentLink(cta, region.closingUrl, false);
+  const cta = all('closing-cta')[0] || groupOf(all('closing-button')[0]);
+  if (!cta) { warn('Closing button: no SDK locator closing-cta.'); return; }
+  if (region.closingUrl) applyComponentLink(cta, region.closingUrl, false);
 }
 
 // --- Delegated clicks (links without <a>, Cookie Policy, dead links) ----
@@ -786,19 +829,70 @@ function bindClicks(root, signal) {
 // ==========================================================
 
 let currentLanguage = 'en';      // logical language (may be regional: es-pe)
-let originalEnglish = {};
+let contentKeys = [];            // keys of translations.json = SDK locators to translate
+let originalEnglish = {};        // Ceros content of each locator, captured once
 let isChangingLanguage = false;
 let formattingVersion = 0;
 const hiddenByEmpty = new Set();
 
+function collectContentKeys() {
+  const keys = new Set();
+  Object.values(translations).forEach(block => Object.keys(block).forEach(key => keys.add(key)));
+  SELF_MANAGED_KEYS.forEach(key => keys.delete(key));
+  contentKeys = [...keys];
+}
+
+// --- Dictionary entries -----------------------------------------
+// An entry is a string, plain or with <strong>/<b>, <em>/<i> and <br> (other tags are
+// ignored), or { text, bold: [phrases] }. It becomes { text, bold, italic }.
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
+function decodeEntities(text) {
+  return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, code) => {
+    if (code[0] !== '#') return ENTITIES[code.toLowerCase()] ?? match;
+    const n = code[1].toLowerCase() === 'x' ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
+    return Number.isFinite(n) ? String.fromCodePoint(n) : match;
+  });
+}
+function parseRichText(source) {
+  let text = '';
+  const ranges = { bold: [], italic: [] };
+  const depth = { bold: 0, italic: 0 };
+  const start = { bold: 0, italic: 0 };
+  source.split(/(<[^>]*>)/).forEach(token => {
+    if (!token) return;
+    const tag = /^<\s*(\/?)\s*([a-z0-9]+)[^>]*>$/i.exec(token);
+    if (!tag) { text += decodeEntities(token); return; }
+    const name = tag[2].toLowerCase();
+    if (name === 'br') { text += '\n'; return; }
+    const kind = name === 'strong' || name === 'b' ? 'bold' : name === 'em' || name === 'i' ? 'italic' : null;
+    if (!kind) return;
+    if (!tag[1]) { if (depth[kind]++ === 0) start[kind] = text.length; }
+    else if (depth[kind] > 0 && --depth[kind] === 0) ranges[kind].push([start[kind], text.length]);
+  });
+  // Touching ranges (e.g. <strong><em>a </em></strong><strong>b</strong>) become one phrase.
+  const phrases = list => {
+    const merged = [];
+    list.sort((a, b) => a[0] - b[0]).forEach(([a, b]) => {
+      const last = merged[merged.length - 1];
+      if (last && !text.slice(last[1], a).trim()) last[1] = Math.max(last[1], b);
+      else merged.push([a, b]);
+    });
+    return [...new Set(merged.map(([a, b]) => text.slice(a, b).trim()).filter(Boolean))];
+  };
+  return { text, bold: phrases(ranges.bold), italic: phrases(ranges.italic) };
+}
 function normalizeEntry(entry) {
-  if (typeof entry === 'string') return { text: entry, bold: [] };
+  if (typeof entry === 'string') return parseRichText(entry);
   if (entry && typeof entry === 'object' && typeof entry.text === 'string') {
-    return { text: entry.text, bold: Array.isArray(entry.bold) ? entry.bold.filter(v => typeof v === 'string') : [] };
+    const parsed = parseRichText(entry.text);
+    const list = value => (Array.isArray(value) ? value.filter(v => typeof v === 'string') : []);
+    return { text: parsed.text, bold: [...new Set([...parsed.bold, ...list(entry.bold)])], italic: [...new Set([...parsed.italic, ...list(entry.italic)])] };
   }
   return null;
 }
+const sameWords = (a, b) => String(a).replace(/\s+/g, ' ').trim() === String(b).replace(/\s+/g, ' ').trim();
 
+// --- Text elements ------------------------------------------------
 function getTextRoot(component) {
   const root = component.getElement();
   if (!root) return null;
@@ -814,30 +908,38 @@ function getTextNodes(root) {
   while (walker.nextNode()) if (walker.currentNode.nodeValue.length) nodes.push(walker.currentNode);
   return nodes;
 }
-function captureEnglishBold(component) {
-  const phrases = [];
-  let current = '';
-  const flush = () => { const p = current.trim(); if (p) phrases.push(p); current = ''; };
+function captureMarks(component) {
+  const found = { bold: [], italic: [] };
+  const current = { bold: '', italic: '' };
+  const flush = kind => { const p = current[kind].trim(); if (p) found[kind].push(p); current[kind] = ''; };
   getTextNodes(getTextRoot(component)).forEach(node => {
     const parent = node.parentElement;
-    const weight = window.getComputedStyle(parent).fontWeight;
-    if (weight === 'bold' || Number(weight) >= 600 || parent.closest('strong, b')) current += node.nodeValue;
-    else flush();
+    const style = window.getComputedStyle(parent);
+    const isBold = style.fontWeight === 'bold' || Number(style.fontWeight) >= 600 || !!parent.closest('strong, b');
+    const isItalic = style.fontStyle === 'italic' || !!parent.closest('em, i');
+    if (isBold) current.bold += node.nodeValue; else flush('bold');
+    if (isItalic) current.italic += node.nodeValue; else flush('italic');
   });
-  flush();
-  return [...new Set(phrases)];
+  flush('bold'); flush('italic');
+  return { bold: [...new Set(found.bold)], italic: [...new Set(found.italic)] };
 }
 function captureEnglish() {
-  originalEnglish = {};
-  CONTENT_LOCATORS.forEach(locator => {
-    originalEnglish[locator] = all(locator).map(c => ({ text: c.text?.getText() ?? '', bold: captureEnglishBold(c) }));
+  contentKeys.forEach(locator => {
+    const components = all(locator);
+    const known = originalEnglish[locator] || [];
+    // Captured once: on a later re-bind the page may already be translated.
+    if (known.length >= components.length) return;
+    originalEnglish[locator] = components.map((c, i) => known[i]
+      || (isEmbed(c) ? { embed: true } : { text: c.text?.getText() ?? '', ...captureMarks(c) }));
   });
 }
+const originalOf = (locator, index) => originalEnglish[locator]?.[index] || originalEnglish[locator]?.[0] || null;
 
-function clearCustomBold(component) {
+const MARK_CLASS = { bold: 'gallagher-sdk-bold', italic: 'gallagher-sdk-italic' };
+function clearCustomMarks(component) {
   const root = getTextRoot(component);
   if (!root) return;
-  root.querySelectorAll('.gallagher-sdk-bold').forEach(el => {
+  root.querySelectorAll('.' + MARK_CLASS.bold + ', .' + MARK_CLASS.italic).forEach(el => {
     const parent = el.parentNode;
     if (!parent) return;
     while (el.firstChild) parent.insertBefore(el.firstChild, el);
@@ -869,45 +971,98 @@ function findPhraseRange(root, phrase) {
   range.setEnd(last.node, last.offset + 1);
   return range;
 }
-function applyBoldToComponent(component, phrases) {
-  if (!phrases?.length) return true;
+function applyMarks(component, marks) {
+  if (!marks.bold?.length && !marks.italic?.length) return true;
   const root = getTextRoot(component);
   if (!root) return false;
-  clearCustomBold(component);
+  clearCustomMarks(component);
   let success = true;
-  phrases.forEach(phrase => {
+  ['bold', 'italic'].forEach(kind => (marks[kind] || []).forEach(phrase => {
     const range = findPhraseRange(root, phrase);
     if (!range) { success = false; return; }
     try {
       const span = document.createElement('span');
-      span.className = 'gallagher-sdk-bold';
-      span.style.setProperty('font-weight', '700', 'important');
-      span.style.fontSynthesis = 'weight';
+      span.className = MARK_CLASS[kind];
+      if (kind === 'bold') { span.style.setProperty('font-weight', '700', 'important'); span.style.fontSynthesis = 'weight'; }
+      else span.style.setProperty('font-style', 'italic', 'important');
       span.appendChild(range.extractContents());
       range.insertNode(span);
     } catch { success = false; }
-  });
+  }));
   return success;
 }
 
+// --- Embeds (e.g. storybook-embed) ---------------------------------
+// The dictionary value of an embed is its player URL. Ceros runs an embed inside an
+// isolation iframe whose src is a data: URL with the embed code: only the src of the
+// first iframe in that code is changed. Without a URL for the language, the Ceros
+// embed is restored.
+function isEmbed(component) { return component?.getElement?.()?.tagName === 'CML-EMBED'; }
+function embedFrame(component) { return component.getElement()?.querySelector('iframe') || null; }
+function decodeDataUrl(src) {
+  const match = /^data:text\/html(?:;charset=[^;,]+)?;base64,(.*)$/is.exec(src || '');
+  if (!match) return null;
+  return new TextDecoder().decode(Uint8Array.from(atob(match[1]), ch => ch.charCodeAt(0)));
+}
+function encodeDataUrl(html) {
+  let binary = '';
+  new TextEncoder().encode(html).forEach(byte => { binary += String.fromCharCode(byte); });
+  return 'data:text/html;base64,' + btoa(binary);
+}
+function embedSource(original, url) {
+  if (!url) return original;
+  if (/^https?:/i.test(original)) return url;      // the embed iframe is the player itself
+  const html = decodeDataUrl(original);
+  if (html === null) return null;
+  const safe = url.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  const updated = html.replace(/(<iframe\b[^>]*?\bsrc=)(["'])[^"']*\2/i, `$1"${safe}"`);
+  return updated === html && !html.includes(safe) ? null : encodeDataUrl(updated);
+}
+function applyEmbed(component, url) {
+  const el = component.getElement();
+  const frame = embedFrame(component);
+  if (!el || !frame) return;
+  if (el.dataset.g100EmbedOriginal === undefined) el.dataset.g100EmbedOriginal = frame.getAttribute('src') || '';
+  const wanted = embedSource(el.dataset.g100EmbedOriginal, url);
+  if (wanted === null) { warn('Embed: player not found in the embed code of', component.getElement()?.getAttribute('cml-locator')); return; }
+  el.dataset.g100EmbedWanted = wanted;
+  if (frame.getAttribute('src') !== wanted) frame.setAttribute('src', wanted);
+}
+function bindEmbeds(signal) {
+  contentKeys.forEach(locator => all(locator).filter(isEmbed).forEach(component => {
+    const el = component.getElement();
+    // If Ceros renders the embed again, put the language's player back.
+    const observer = new MutationObserver(() => {
+      const frame = embedFrame(component);
+      const wanted = el.dataset.g100EmbedWanted;
+      if (frame && wanted && frame.getAttribute('src') !== wanted) frame.setAttribute('src', wanted);
+    });
+    observer.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ['src'] });
+    signal.addEventListener('abort', () => observer.disconnect());
+  }));
+}
+
+// --- Entries per language ------------------------------------------
 function entryFor(locator, dictKey, logical) {
   const overrides = region?.overrides || {};
   const override = overrides[logical]?.[locator] ?? overrides[dictKey]?.[locator];
   if (override !== undefined) return normalizeEntry(override);
-  if (dictKey === 'en') {
-    const variant = englishVariant(logical);
-    const entry = variant ? normalizeEntry(translations[variant][locator]) : null;
-    // Without its own "bold", it keeps the Ceros bold phrases that are still in the text.
-    if (entry && !entry.bold.length) {
-      entry.bold = (originalEnglish[locator]?.[0]?.bold || []).filter(phrase => entry.text.includes(phrase));
-    }
-    return entry;
-  }
-  return normalizeEntry(translations[dictKey]?.[locator]);
+  const entry = normalizeEntry(translations[dictKey]?.[locator]);
+  if (dictKey !== 'en') return entry;
+  // English variant (en-gb): only the texts that differ from English.
+  const variant = englishVariant(logical);
+  const own = variant ? normalizeEntry(translations[variant][locator]) : null;
+  if (!own) return entry;
+  // Without its own formatting, it keeps the English bold/italic phrases still in the text.
+  const base = entry || originalOf(locator, 0) || {};
+  const keep = list => (list || []).filter(phrase => own.text.includes(phrase));
+  if (!own.bold.length) own.bold = keep(base.bold);
+  if (!own.italic.length) own.italic = keep(base.italic);
+  return own;
 }
 
 function updatePreLine(locators) {
-  // Translated texts with \n\n (pillars) are shown as paragraphs.
+  // Translated texts with line breaks (\n, <br>) keep them.
   const anyEl = all('hero-section')[0];
   if (!anyEl) return;
   const host = styleHost(rootOf(anyEl));
@@ -918,49 +1073,56 @@ function updatePreLine(locators) {
     : '';
 }
 
+// Text written for each element of a locator: in English, an element whose Ceros text has the
+// same words keeps its own line breaks (desktop and mobile versions may differ).
+function textFor(entry, dictKey, original) {
+  return dictKey === 'en' && original?.text !== undefined && sameWords(original.text, entry.text) ? original.text : entry.text;
+}
+
 function applyTranslations(dictKey, logical) {
   hiddenByEmpty.forEach(show);
   hiddenByEmpty.clear();
-  const preLine = [];
-  CONTENT_LOCATORS.forEach(locator => {
-    if (KEEP_BASE_LOCATORS.has(locator)) return;
+  const preLine = new Set();
+  contentKeys.forEach(locator => {
     const components = all(locator);
+    if (!components.length) return;
     const entry = entryFor(locator, dictKey, logical);
-    if (!entry) {
-      // English, or this text has no translation: original Ceros content.
-      if (dictKey !== 'en') log('No translation, keeping English:', dictKey, locator);
-      components.forEach((c, i) => {
-        const original = originalEnglish[locator]?.[i] || originalEnglish[locator]?.[0];
-        if (original && c.text && c.text.getText() !== original.text) c.text.setText(original.text);
-      });
-      return;
-    }
-    if (entry.text === '') { components.forEach(c => { hide(c); hiddenByEmpty.add(c); }); return; }
-    components.forEach(c => c.text?.setText(entry.text));
-    if (entry.text.includes('\n')) preLine.push(locator);
+    components.forEach((c, i) => {
+      if (isEmbed(c)) { applyEmbed(c, /^https:\/\//i.test(entry?.text || '') ? entry.text.trim() : null); return; }
+      if (!c.text) return;
+      const original = originalOf(locator, i);
+      if (!entry) {
+        // No text for this language: the Ceros content.
+        log('No translation, keeping the Ceros text:', dictKey, locator);
+        if (original && c.text.getText() !== original.text) c.text.setText(original.text);
+        return;
+      }
+      if (entry.text === '') { hide(c); hiddenByEmpty.add(c); return; }
+      const text = textFor(entry, dictKey, original);
+      if (c.text.getText() !== text) c.text.setText(text);
+      if (text.includes('\n')) preLine.add(locator);
+    });
   });
-  updatePreLine(preLine);
+  updatePreLine([...preLine]);
 }
 
-async function applyBoldFormatting(dictKey, logical, version) {
+async function applyFormatting(dictKey, logical, version) {
   await sleep(CONFIG.BOLD_RENDER_DELAY);
   for (let attempt = 0; attempt < CONFIG.BOLD_RETRIES; attempt++) {
     if (version !== formattingVersion) return;
     let failures = 0;
-    CONTENT_LOCATORS.forEach(locator => {
-      if (KEEP_BASE_LOCATORS.has(locator)) return;
+    contentKeys.forEach(locator => {
       const entry = entryFor(locator, dictKey, logical);
       all(locator).forEach((component, index) => {
-        const phrases = entry
-          ? entry.bold
-          : (originalEnglish[locator]?.[index] || originalEnglish[locator]?.[0])?.bold || [];
-        if (phrases.length && !applyBoldToComponent(component, phrases)) failures++;
+        if (isEmbed(component)) return;
+        const marks = entry || originalOf(locator, index) || {};
+        if (!applyMarks(component, marks)) failures++;
       });
     });
     if (!failures) return;
     if (attempt < CONFIG.BOLD_RETRIES - 1) await sleep(CONFIG.BOLD_RETRY_DELAY);
   }
-  warn('Some bold phrases were not found for', logical);
+  warn('Some bold/italic phrases were not found for', logical);
 }
 
 function updateLanguageSelector(selectorCode, logical = selectorCode) {
@@ -985,153 +1147,10 @@ function updateLanguageSelector(selectorCode, logical = selectorCode) {
   });
 }
 
-// --- Page animation replay ("like a reload") ---------------
-
-// Ceros starts a component's "on view" interactions (entrance animations,
-// state transitions, delayed show) when it comes into view, and starts them
-// again when the component is hidden and shown. To replay the whole page on a
-// language change, behind the loading screen the script:
-//   - puts the targets of "on view" state transitions back in their initial
-//     state, without a transition (e.g. the hero "100" zoom, the pillars);
-//   - hides the targets of "on view" delayed shows (e.g. the "100" video);
-//   - hides every component that has "on view" interactions.
-// When the loading screen goes away it shows those components again, so Ceros
-// replays everything as on first load: what is in view animates at once, the
-// rest when the visitor scrolls to it. The interactions are read from the
-// Ceros markup, so no component ids are needed.
-// Left alone: the loading screen, the language dropdown and the decades bar
-// (driven by this script). In the timelines (mobile strip and desktop
-// carousel) the slides themselves are left alone, so the strip keeps its
-// layout and position; the content inside each slide is replayed.
-const REPLAY_EXCLUDE = ['loading-screen', 'expand-languages', 'decades-scroll', 'decades-labels', 'decades-dot', 'decade-label'];
-const REPLAY_KEEP_SLIDES = ['swipe-area', 'slides-strip'];
-let replay = null;
-
-function experienceRoot() {
-  const anchor = all('hero-section')[0] || all('loading-screen')[0];
-  return anchor ? rootOf(anchor) : null;
-}
-function viewInteractions(root) {
-  const triggers = new Map(); // component id -> list of { kind, targets }
-  const carousels = new Set(); // Ceros carousels: their slides must keep their layout
-  const add = (id, entry) => { if (!triggers.has(id)) triggers.set(id, []); triggers.get(id).push(entry); };
-  root.querySelectorAll('script[type="application/cml-interactions+json"]').forEach(script => {
-    let data;
-    try { data = JSON.parse(script.textContent); } catch { return; }
-    (data?.interactions || []).forEach(it => {
-      if (it.action === 'carousel') { carousels.add(it.props?.['target-id'] || data.component); return; }
-      if (it.on !== 'view' || !data.component) return;
-      if (it.action === 'animation') add(data.component, { kind: 'animation', targets: [] });
-      else if (it.action === 'show-hide') {
-        add(data.component, {
-          kind: it.props?.modifier === 'show' ? 'show' : 'other',
-          targets: String(it.props?.['target-ids'] || '').split(/[\s,]+/).filter(Boolean),
-        });
-      }
-    });
-  });
-  root.querySelectorAll('cml-interaction[on="view"][action="transition-object-state"]').forEach(el => {
-    const owner = el.closest('cml-defs')?.getAttribute('cml-id')?.split(':')[0];
-    const target = el.getAttribute('target');
-    if (owner && target) add(owner, { kind: 'state', targets: [target] });
-  });
-  // A state target driven by several triggers is an indicator (e.g. the
-  // desktop decades bar follows the timeline slide in view), not an intro.
-  const stateOwners = new Map();
-  triggers.forEach((list, id) => list.forEach(it => {
-    if (it.kind === 'state') it.targets.forEach(t => stateOwners.set(t, (stateOwners.get(t) || 0) + 1));
-  }));
-  const indicators = new Set([...stateOwners].filter(([, n]) => n > 1).map(([t]) => t));
-  return { triggers, carousels, indicators };
-}
 function isRendered(component) {
   try { if (component.visibility.isHidden()) return false; } catch { return false; }
   const v = visual(component);
   return !!v && getComputedStyle(v).display !== 'none';
-}
-function resetPageAnimations() {
-  const root = experienceRoot();
-  if (!root) return;
-  if (replay) playPageAnimations(); // a replay still pending: finish it first
-  const { triggers: interactions, carousels, indicators } = viewInteractions(root);
-  const elements = list => list.map(c => c?.getElement?.()).filter(Boolean);
-  const excluded = elements(REPLAY_EXCLUDE.flatMap(l => all(l)));
-  const slideHosts = elements([...REPLAY_KEEP_SLIDES.flatMap(l => all(l)), ...[...carousels].map(byId)]);
-  const isSlide = el => slideHosts.some(host => host === el || el.parentElement?.closest('[cml-id]') === host);
-  const usable = id => {
-    if (indicators.has(id)) return null;
-    const component = byId(id);
-    const el = component?.getElement();
-    return el && !isSlide(el) && !excluded.some(x => x === el || x.contains(el)) ? component : null;
-  };
-  const triggers = new Map(); // id -> { component, shows: [ids] }
-  const stateTargets = new Set();
-  interactions.forEach((list, id) => {
-    const component = usable(id);
-    if (!component || !isRendered(component)) return;
-    // Skip triggers that drive excluded components or swap content ("show-hide-others").
-    if (!list.every(it => it.kind !== 'other' && it.targets.every(usable))) return;
-    triggers.set(id, { component, shows: list.filter(it => it.kind === 'show').flatMap(it => it.targets) });
-    list.forEach(it => { if (it.kind === 'state') it.targets.forEach(t => stateTargets.add(t)); });
-  });
-  // Delayed-show targets are hidden too; Ceros shows them again when their
-  // trigger comes back (chains included, e.g. a sequence of reveals).
-  const showTargets = new Set();
-  triggers.forEach(({ shows }) => shows.forEach(t => { if (byId(t) && isRendered(byId(t))) showTargets.add(t); }));
-
-  // Hiding components shortens the page for a moment, and the browser's scroll
-  // anchoring would then move the view: hold the scroll position until done.
-  const scroller = root.getElementById?.('experience-canvas') || document.scrollingElement;
-  replay = { scroller, scrollTop: scroller?.scrollTop || 0, windowY: window.scrollY, hidden: [], states: [] };
-  if (scroller) scroller.style.overflowAnchor = 'none';
-  stateTargets.forEach(id => {
-    const component = byId(id);
-    let current = null;
-    try { current = component?.states?.current(); } catch {}
-    const v = visual(component);
-    if (!current || !v) return;
-    v.style.setProperty('--cml-transition-duration', '0ms');
-    v.style.setProperty('--cml-transition-delay', '0ms');
-    try { component.states.deactivate(current); } catch {}
-    void v.offsetWidth; // apply the initial state without animation
-    replay.states.push(v);
-  });
-  const hideForReplay = (component, reshow) => {
-    if (!component || replay.hidden.some(h => h.component === component)) return;
-    replay.hidden.push({ component, reshow, override: component.getElement().visibilityOverride ?? null });
-    hide(component);
-  };
-  showTargets.forEach(id => hideForReplay(byId(id), false));
-  triggers.forEach(({ component }, id) => hideForReplay(component, !showTargets.has(id)));
-}
-function playPageAnimations() {
-  const pending = replay;
-  replay = null;
-  if (!pending) return;
-  pending.states.forEach(v => {
-    v.style.removeProperty('--cml-transition-duration');
-    v.style.removeProperty('--cml-transition-delay');
-    void v.offsetWidth;
-  });
-  pending.hidden.filter(h => h.reshow).forEach(({ component, override }) => {
-    show(component);
-    // Give the visibility back to Ceros (breakpoint rules) if it had no override.
-    if (override === null) { try { component.getElement().visibilityOverride = null; } catch {} }
-  });
-  // Ceros lays the shown components out on its next frames: restore the
-  // scroll position until the layout is back, then give anchoring back.
-  const restoreScroll = () => {
-    const { scroller } = pending;
-    if (scroller && scroller.scrollTop !== pending.scrollTop) scroller.scrollTop = pending.scrollTop;
-    if (Math.abs(window.scrollY - pending.windowY) > 1) window.scrollTo({ top: pending.windowY, behavior: 'instant' });
-  };
-  restoreScroll();
-  const until = performance.now() + 300;
-  const hold = () => {
-    if (performance.now() < until) { restoreScroll(); requestAnimationFrame(hold); return; }
-    if (pending.scroller) pending.scroller.style.overflowAnchor = '';
-  };
-  requestAnimationFrame(hold);
 }
 
 // --- Language switch -----------------------------------------
@@ -1143,13 +1162,13 @@ async function setLanguage(logical, { initial = false } = {}) {
   if (!initial) all('loading-screen').forEach(show);
   const start = performance.now();
   try {
-    if (!initial) { await sleep(50); resetPageAnimations(); }
-    CONTENT_LOCATORS.forEach(l => all(l).forEach(clearCustomBold));
+    if (!initial) await sleep(50); // let the loading screen show
+    contentKeys.forEach(l => all(l).forEach(clearCustomMarks));
     if (!(initial && dictKey === 'en' && !englishVariant(logical))) applyTranslations(dictKey, logical);
     currentLanguage = logical;
     updateLanguageSelector(selectorLanguage(logical), logical);
     if (region) { updateFooterLabels(); scheduleDividerFix(); }
-    const bold = applyBoldFormatting(dictKey, logical, version);
+    const bold = applyFormatting(dictKey, logical, version);
     if (!initial) {
       await bold;
       await sleep(Math.max(0, CONFIG.LOADING_TIME - (performance.now() - start)));
@@ -1162,7 +1181,6 @@ async function setLanguage(logical, { initial = false } = {}) {
   } finally {
     if (!initial) {
       all('loading-screen').forEach(hide);
-      playPageAnimations();
       isChangingLanguage = false;
     }
   }
@@ -1196,9 +1214,6 @@ function reveal(reason) {
   if (!hiddenForInitial || container.style.visibility !== 'hidden') return;
   container.style.visibility = '';
   log('Visible:', reason);
-  // The intro animations may have run while hidden: replay them.
-  resetPageAnimations();
-  requestAnimationFrame(playPageAnimations);
 }
 
 async function bindPage() {
@@ -1211,6 +1226,7 @@ async function bindPage() {
   try { bindDropdown(signal); } catch (error) { warn('Dropdown:', error); }
 
   captureEnglish();
+  bindEmbeds(signal);
   all('loading-screen').forEach(hide);
   bindClicks(rootOf(all('hero-section')[0]), signal);
 
@@ -1246,6 +1262,7 @@ async function init() {
   if (translationsResult.status === 'fulfilled') {
     translations = Object.fromEntries(Object.entries(translationsResult.value).filter(([, v]) => v && typeof v === 'object' && !Array.isArray(v)));
   } else warn('Could not load translations.json; the page stays in English.', translationsResult.reason || '');
+  collectContentKeys();
 
   let source;
   [regionId, source] = resolveRegion();

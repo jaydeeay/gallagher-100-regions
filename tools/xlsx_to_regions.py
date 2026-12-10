@@ -9,8 +9,10 @@ Sheet read: "Footer Links"
   - Cols D..AR = meta-footer links (cell = URL or "x"). The text shown on the site is the
     tooltip of the cell hyperlink; the column header is used as the English label.
   - Cols AS..AW = social links (Facebook, Instagram, LinkedIn, X (Twitter), YouTube).
-The spreadsheet has no Cookie Policy column: the "cookiePolicy" settings of the current
-regions.json (top level and per region) are kept when it is regenerated.
+The spreadsheet has no Cookie Policy column, no translations of the link texts and no link
+order: the "cookiePolicy" settings (top level and per region), "footerLabels" and each region's
+"footerOrder" (the order of the region's official footer) of the current regions.json are kept
+when it is regenerated, and the footer links are sorted by "footerOrder" (new links go last).
 
 Requires openpyxl (pip install openpyxl).
 """
@@ -127,9 +129,20 @@ def main(xlsx_path, out_path):
         with open(out_path, encoding="utf-8") as fh:
             previous = json.load(fh)
     for sid, r in regions.items():
-        kept = (previous.get("regions", {}).get(sid) or {}).get("cookiePolicy")
-        if kept is not None:
-            r["cookiePolicy"] = kept
+        old = previous.get("regions", {}).get(sid) or {}
+        if old.get("cookiePolicy") is not None:
+            r["cookiePolicy"] = old["cookiePolicy"]
+        order = old.get("footerOrder")
+        if order:
+            rank = {link_id: n for n, link_id in enumerate(order)}
+            r["footer"].sort(key=lambda link: rank.get(link["id"], len(order)))  # stable: new links last
+            regions[sid] = {k: v for k, v in r.items() if k not in ("footer", "social", "cookiePolicy")}
+            regions[sid].update({"footerOrder": order, "footer": r["footer"], "social": r["social"]})
+            if "cookiePolicy" in r:
+                regions[sid]["cookiePolicy"] = r["cookiePolicy"]
+            new_ids = [link["id"] for link in r["footer"] if link["id"] not in rank]
+            if new_ids:
+                report.append(f"{sid}: not in footerOrder (shown last): {', '.join(new_ids)}")
 
     data = {
         "$schema": "./regions.schema.json",
@@ -138,6 +151,7 @@ def main(xlsx_path, out_path):
         "defaultRegion": "us",
         "languageFallbacks": LANGUAGE_FALLBACKS,
         **({"cookiePolicy": previous["cookiePolicy"]} if previous.get("cookiePolicy") else {}),
+        **({"footerLabels": previous["footerLabels"]} if previous.get("footerLabels") else {}),
         "regions": regions,
     }
     with open(out_path, "w", encoding="utf-8", newline="\n") as fh:

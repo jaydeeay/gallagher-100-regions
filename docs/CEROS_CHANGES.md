@@ -1,37 +1,32 @@
 # Changes in Ceros
 
-Made in the working copy of the experience, **not** in the live `/100-years` experience. When done, the copy must be **published**: inline mode needs its public `manifest.v1.json` (the preview URL does not work).
+Experience: `https://arthur-j-gallagher.ceros.site/100-years-of-gallagher` (the build and the test site use its `manifest.v1.json`). Inline mode needs the **published** manifest: after any change in Ceros, republish.
 
-Working copy: `100-years-of-gallagher-miltiligual-copy` (published; the build and the test site use its manifest).
+The script finds every element by its **SDK locator** (never by element id), so the same code works on another copy of the experience as long as the locators are kept. `python tools/validate.py --manifest https://arthur-j-gallagher.ceros.site/100-years-of-gallagher/manifest.v1.json` lists the dictionary keys that have no locator.
 
-## 1. Footer (done in the working copy)
-Row **"Meta Footer Links"** has 11 link slots (`footer-link-1` … `footer-link-11`, `footer-text-1` … `footer-text-11`, `footer-divider-1` … `footer-divider-11`), then the "Do Not Sell or Share My Personal Information - US Residents" link (text locator `cookie-policy`), which the script leaves as it is in Ceros. The region links and the Cookie Policy go in the slots: Peru needs all 11 (10 + Cookie Policy).
+## Locators the script uses
+| Element | Locator | Status |
+|---|---|---|
+| Hero section (full height) | `hero-section` | done |
+| Timeline: the "Desktop and Tablet" group inside "Timeline Section" (full height) | `timeline-section` | **missing**: without it the timeline does not take the full screen height |
+| Closing button "Get started with Gallagher" (group "Primary Button") | `closing-cta` | missing (optional: the script uses the group of `closing-button`) |
+| Footer slots | `footer-link-1…11`, `footer-text-1…11`, `footer-divider-1…11` | done |
+| "Find us on social media" heading, icons group, icons | `footer-social-heading`, `footer-social`, `footer-social-facebook`, `-instagram`, `-youtube`, `-x`, `-linkedin` | done |
+| Language selector | `language-*`, `language-label`, `language-label-mobile`, `expand-languages`, `languages-content` | done |
+| Timeline and decades | `decades-*`, `slides-strip`, `swipe-area`, `slide-1…4`, `decade-*`, `decade-label` | done |
+| Texts and the flipbook embed | the keys of `translations.json` (`storybook-embed` on the embed) | done |
 
-To add more slots later: duplicate the [link group + divider group] pair before the "Do Not Sell…" link, and give it the next numbers (`footer-link-12`, `footer-text-12`, `footer-divider-12`). The placeholder text and URL do not matter: the script writes them.
+## Footer
+Row **"Meta Footer Links"** has 11 link slots. The region links and the Cookie Policy go in the slots, in the order of each region's official footer (Peru needs all 11: 10 + Cookie Policy).
 
-## 2. Closing button "Get started with Gallagher" (done in the working copy)
-- Group `abBxhvFD` has the locator `closing-cta` (`closing-homepage-button` is also recognized). With an *Add link* on the group, the script updates its URL; without one, the script makes it clickable.
+To add more slots later: duplicate the [link group + divider group] pair and give it the next numbers (`footer-link-12`, `footer-text-12`, `footer-divider-12`). The placeholder text and URL do not matter: the script writes them.
 
-## 3. Social links (optional)
-The script finds every social element by its `cml-id` when it has no locator, so this works today. Locators make it independent of the ids:
+An extra Ceros link after the slots with the text locator `cookie-policy` (as in the earlier version: "Do Not Sell or Share My Personal Information - US Residents") is shown only in the regions whose footer has a link with the same text. It is not needed: those regions have the link in `regions.json`.
 
-| Element | cml-id | Locator | In the working copy |
-|---|---|---|---|
-| "Find us on social media" heading | `HVDRZQrD` | `footer-social-heading` | done |
-| Icons group | `WdxqGDB7` | `footer-social` | missing |
-| Facebook | `GNEdjCpm` | `footer-social-facebook` | missing |
-| Instagram | `tRozqO5V` | `footer-social-instagram` | set as `footer-social-` (incomplete) |
-| YouTube | `gB7KTIaq` | `footer-social-youtube` | missing |
-| X | `flSnpHrM` | `footer-social-x` | missing |
-| LinkedIn | `teDjR5ul` | `footer-social-linkedin` | done |
-
-Add a placeholder link (*Add link* → `https://www.ajg.com/`) on each icon so the script has an `<a>` to update.
+## Social links
+Each icon needs a link (*Add link* → any URL) so the script has an `<a>` to update. An icon without its locator keeps its Ceros link (the console lists them).
 
 ## Not needed (the script works around them)
 - Language buttons linking to a non-existent page.
 - Timeline `data-sdk-decade` values.
-- Page animations on a language change: the script replays the "on view" interactions defined in Ceros, whatever they are.
 - SEO: pending.
-
-## After republishing the copy
-Run `python tools/validate.py --manifest https://arthur-j-gallagher.ceros.site/100-years-of-gallagher-miltiligual-copy/manifest.v1.json` to confirm the slot count. The build already uses that manifest by default (`tools/build.py`, and therefore `.github/workflows/pages.yml`). If the copy is published under another URL, change `DEFAULT_MANIFEST` in `tools/build.py`.
