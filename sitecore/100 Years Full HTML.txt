@@ -916,9 +916,11 @@ function getTextRoot(component) {
   const root = component.getElement();
   if (!root) return null;
   const searchRoot = root.querySelector('.text-container.text-host') || root;
-  const content = searchRoot.querySelector('.cml-dom-content');
-  if (content) return content.querySelector('h1, h2, h3, h4, h5, h6, p') || content;
-  return searchRoot.querySelector('h1, h2, h3, h4, h5, h6, p');
+  const container = searchRoot.querySelector('.cml-dom-content') || searchRoot;
+  // A text with several paragraphs in Ceros: search all of them.
+  const blocks = container.querySelectorAll('h1, h2, h3, h4, h5, h6, p');
+  if (blocks.length === 1) return blocks[0];
+  return blocks.length ? container : (container === searchRoot ? null : container);
 }
 function getTextNodes(root) {
   if (!root) return [];
