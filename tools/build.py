@@ -1,7 +1,11 @@
 """
 Builds, from src/gallagher-100.js and data/:
-  1. sitecore/100 Years Full HTML.txt  -> what is sent to the web team (embed + script, ready to paste,
-                                          the same on every regional page).
+  1. sitecore/100 Years Full HTML v<VERSION>.txt
+                                       -> what is sent to the web team (embed + script, ready to paste,
+                                          the same on every regional page). <VERSION> is the VERSION
+                                          constant of the script: raise it whenever the script changes,
+                                          so each file sent to the web team has its own name. Only the
+                                          current version is kept in sitecore/ (older ones are in git).
   2. <out>/                            -> test site that mimics Sitecore: one page per region at its
                                           path (/co/100/, /pe/100/, /100/ for the US) + index + data/.
                                           Every page has the same snippet; the script finds the region
@@ -15,9 +19,11 @@ Usage:
 --manifest  : manifest.v1.json of the published Ceros experience to use.
 """
 import argparse
+import glob
 import html
 import json
 import os
+import re
 import shutil
 import sys
 
@@ -84,7 +90,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(ROOT, "site"))
     ap.add_argument("--manifest", default=DEFAULT_MANIFEST)
     ap.add_argument("--analytics", default="enabled", choices=["enabled", "disabled"])
-    ap.add_argument("--no-snippet", action="store_true", help="do not regenerate sitecore/100 Years Full HTML.txt")
+    ap.add_argument("--no-snippet", action="store_true", help="do not regenerate sitecore/100 Years Full HTML v<VERSION>.txt")
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -93,10 +99,21 @@ def main():
 
     if not a.no_snippet:
         os.makedirs(os.path.join(ROOT, "sitecore"), exist_ok=True)
-        path = os.path.join(ROOT, "sitecore", "100 Years Full HTML.txt")
+        version = re.search(r"const VERSION = '([^']+)';", script).group(1)
+        name = f"100 Years Full HTML v{version}.txt"
+        path = os.path.join(ROOT, "sitecore", name)
+        content = snippet(script, a.manifest, "enabled", a.data_base)
+        previous = open(path, encoding="utf-8").read() if os.path.exists(path) else None
+        if previous is not None and previous != content:
+            print(f"WARNING: {name} already exists with other content. If the script changed, raise VERSION in "
+                  "src/gallagher-100.js so the web team gets a file with a new name.")
+        for old in glob.glob(os.path.join(ROOT, "sitecore", "100 Years Full HTML*.txt")):
+            if os.path.basename(old) != name:
+                os.remove(old)
+                print("removed", os.path.basename(old))
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(snippet(script, a.manifest, "enabled", a.data_base))
-        print("snippet ->", path)
+            fh.write(content)
+        print("snippet ->", path, "(changed)" if previous != content else "(unchanged)")
 
     out = os.path.abspath(a.out)
     if os.path.isdir(out):

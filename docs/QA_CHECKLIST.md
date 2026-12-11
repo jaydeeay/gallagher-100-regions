@@ -38,7 +38,8 @@ Test at 1500 px, 768 px and 375 px (DevTools → device mode). Reload with Ctrl+
 ## Everything else (same as before)
 - [ ] Mobile: clicking a decade scrolls the timeline and moves the dot; swiping snaps to a card. (At 768 px and 1500 px the decades bar does not exist in Ceros.)
 - [ ] Language dropdown scrolls internally.
-- [ ] Hero and timeline take the full screen height.
+- [ ] The hero takes the full screen height (600 px minimum); the timeline keeps its Ceros height.
+- [ ] Mobile: every slide of the timeline is reachable, and each decade label jumps to its first slide.
 
 ## Console
 - [ ] No errors. No `[Gallagher 100]` logs other than expected warnings. For details add `data-g100-debug="true"` to the container.

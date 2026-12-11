@@ -30,7 +30,7 @@ the Custom HTML stored in the experience.
 
 import { connect } from 'https://assets.ceros.site/js/flex-experience-sdk.js';
 
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 
 // ==========================================================
 // 1. CONFIGURATION
@@ -53,8 +53,7 @@ const CONFIG = {
 
 // Full height (formerly script 1)
 const FULL_HEIGHT_SECTIONS = [
-  { locator: 'hero-section', minHeight: 400, preserveContentHeight: false },
-  { locator: 'timeline-section', minHeight: 824, preserveContentHeight: true },
+  { locator: 'hero-section', minHeight: 600, preserveContentHeight: false },
 ];
 const MIN_VALID_VIEWPORT_HEIGHT = 200;
 
@@ -66,23 +65,15 @@ const TIMELINE = {
   decadesLabelsLocator: 'decades-labels',
   decadesDotLocator: 'decades-dot',
   decadeLabelLocator: 'decade-label',
-  totalSlides: 50,
-  cardWidth: 280,
+  // Each slide of the strip is found in Ceros and gets its decade from the year of its first
+  // description-YYYY locator, so slides can be added or removed without changing this code.
+  cardWidth: 280,                 // only used when the slides cannot be measured
   cardGap: 48,
   snapDelay: 60,
   snapLockDuration: 250,
   navigationDuration: 700,
   dotAnimationDuration: 250,
 };
-const DECADES = [
-  { decade: '1920s', firstCard: 0 }, { decade: '1930s', firstCard: 2 },
-  { decade: '1940s', firstCard: 4 }, { decade: '1950s', firstCard: 6 },
-  { decade: '1960s', firstCard: 8 }, { decade: '1970s', firstCard: 12 },
-  { decade: '1980s', firstCard: 17 }, { decade: '1990s', firstCard: 22 },
-  { decade: '2000s', firstCard: 27 }, { decade: '2010s', firstCard: 32 },
-  { decade: '2020s', firstCard: 41 },
-];
-
 // Language dropdown scroll (formerly script 3)
 const DROPDOWN = { containerLocator: 'expand-languages', contentLocator: 'languages-content', maxHeight: 225 };
 
@@ -228,10 +219,22 @@ window.visualViewport?.addEventListener('resize', scheduleHeights);
 // 4. TIMELINE + DECADES (formerly script 2)
 // ==========================================================
 
+// Slides of the mobile strip, in order, with their decade (from description-YYYY).
+function readTimelineSlides(strip) {
+  const slides = [...strip.querySelectorAll('[cml-id]')].filter(el => el.parentElement?.closest('[cml-id]') === strip && el.tagName !== 'CML-DEFS');
+  let decade = null;
+  const result = slides.map(el => {
+    const year = /^description-(\d{4})/.exec(el.querySelector('[cml-locator^="description-"]')?.getAttribute('cml-locator') || '')?.[1];
+    if (year) decade = Math.floor(Number(year) / 10) * 10 + 's';
+    return { element: el, decade, dated: !!year };
+  });
+  // Trailing elements without a date (e.g. a spacer) are not slides.
+  while (result.length && !result[result.length - 1].dated) result.pop();
+  return result.filter(slide => slide.decade);
+}
+
 function bindTimeline(signal) {
   const C = TIMELINE;
-  const SLIDE_STEP = C.cardWidth + C.cardGap;
-  const DECADE_NAMES = DECADES.map(item => item.decade);
   const timelineC = all(C.viewportLocator)[0];
   const stripC = all(C.stripLocator)[0];
   const decadesC = all(C.decadesScrollLocator)[0];
@@ -245,6 +248,22 @@ function bindTimeline(signal) {
   const labelsRoot = labelsC.getElement();
   const dotVisual = visual(dotC);
   if (!timeline || !strip || !decadesScroll || !labelsRoot || !dotVisual) { warn('Timeline: elements not available.'); return; }
+
+  const slides = readTimelineSlides(stripC.getElement());
+  if (!slides.length) { warn('Timeline: no slides with a description-YYYY locator in', C.stripLocator); return; }
+  const DECADES = [];
+  slides.forEach((slide, index) => { if (!DECADES.some(d => d.decade === slide.decade)) DECADES.push({ decade: slide.decade, firstCard: index }); });
+  const DECADE_NAMES = DECADES.map(item => item.decade);
+  // Distance between two slides, measured (it is 0 while the mobile timeline is hidden).
+  const slideStep = () => {
+    if (slides.length > 1) {
+      const box = el => el.querySelector(':scope > .cml-visual') || el;
+      const a = box(slides[0].element), b = box(slides[1].element);
+      const step = b.getBoundingClientRect().left - a.getBoundingClientRect().left;
+      if (step > 0) return step;
+    }
+    return C.cardWidth + C.cardGap;
+  };
 
   const scrollStyle = {
     overflowX: 'auto', overflowY: 'hidden', scrollSnapType: 'none', scrollBehavior: 'auto',
@@ -274,7 +293,7 @@ function bindTimeline(signal) {
     }
     decadeLabels.set(decade, { component, element, visual: visual(component) });
   }
-  if (decadeLabels.size !== DECADES.length) warn('Timeline: expected 11 decade labels, found', decadeLabels.size);
+  if (decadeLabels.size !== DECADES.length) warn('Timeline: expected', DECADES.length, 'decade labels, found', decadeLabels.size);
 
   let activeDecade = null;
   let snapTimer = null, snapLockTimer = null, navigationTimer = null;
@@ -282,7 +301,7 @@ function bindTimeline(signal) {
   signal.addEventListener('abort', () => { clearTimeout(snapTimer); clearTimeout(snapLockTimer); clearTimeout(navigationTimer); });
 
   const getMaxScroll = el => Math.max(0, el.scrollWidth - el.clientWidth);
-  const getCurrentCard = () => clamp(Math.round(timeline.scrollLeft / SLIDE_STEP), 0, C.totalSlides - 1);
+  const getCurrentCard = () => clamp(Math.round(timeline.scrollLeft / slideStep()), 0, slides.length - 1);
   function getDecadeFromCard(index) {
     let decade = DECADES[0].decade;
     for (const item of DECADES) { if (index >= item.firstCard) decade = item.decade; else break; }
@@ -295,8 +314,8 @@ function bindTimeline(signal) {
     const viewportRect = decadesScroll.getBoundingClientRect();
     const maxScroll = getMaxScroll(decadesScroll);
     let target = decadesScroll.scrollLeft + (labelRect.left + labelRect.width / 2) - (viewportRect.left + viewportRect.width / 2);
-    if (decade === '1920s') target = 0;
-    if (decade === '2020s') target = maxScroll;
+    if (decade === DECADE_NAMES[0]) target = 0;
+    if (decade === DECADE_NAMES[DECADE_NAMES.length - 1]) target = maxScroll;
     decadesScroll.scrollTo({ left: clamp(target, 0, maxScroll), behavior: scrollBehavior() });
   }
   function setActiveDecade(decade, force = false) {
@@ -316,7 +335,7 @@ function bindTimeline(signal) {
   const clearSnapLock = () => { if (snapLockTimer) { clearTimeout(snapLockTimer); snapLockTimer = null; } isSnapping = false; };
   function snapToNearestCard() {
     if (isTouching || isSnapping || isNavigating) return;
-    const target = clamp(getCurrentCard() * SLIDE_STEP, 0, getMaxScroll(timeline));
+    const target = clamp(getCurrentCard() * slideStep(), 0, getMaxScroll(timeline));
     if (Math.abs(timeline.scrollLeft - target) < 2) { syncDecade(); return; }
     isSnapping = true;
     timeline.scrollTo({ left: target, behavior: scrollBehavior() });
@@ -334,7 +353,7 @@ function bindTimeline(signal) {
     clearSnapTimer(); clearSnapLock(); clearTimeout(navigationTimer);
     isNavigating = true;
     setActiveDecade(decade, true);
-    timeline.scrollTo({ left: clamp(entry.firstCard * SLIDE_STEP, 0, getMaxScroll(timeline)), behavior: scrollBehavior() });
+    timeline.scrollTo({ left: clamp(entry.firstCard * slideStep(), 0, getMaxScroll(timeline)), behavior: scrollBehavior() });
     navigationTimer = setTimeout(() => { isNavigating = false; syncDecade(); }, C.navigationDuration);
   }
 
@@ -360,7 +379,7 @@ function bindTimeline(signal) {
   timeline.addEventListener('scroll', () => { if (!isTouching && !isSnapping && !isNavigating) scheduleSnap(); }, passive);
 
   requestAnimationFrame(() => requestAnimationFrame(() => setActiveDecade(getDecadeFromCard(getCurrentCard()), true)));
-  log('Timeline ready:', decadeLabels.size, 'decades');
+  log('Timeline ready:', slides.length, 'slides,', decadeLabels.size, 'decades');
 }
 
 // ==========================================================

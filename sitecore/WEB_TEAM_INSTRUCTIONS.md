@@ -8,7 +8,7 @@
 - UK English (`en-gb`) uses British spelling where the Ceros text differs.
 
 ## What to paste
-The full content of `100 Years Full HTML.txt` (embed + `flex-client.js` + `<script type="module">`), as before, in an HTML block on each region's `/…/100/` page.
+The full content of `100 Years Full HTML v<VERSION>.txt` (each delivery has its version in the name: always use the latest one received) (embed + `flex-client.js` + `<script type="module">`), as before, in an HTML block on each region's `/…/100/` page.
 
 **The same file goes on every regional page, unchanged.** The script finds the region from the page path, as listed in `regions.json`:
 

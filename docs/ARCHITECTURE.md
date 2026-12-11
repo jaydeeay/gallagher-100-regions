@@ -21,7 +21,7 @@ In inline mode Ceros does **not** run the experience's Custom HTML, so all logic
 
 | Block | Before | Now |
 |---|---|---|
-| Full height for hero and timeline | Script 1 | `bindHeights()` (uses `first()`, not `only()`) |
+| Full height for the hero (600 px minimum) | Script 1 | `bindHeights()` (uses `first()`, not `only()`) |
 | Timeline + decades (mobile only) | Script 2 | `bindTimeline(signal)` |
 | Language dropdown scroll | Script 3 | `bindDropdown(signal)` |
 | Translations (English included) and embed players | Script 4 | `setLanguage()` + `<strong>`/`<em>`/`<br>` + `\n\n` as paragraphs |
@@ -86,5 +86,5 @@ If the component has an "Add link" in Ceros, the Lit property `currentNavigation
 
 ## Build
 `tools/build.py` replaces `__G100_DATA_BASE__` and generates:
-- `sitecore/100 Years Full HTML.txt` — the file for the web team, the same on every regional page;
+- `sitecore/100 Years Full HTML v<VERSION>.txt` — the file for the web team, the same on every regional page. `<VERSION>` is the `VERSION` constant in `src/gallagher-100.js`: raise it whenever the script changes, so every file sent has its own name (older versions stay in the git history);
 - `site/` — one page per region at its path (`/co/100/`, `/100/` for the US) with that same snippet, an index and a copy of `data/`.

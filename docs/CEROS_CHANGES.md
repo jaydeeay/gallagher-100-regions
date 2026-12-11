@@ -8,12 +8,12 @@ The script finds every element by its **SDK locator** (never by element id), so 
 | Element | Locator | Status |
 |---|---|---|
 | Hero section (full height) | `hero-section` | done |
-| Timeline: the "Desktop and Tablet" group inside "Timeline Section" (full height) | `timeline-section` | **missing**: without it the timeline does not take the full screen height |
 | Closing button "Get started with Gallagher" (group "Primary Button") | `closing-cta` | missing (optional: the script uses the group of `closing-button`) |
 | Footer slots | `footer-link-1…11`, `footer-text-1…11`, `footer-divider-1…11` | done |
 | "Find us on social media" heading, icons group, icons | `footer-social-heading`, `footer-social`, `footer-social-facebook`, `-instagram`, `-youtube`, `-x`, `-linkedin` | done |
 | Language selector | `language-*`, `language-label`, `language-label-mobile`, `expand-languages`, `languages-content` | done |
 | Timeline and decades | `decades-*`, `slides-strip`, `swipe-area`, `slide-1…4`, `decade-*`, `decade-label` | done |
+| Mobile timeline slides | each slide inside `slides-strip` needs its `description-YYYY` text locators: the script takes the slide's decade from that year, so slides can be added or removed in Ceros without code changes | done |
 | Texts and the flipbook embed | the keys of `translations.json` (`storybook-embed` on the embed) | done |
 
 ## Footer
