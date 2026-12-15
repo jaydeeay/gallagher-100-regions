@@ -53,6 +53,9 @@ Order: `?g100-region=xx` (only with `data-g100-qa="true"`) → `data-gallagher-r
 ### Embeds
 For an embed element (e.g. `storybook-embed`), the dictionary value is the player URL. Ceros runs an embed inside an isolation iframe whose `src` is a `data:` URL with the embed code; the script decodes it, replaces the `src` of the first `<iframe>` in that code and encodes it again. A language without a URL gets the Ceros embed back. A `MutationObserver` puts the language's player back if Ceros renders the embed again.
 
+### Opening the page at a section
+A URL ending in `#timeline` (e.g. `/co/100/#timeline`, the target of the printed `ajg.com/…/Timeline` redirects) opens the page at the timeline. The container stays hidden until the page is ready (as when translating on load), then the first rendered element of `SECTION_ANCHORS.timeline` (`section-timeline`, then the desktop or mobile heading `timeline-heading` / `timeline-heading-1`, then `timeline-section`) is scrolled to the top, below any fixed header of the host page. For 3 s the section is kept in place while the content above it changes size, unless the visitor scrolls first. A `#timeline` link on the page itself scrolls smoothly. Other sections can be added to `SECTION_ANCHORS`.
+
 ### Footer
 - Slots: locators `footer-link-N` / `footer-text-N` / `footer-divider-N`.
 - The `a.cml-link` inside the text is written directly (URL and text). If the text has no link in Ceros, the script creates one with the same class. `setText` is **not** used because it removes the link. If the whole link group has an "Add link" instead, its navigation URL is updated.

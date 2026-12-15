@@ -41,5 +41,12 @@ Test at 1500 px, 768 px and 375 px (DevTools → device mode). Reload with Ctrl+
 - [ ] The hero takes the full screen height (600 px minimum); the timeline keeps its Ceros height.
 - [ ] Mobile: every slide of the timeline is reachable, and each decade label jumps to its first slide.
 
+## Timeline links
+- [ ] `/co/100/#timeline` opens at the timeline heading, in Spanish, without showing the top of the page first (desktop and mobile).
+- [ ] `/100/#timeline` (US) opens at the timeline in English.
+- [ ] Clicking a `#timeline` link while on the page scrolls to the timeline.
+- [ ] Scrolling right after the page opens is not pulled back to the timeline.
+- [ ] On ajg.com, the short URLs (e.g. `ajg.com/co/LineaDeTiempo`) redirect to `/co/100/#timeline` and the site header does not cover the heading.
+
 ## Console
 - [ ] No errors. No `[Gallagher 100]` logs other than expected warnings. For details add `data-g100-debug="true"` to the container.

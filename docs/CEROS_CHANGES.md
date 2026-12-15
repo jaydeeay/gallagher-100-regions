@@ -13,6 +13,7 @@ The script finds every element by its **SDK locator** (never by element id), so 
 | "Find us on social media" heading, icons group, icons | `footer-social-heading`, `footer-social`, `footer-social-facebook`, `-instagram`, `-youtube`, `-x`, `-linkedin` | done |
 | Language selector | `language-*`, `language-label`, `language-label-mobile`, `expand-languages`, `languages-content` | done |
 | Timeline and decades | `decades-*`, `slides-strip`, `swipe-area`, `slide-1…4`, `decade-*`, `decade-label` | done |
+| "Timeline Section" group (the parent of Heading, Mobile v2 and Desktop and Tablet) | `section-timeline` | optional: target of `#timeline` links; without it the script uses the timeline heading |
 | Mobile timeline slides | each slide inside `slides-strip` needs its `description-YYYY` text locators: the script takes the slide's decade from that year, so slides can be added or removed in Ceros without code changes | done |
 | Texts and the flipbook embed | the keys of `translations.json` (`storybook-embed` on the embed) | done |
 

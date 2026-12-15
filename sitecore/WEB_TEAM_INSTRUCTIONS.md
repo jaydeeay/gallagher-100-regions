@@ -6,6 +6,7 @@
 - Every text, English included, comes from `translations.json`, so switching back to English keeps its formatting.
 - The Cookie Policy link in the Ceros footer opens the site's CookieReports panel (see below).
 - UK English (`en-gb`) uses British spelling where the Ceros text differs.
+- A link ending in `#timeline` opens the page at the timeline (see "Timeline links").
 
 ## What to paste
 The full content of `100 Years Full HTML v<VERSION>.txt` (each delivery has its version in the name: always use the latest one received) (embed + `flex-client.js` + `<script type="module">`), as before, in an HTML block on each region's `/…/100/` page.
@@ -38,6 +39,27 @@ A page that matches no region uses `us`.
 - `data-g100-regions-url="…"` / `data-g100-translations-url="…"` — another location for the JSON files (e.g. a fixed version for production).
 - `data-g100-debug="true"` — detailed console logs.
 - `data-g100-qa="true"` — allows forcing the region with `?g100-region=xx` (test environments only).
+
+## Timeline links (printed QR codes)
+A link to the 100 Years page ending in `#timeline` opens the page directly at the timeline, after the page has loaded in the region's language (for example `https://www.ajg.com/co/100/#timeline`). No extra code is needed on the page.
+
+Please configure these short URLs as **302 (temporary) redirects** to the region's 100 Years page with `#timeline`. They are printed in QR codes, so the short URL must not change; a 302 lets the target change later without browsers keeping the old one.
+
+| Short URL (printed) | Redirect to |
+|---|---|
+| `ajg.com/timeline` | `https://www.ajg.com/100/#timeline` |
+| `ajg.com/br/LinhaDoTempo` | `https://www.ajg.com/br/100/#timeline` |
+| `ajg.com/co/LineaDeTiempo` | `https://www.ajg.com/co/100/#timeline` |
+| `ajg.com/ca-fr/Chronologie` | `https://www.ajg.com/ca-fr/100/#timeline` |
+| `ajg.com/be-fr/LigneDuTemps` | `https://www.ajg.com/be-fr/100/#timeline` |
+| `ajg.com/ch-de/Zeitleiste` | `https://www.ajg.com/ch-de/100/#timeline` |
+| `ajg.com/be-nl/Tijdlijn` | `https://www.ajg.com/be-nl/100/#timeline` |
+| `ajg.com/se/Tidslinje` | `https://www.ajg.com/se/100/#timeline` |
+| `ajg.com/se-fi/Aikajana` | `https://www.ajg.com/se-fi/100/#timeline` |
+| `ajg.com/tr/Tarihce` | `https://www.ajg.com/tr/100/#timeline` |
+| `ajg.com/tw/Timeline` | `https://www.ajg.com/tw/100/#timeline` |
+
+Keep the region in the target path (`/co/100/`, not `/100/`): the page takes the region and its language from the path. To measure visits from the QR codes, campaign parameters can go before the `#`, e.g. `https://www.ajg.com/co/100/?utm_source=print&utm_medium=qr#timeline`.
 
 ## Cookie Policy
 Every region gets a Cookie Policy link as the last item of the Ceros meta-footer (`cookiePolicy` in `regions.json`): its place follows the region's official footer and its `href` is the region's CookieReports policy page in the region's language. When the page is shown in another language, the label says so, e.g. "Cookie Policy (in Spanish)". Philippines and Sweden (Finnish) have none, as on their sites.

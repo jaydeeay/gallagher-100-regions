@@ -26,6 +26,8 @@ dropdown scroll, translations and regional configuration) with a
 SINGLE Ceros connection, and adds:
   - Region: initial language, closing button link, meta-footer
     links, Cookie Policy and social links, from regions.json.
+  - A link with #timeline (e.g. /co/100/#timeline, the target of the
+    ajg.com/timeline redirects) opens the page at the timeline.
   - Texts per language (English included) from translations.json:
     every key is the SDK locator of a Ceros element. Texts may use
     <strong>, <em> and <br>; for an embed the value is its player URL.
@@ -49,7 +51,7 @@ the Custom HTML stored in the experience.
 
 import { connect } from 'https://assets.ceros.site/js/flex-experience-sdk.js';
 
-const VERSION = '1.3.0';
+const VERSION = '1.4.0';
 
 // ==========================================================
 // 1. CONFIGURATION
@@ -93,6 +95,13 @@ const TIMELINE = {
   navigationDuration: 700,
   dotAnimationDuration: 250,
 };
+// Sections a link can open the page at: /100/#timeline. Each entry lists SDK locators, the
+// first one shown on the screen wins (the section group first, then its heading).
+const SECTION_ANCHORS = {
+  timeline: ['section-timeline', 'timeline-heading', 'timeline-heading-1', 'timeline-section'],
+};
+const ANCHOR_SETTLE_TIME = 3000;  // keep the section in place while the page above it loads
+
 // Language dropdown scroll (formerly script 3)
 const DROPDOWN = { containerLocator: 'expand-languages', contentLocator: 'languages-content', maxHeight: 225 };
 
@@ -1236,6 +1245,66 @@ function onLanguageClick(selectorCode) {
 }
 
 // ==========================================================
+// 7b. OPEN THE PAGE AT A SECTION (#timeline)
+// ==========================================================
+
+function anchorFromHash() {
+  const name = decodeURIComponent(location.hash.slice(1)).trim().toLowerCase();
+  return Object.prototype.hasOwnProperty.call(SECTION_ANCHORS, name) ? name : null;
+}
+function anchorElement(name) {
+  for (const locator of SECTION_ANCHORS[name]) {
+    for (const component of all(locator)) {
+      const box = visual(component);
+      if (box && box.getBoundingClientRect().height > 0) return box;
+    }
+  }
+  return null;
+}
+// Height of a fixed or sticky header of the host page (ajg.com) covering the top of the window.
+function hostHeaderHeight() {
+  let bottom = 0;
+  for (const el of document.elementsFromPoint(window.innerWidth / 2, 2)) {
+    if (container.contains(el)) continue;
+    for (let n = el; n && n !== document.body && n !== document.documentElement; n = n.parentElement) {
+      const position = getComputedStyle(n).position;
+      if (position === 'fixed' || position === 'sticky') { bottom = Math.max(bottom, n.getBoundingClientRect().bottom); break; }
+    }
+  }
+  return Math.min(bottom, window.innerHeight / 3);
+}
+let anchorCleanup = null;
+function goToAnchor(name, behavior) {
+  anchorCleanup?.();
+  const target = anchorElement(name);
+  if (!target) { warn('Section not found for #' + name + ':', SECTION_ANCHORS[name].join(', ')); return; }
+  const jump = how => {
+    target.style.scrollMarginTop = Math.round(hostHeaderHeight()) + 'px';
+    target.scrollIntoView({ block: 'start', behavior: how });
+  };
+  jump(behavior);
+  // Images and sections above may still change size: keep the section in place for a moment,
+  // unless the visitor scrolls first.
+  const resize = new ResizeObserver(() => jump('instant'));
+  // The content of the element that scrolls (the Ceros canvas, or the page).
+  let layout = container;
+  for (let n = target.parentElement || target.getRootNode().host; n; n = n.parentElement || n.getRootNode().host) {
+    if (/(auto|scroll)/.test(getComputedStyle(n).overflowY) && n.scrollHeight > n.clientHeight) { layout = n.firstElementChild || n; break; }
+  }
+  const stop = () => anchorCleanup?.();
+  const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+  resize.observe(layout);
+  events.forEach(type => window.addEventListener(type, stop, { capture: true, passive: true }));
+  const timer = setTimeout(stop, ANCHOR_SETTLE_TIME);
+  anchorCleanup = () => {
+    resize.disconnect();
+    clearTimeout(timer);
+    events.forEach(type => window.removeEventListener(type, stop, { capture: true }));
+    anchorCleanup = null;
+  };
+}
+
+// ==========================================================
 // 8. CONNECT, BIND AND RE-BIND
 // ==========================================================
 
@@ -1285,6 +1354,8 @@ async function bindPage() {
   isChangingLanguage = false;
   await setLanguage(currentLanguage, { initial: true });
   reveal('ready');
+  const anchor = anchorFromHash();
+  if (anchor) requestAnimationFrame(() => goToAnchor(anchor, 'instant'));
 }
 
 async function connectAndBind() {
@@ -1310,8 +1381,9 @@ async function init() {
   currentLanguage = region?.defaultLanguage || 'en';
   log('Region:', regionId, `(${source})`, '— language:', currentLanguage);
 
-  // Hide only when translating on load (avoids a flash of English).
-  if (contentLanguage(currentLanguage) !== 'en' || englishVariant(currentLanguage)) hideUntilReady();
+  // Hide when translating on load (avoids a flash of English) or when opening at a section
+  // (avoids showing the top of the page first).
+  if (contentLanguage(currentLanguage) !== 'en' || englishVariant(currentLanguage) || anchorFromHash()) hideUntilReady();
 
   try {
     await connectAndBind();
@@ -1319,6 +1391,11 @@ async function init() {
     console.error('[Gallagher 100] Could not connect to Ceros:', error);
     reveal('error');
   }
+
+  window.addEventListener('hashchange', () => {
+    const anchor = anchorFromHash();
+    if (anchor) goToAnchor(anchor, scrollBehavior());
+  });
 
   let queue = Promise.resolve();
   window.addEventListener('flex.page.change', () => {
