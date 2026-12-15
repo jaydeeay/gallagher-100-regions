@@ -115,7 +115,9 @@
     "description-2008": "We now operate in 15 countries.<br>Gallagher Bassett is named <strong>best TPA</strong> in <em>Business Insurance</em> Reader’s Choice Awards.",
     "description-2024-1": "<strong>Tom Gallagher</strong> becomes president.",
     "description-2024-2": "<strong>Patrick M. Gallagher</strong> is named executive vice president and chief operating officer.",
-    "footer-social-heading": "Find us on social media"
+    "footer-social-heading": "Find us on social media",
+    "title-1930": "1930s",
+    "title-1970": "1970s"
   },
   "fr-ca": {
     "language-label": "FR | Français (CA)",
@@ -272,7 +274,9 @@
     "description-2008": "Nous opérons maintenant dans 15 pays.<br>Gallagher Bassett est désignée comme <strong>meilleure société de gestion externe</strong> dans le cadre des Reader’s Choice Awards du magazine <em>Business Insurance</em>.",
     "description-2024-1": "<strong>Tom Gallagher</strong> devient président.",
     "description-2024-2": "<strong>Patrick M. Gallagher</strong> est nommé vice-président directeur et chef de l’exploitation.",
-    "footer-social-heading": "Retrouvez-nous sur les réseaux sociaux"
+    "footer-social-heading": "Retrouvez-nous sur les réseaux sociaux",
+    "title-1930": "Années 1930",
+    "title-1970": "Années 1970"
   },
   "fr-be": {
     "language-label": "FR | Français (BE)",
@@ -429,7 +433,9 @@
     "description-2008": "nous sommes désormais présents dans 15 pays.<br>Gallagher Bassett remporte le prix du <strong>meilleur gestionnaire pour compte de tiers (TPA)</strong> aux prix du choix des lecteurs (Reader’s Choice Awards) du magazine <em>Business Insurance</em>.",
     "description-2024-1": "<strong>Tom Gallagher</strong> devient président.",
     "description-2024-2": "<strong>Patrick M. Gallagher</strong> est nommé vice-président exécutif et directeur des opérations.",
-    "footer-social-heading": "Retrouvez-nous sur les réseaux sociaux"
+    "footer-social-heading": "Retrouvez-nous sur les réseaux sociaux",
+    "title-1930": "Années 1930",
+    "title-1970": "Années 1970"
   },
   "nl": {
     "language-label": "NL | Nederlands",
@@ -586,7 +592,9 @@
     "description-2008": "We zijn nu actief in 15 landen.<br>Gallagher Bassett wordt uitgeroepen tot <strong>beste tripartiete agent</strong> door de <em>Business Insurance</em> Reader’s Choice Awards.",
     "description-2024-1": "<strong>Tom Gallagher</strong> wordt president.",
     "description-2024-2": "<strong>Patrick M. Gallagher</strong> wordt benoemd tot executive vice president en chief operating officer.",
-    "footer-social-heading": "Vind ons op sociale media"
+    "footer-social-heading": "Vind ons op sociale media",
+    "title-1930": "Jaren 30",
+    "title-1970": "Jaren 70"
   },
   "es": {
     "language-label": "ES | Español",
@@ -744,7 +752,9 @@
     "description-2008": "Nuestra presencia global alcanza 15 países.<br>Gallagher Bassett fue seleccionada como el <strong>mejor administrador externo (TPA) </strong>en los <em>Business Insurance</em> Reader’s Choice Awards.",
     "description-2024-1": "<strong>Tom Gallagher</strong> se convierte en presidente.",
     "description-2024-2": "<strong>Patrick M. Gallagher</strong> es nombrado vicepresidente ejecutivo y director de operaciones.",
-    "footer-social-heading": "Encuéntranos en las redes sociales"
+    "footer-social-heading": "Encuéntranos en las redes sociales",
+    "title-1930": "1930",
+    "title-1970": "1970"
   },
   "tr": {
     "language-label": "TR | Türkçe",
@@ -901,7 +911,9 @@
     "description-2008": "Artık 15 ülkede faaliyet gösteriyoruz.<br>Gallagher Bassett, <em>Business Insurance</em> Reader’s Choice Awards’ta <strong>en iyi TPA</strong> seçildi.",
     "description-2024-1": "<strong>Tom Gallagher</strong> başkanlık görevini üstlendi.",
     "description-2024-2": "<strong>Patrick M. Gallagher</strong> kıdemli başkan yardımcısı ve operasyonlar direktörü olarak atandı.",
-    "footer-social-heading": "Bizi sosyal medyada bulun"
+    "footer-social-heading": "Bizi sosyal medyada bulun",
+    "title-1930": "1930'lar",
+    "title-1970": "1970'ler"
   },
   "de": {
     "language-label": "DE | Deutsch",
@@ -1058,7 +1070,9 @@
     "description-2008": "Wir sind inzwischen in 15 Ländern tätig.<br>Gallagher Bassett wird bei den «<em>Business Insurance</em>» Reader’s Choice Awards als <strong>bester Third-Party Administrator (TPA)</strong> ausgezeichnet.",
     "description-2024-1": "<strong>Tom Gallagher</strong> wird Präsident.",
     "description-2024-2": "<strong>Patrick M. Gallagher</strong> wird zum Executive Vice President und Chief Operating Officer ernannt.",
-    "footer-social-heading": "Finden Sie uns in den sozialen Medien"
+    "footer-social-heading": "Finden Sie uns in den sozialen Medien",
+    "title-1930": "1930er-Jahre",
+    "title-1970": "1970er-Jahre"
   },
   "sv": {
     "language-label": "SV | Svenska",
@@ -1215,7 +1229,9 @@
     "description-2008": "Vi bedriver nu verksamhet i 15 länder.<br>Gallagher Bassett utses till <strong>bästa TPA</strong> i <em>Business Insurance</em> Reader’s Choice Awards.",
     "description-2024-1": "<strong>Tom Gallagher</strong> blir VD.",
     "description-2024-2": "<strong>Patrick M. Gallagher</strong> utnämns till vice VD och operativ chef.",
-    "footer-social-heading": "Hitta oss på sociala medier"
+    "footer-social-heading": "Hitta oss på sociala medier",
+    "title-1930": "1930-talet",
+    "title-1970": "1970-talet"
   },
   "pt": {
     "language-label": "PT | Português",
@@ -1367,7 +1383,9 @@
     "description-2008": "Passamos a operar em 15 países. A<br>Gallagher Bassett é indicada a <strong>melhor TPA</strong> no <em>Business Insurance</em> Reader’s Choice Awards.",
     "description-2024-1": "<strong>Tom Gallagher</strong> assume a presidência.",
     "description-2024-2": "<strong>Patrick M. Gallagher</strong> é nomeado vice-presidente executivo e diretor de operações.",
-    "footer-social-heading": "Encontre-nos nas redes sociais"
+    "footer-social-heading": "Encontre-nos nas redes sociais",
+    "title-1930": "Anos 1930",
+    "title-1970": "Anos 1970"
   },
   "zh": {
     "language-label": "ZH | 繁體中文",
@@ -1519,7 +1537,9 @@
     "description-2008": "我們的業務已遍及 15 個國家。<br>Gallagher Bassett 在《<em>Business Insurance</em>》讀者票選獎中，獲評為<strong>最佳第三方管理服務機構 (TPA)</strong>。",
     "description-2024-1": "<strong>Tom Gallagher</strong> 出任總裁。",
     "description-2024-2": "<strong>Patrick M. Gallagher</strong> 出任執行副總裁兼營運長。",
-    "footer-social-heading": "在社群媒體上找到我們"
+    "footer-social-heading": "在社群媒體上找到我們",
+    "title-1930": "1930 年代",
+    "title-1970": "1970 年代"
   },
   "fi": {
     "language-label": "FI | Suomi",
@@ -1676,7 +1696,9 @@
     "description-2008": "Gallagher toimii nyt 15 maassa.<br>Gallagher Bassett valitaan <em>Business Insurance</em> -lehden lukijaäänestyksessä <strong>parhaaksi kolmannen osapuolen vakuutuspalvelujen hallinnoijaksi</strong>.",
     "description-2024-1": "<strong>Tom Gallagherista</strong> tulee yhtiön presidentti.",
     "description-2024-2": "<strong>Patrick M. Gallagher</strong> nimitetään varatoimitusjohtajaksi ja operatiiviseksi johtajaksi.",
-    "footer-social-heading": "Löydät meidät sosiaalisesta mediasta"
+    "footer-social-heading": "Löydät meidät sosiaalisesta mediasta",
+    "title-1930": "1930-luku",
+    "title-1970": "1970-luku"
   },
   "en-gb": {
     "intro-body-3": {
