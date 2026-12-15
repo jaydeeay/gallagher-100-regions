@@ -6,7 +6,7 @@
 - Every text, English included, comes from `translations.json`, so switching back to English keeps its formatting.
 - The Cookie Policy link in the Ceros footer opens the site's CookieReports panel (see below).
 - UK English (`en-gb`) uses British spelling where the Ceros text differs.
-- A link ending in `#timeline` opens the page at the timeline (see "Timeline links").
+- A link ending in `#timeline` opens the page and scrolls down to the timeline (see "Timeline links").
 
 ## What to paste
 The full content of `100 Years Full HTML v<VERSION>.txt` (each delivery has its version in the name: always use the latest one received) (embed + `flex-client.js` + `<script type="module">`), as before, in an HTML block on each region's `/…/100/` page.
@@ -41,7 +41,7 @@ A page that matches no region uses `us`.
 - `data-g100-qa="true"` — allows forcing the region with `?g100-region=xx` (test environments only).
 
 ## Timeline links (printed QR codes)
-A link to the 100 Years page ending in `#timeline` opens the page directly at the timeline, after the page has loaded in the region's language (for example `https://www.ajg.com/co/100/#timeline`). No extra code is needed on the page.
+A link to the 100 Years page ending in `#timeline` opens the page and scrolls down to the timeline once it has loaded in the region's language (for example `https://www.ajg.com/co/100/#timeline`). No extra code is needed on the page.
 
 Please configure these short URLs as **302 (temporary) redirects** to the region's 100 Years page with `#timeline`. They are printed in QR codes, so the short URL must not change; a 302 lets the target change later without browsers keeping the old one.
 

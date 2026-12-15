@@ -27,7 +27,7 @@ SINGLE Ceros connection, and adds:
   - Region: initial language, closing button link, meta-footer
     links, Cookie Policy and social links, from regions.json.
   - A link with #timeline (e.g. /co/100/#timeline, the target of the
-    ajg.com/timeline redirects) opens the page at the timeline.
+    ajg.com/timeline redirects) opens the page and scrolls down to the timeline.
   - Texts per language (English included) from translations.json:
     every key is the SDK locator of a Ceros element. Texts may use
     <strong>, <em> and <br>; for an embed the value is its player URL.
@@ -51,7 +51,7 @@ the Custom HTML stored in the experience.
 
 import { connect } from 'https://assets.ceros.site/js/flex-experience-sdk.js';
 
-const VERSION = '1.4.0';
+const VERSION = '1.4.1';
 
 // ==========================================================
 // 1. CONFIGURATION
@@ -100,7 +100,9 @@ const TIMELINE = {
 const SECTION_ANCHORS = {
   timeline: ['section-timeline', 'timeline-heading', 'timeline-heading-1', 'timeline-section'],
 };
-const ANCHOR_SETTLE_TIME = 3000;  // keep the section in place while the page above it loads
+const ANCHOR_DELAY = 600;          // pause after the page shows before scrolling down (ms)
+const ANCHOR_DURATION = 1200;      // length of the scroll animation (ms)
+const ANCHOR_SETTLE_TIME = 3000;   // keep the section in place while the page above it loads (ms)
 
 // Language dropdown scroll (formerly script 3)
 const DROPDOWN = { containerLocator: 'expand-languages', contentLocator: 'languages-content', maxHeight: 225 };
@@ -1273,35 +1275,74 @@ function hostHeaderHeight() {
   }
   return Math.min(bottom, window.innerHeight / 3);
 }
-let anchorCleanup = null;
-function goToAnchor(name, behavior) {
-  anchorCleanup?.();
-  const target = anchorElement(name);
-  if (!target) { warn('Section not found for #' + name + ':', SECTION_ANCHORS[name].join(', ')); return; }
-  const jump = how => {
-    target.style.scrollMarginTop = Math.round(hostHeaderHeight()) + 'px';
-    target.scrollIntoView({ block: 'start', behavior: how });
-  };
-  jump(behavior);
-  // Images and sections above may still change size: keep the section in place for a moment,
-  // unless the visitor scrolls first.
-  const resize = new ResizeObserver(() => jump('instant'));
-  // The content of the element that scrolls (the Ceros canvas, or the page).
-  let layout = container;
+// The element that scrolls the section into view: the Ceros canvas when it scrolls itself,
+// otherwise the page.
+function scrollerOf(target) {
   for (let n = target.parentElement || target.getRootNode().host; n; n = n.parentElement || n.getRootNode().host) {
-    if (/(auto|scroll)/.test(getComputedStyle(n).overflowY) && n.scrollHeight > n.clientHeight) { layout = n.firstElementChild || n; break; }
+    if (n === document.body || n === document.documentElement) break;
+    if (/(auto|scroll)/.test(getComputedStyle(n).overflowY) && n.scrollHeight > n.clientHeight) return n;
   }
-  const stop = () => anchorCleanup?.();
+  return null;
+}
+const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+let anchorCleanup = null;
+// Scrolls to the section: animated (unless the visitor prefers reduced motion), after `delay` ms.
+// The visitor scrolling, touching or pressing a key stops it.
+function goToAnchor(name, { delay = 0, animate = true } = {}) {
+  anchorCleanup?.();
+  const timers = new Set();
+  let frame = 0;
+  let resize = null;
   const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
-  resize.observe(layout);
-  events.forEach(type => window.addEventListener(type, stop, { capture: true, passive: true }));
-  const timer = setTimeout(stop, ANCHOR_SETTLE_TIME);
+  const stop = () => anchorCleanup?.();
   anchorCleanup = () => {
-    resize.disconnect();
-    clearTimeout(timer);
+    timers.forEach(clearTimeout);
+    cancelAnimationFrame(frame);
+    resize?.disconnect();
     events.forEach(type => window.removeEventListener(type, stop, { capture: true }));
     anchorCleanup = null;
   };
+  events.forEach(type => window.addEventListener(type, stop, { capture: true, passive: true }));
+  const later = (fn, ms) => timers.add(setTimeout(fn, ms));
+
+  const run = () => {
+    const target = anchorElement(name);
+    if (!target) { warn('Section not found for #' + name + ':', SECTION_ANCHORS[name].join(', ')); stop(); return; }
+    const scroller = scrollerOf(target);
+    const header = () => Math.round(hostHeaderHeight());
+    const getPos = () => (scroller ? scroller.scrollTop : window.scrollY);
+    const setPos = y => (scroller ? (scroller.scrollTop = y) : window.scrollTo(0, y));
+    // Where the section's top sits right below the host header. Measured on every frame, so
+    // content above that changes size does not throw the scroll off.
+    const destination = () => {
+      const top = target.getBoundingClientRect().top;
+      const viewTop = scroller ? Math.max(scroller.getBoundingClientRect().top, header()) : header();
+      return getPos() + top - viewTop;
+    };
+    const land = () => {
+      target.style.scrollMarginTop = header() + 'px';
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+    // Once there, keep the section in place for a moment while the page above it settles.
+    const settle = () => {
+      land();
+      resize = new ResizeObserver(land);
+      resize.observe(scroller?.firstElementChild || scroller || container);
+      later(stop, ANCHOR_SETTLE_TIME);
+    };
+    if (!animate || reducedMotion.matches || document.hidden) { settle(); return; }
+    const from = getPos();
+    const started = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - started) / ANCHOR_DURATION);
+      setPos(from + (destination() - from) * easeInOut(t));
+      if (t < 1) frame = requestAnimationFrame(step);
+      else settle();
+    };
+    frame = requestAnimationFrame(step);
+  };
+  if (delay > 0) later(run, delay); else run();
 }
 
 // ==========================================================
@@ -1355,7 +1396,7 @@ async function bindPage() {
   await setLanguage(currentLanguage, { initial: true });
   reveal('ready');
   const anchor = anchorFromHash();
-  if (anchor) requestAnimationFrame(() => goToAnchor(anchor, 'instant'));
+  if (anchor) goToAnchor(anchor, { delay: ANCHOR_DELAY });
 }
 
 async function connectAndBind() {
@@ -1381,9 +1422,8 @@ async function init() {
   currentLanguage = region?.defaultLanguage || 'en';
   log('Region:', regionId, `(${source})`, '— language:', currentLanguage);
 
-  // Hide when translating on load (avoids a flash of English) or when opening at a section
-  // (avoids showing the top of the page first).
-  if (contentLanguage(currentLanguage) !== 'en' || englishVariant(currentLanguage) || anchorFromHash()) hideUntilReady();
+  // Hide only when translating on load (avoids a flash of English).
+  if (contentLanguage(currentLanguage) !== 'en' || englishVariant(currentLanguage)) hideUntilReady();
 
   try {
     await connectAndBind();
@@ -1394,7 +1434,7 @@ async function init() {
 
   window.addEventListener('hashchange', () => {
     const anchor = anchorFromHash();
-    if (anchor) goToAnchor(anchor, scrollBehavior());
+    if (anchor) goToAnchor(anchor);
   });
 
   let queue = Promise.resolve();

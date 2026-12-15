@@ -42,10 +42,11 @@ Test at 1500 px, 768 px and 375 px (DevTools → device mode). Reload with Ctrl+
 - [ ] Mobile: every slide of the timeline is reachable, and each decade label jumps to its first slide.
 
 ## Timeline links
-- [ ] `/co/100/#timeline` opens at the timeline heading, in Spanish, without showing the top of the page first (desktop and mobile).
+- [ ] `/co/100/#timeline` shows the top of the page in Spanish, then scrolls down smoothly to the timeline heading (desktop and mobile).
+- [ ] With reduced motion turned on in the device settings, it jumps to the timeline without animation.
 - [ ] `/100/#timeline` (US) opens at the timeline in English.
 - [ ] Clicking a `#timeline` link while on the page scrolls to the timeline.
-- [ ] Scrolling right after the page opens is not pulled back to the timeline.
+- [ ] Scrolling or touching the page during the animation stops it, and the page is not pulled back to the timeline.
 - [ ] On ajg.com, the short URLs (e.g. `ajg.com/co/LineaDeTiempo`) redirect to `/co/100/#timeline` and the site header does not cover the heading.
 
 ## Console
