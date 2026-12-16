@@ -3,7 +3,7 @@
 ## How it works
 The page does not store the links or the translations. Every time someone opens it, the script **downloads two files**:
 
-- `regions.json` — per region: language, closing button link, footer links (and the Cookie Policy) and social links.
+- `regions.json` — per region: language, closing button and logo link, footer links (and the Cookie Policy) and social links.
 - `translations.json` — the translated texts.
 
 Both files live in this repo and **GitHub Pages publishes them** as regular web addresses:

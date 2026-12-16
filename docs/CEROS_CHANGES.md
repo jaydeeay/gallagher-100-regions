@@ -9,6 +9,8 @@ The script finds every element by its **SDK locator** (never by element id), so 
 |---|---|---|
 | Hero section (full height) | `hero-section` | done |
 | Closing button "Get started with Gallagher" (group "Primary Button") | `closing-cta` | missing (optional: the script uses the group of `closing-button`) |
+| Gallagher logo in "Navigation" (top of the page) | `nav-logo` | links to the region home (`closingUrl`); optional: an "Add link" with any URL makes it a real link |
+| Gallagher logo in "Footer > Mega Nav" | `footer-logo` | optional: same link as the top logo |
 | Footer slots | `footer-link-1…11`, `footer-text-1…11`, `footer-divider-1…11` | done |
 | "Find us on social media" heading, icons group, icons | `footer-social-heading`, `footer-social`, `footer-social-facebook`, `-instagram`, `-youtube`, `-x`, `-linkedin` | done |
 | Language selector | `language-*`, `language-label`, `language-label-mobile`, `expand-languages`, `languages-content` | done |

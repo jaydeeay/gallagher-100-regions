@@ -273,7 +273,8 @@
           "$ref": "#/$defs/lang"
         },
         "closingUrl": {
-          "$ref": "#/$defs/httpsUrl"
+          "$ref": "#/$defs/httpsUrl",
+          "description": "Region home: link of the closing button and of the Gallagher logo."
         },
         "footerOrder": {
           "description": "Order of the footer links, as on the region's official site: link ids, plus 'cookie-policy' for the Cookie Policy link. Links not listed go last; without 'cookie-policy' the Cookie Policy goes last.",

@@ -25,7 +25,7 @@ In inline mode Ceros does **not** run the experience's Custom HTML, so all logic
 | Timeline + decades (mobile only) | Script 2 | `bindTimeline(signal)` |
 | Language dropdown scroll | Script 3 | `bindDropdown(signal)` |
 | Translations (English included) and embed players | Script 4 | `setLanguage()` + `<strong>`/`<em>`/`<br>` + `\n\n` as paragraphs |
-| Region: initial language, CTA, footer, social | Script 5 | `resolveRegion()`, `applyFooter()`, `applySocial()`, `applyClosingCta()` |
+| Region: initial language, CTA, footer, social | Script 5 | `resolveRegion()`, `applyFooter()`, `applySocial()`, `applyClosingCta()`, `applyLogoLinks()` |
 | Cookie Policy link (CookieReports panel) | — | `cookiePolicyLink()` + `openCookiePolicy()` |
 
 - Elements are found only by their SDK locator, never by element id, so the script works on any copy of the experience that keeps the locators (see `docs/CEROS_CHANGES.md`).
@@ -75,7 +75,8 @@ A URL ending in `#timeline` (e.g. `/co/100/#timeline`, the target of the printed
 - Other footer links to `policy.cookiereports.com` (e.g. "Do Not Sell or Share My Personal Information") are handled the same way.
 
 
-### Component links (CTA)
+### Component links (CTA and logo)
+The closing button (`closing-cta`) and the Gallagher logo (`nav-logo`, and `footer-logo` if present) link to the region home, `closingUrl`.
 If the component has an "Add link" in Ceros, the Lit property `currentNavigationHref` and the `href` are updated. Otherwise the script makes it clickable (`role=link`, `tabindex`, Enter/Space) and navigates itself.
 
 ### Ceros workarounds

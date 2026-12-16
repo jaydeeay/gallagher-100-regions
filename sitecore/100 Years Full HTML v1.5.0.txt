@@ -24,7 +24,7 @@ GALLAGHER 100 YEARS — HOST SCRIPT (Sitecore + Ceros Flex Inline)
 Replaces the previous scripts (full height, timeline, language
 dropdown scroll, translations and regional configuration) with a
 SINGLE Ceros connection, and adds:
-  - Region: initial language, closing button link, meta-footer
+  - Region: initial language, closing button and logo links, meta-footer
     links, Cookie Policy and social links, from regions.json.
   - A link with #timeline (e.g. /co/100/#timeline, the target of the
     ajg.com/timeline redirects) opens the page and scrolls down to the timeline.
@@ -51,7 +51,7 @@ the Custom HTML stored in the experience.
 
 import { connect } from 'https://assets.ceros.site/js/flex-experience-sdk.js';
 
-const VERSION = '1.4.1';
+const VERSION = '1.5.0';
 
 // ==========================================================
 // 1. CONFIGURATION
@@ -845,6 +845,16 @@ function applyClosingCta() {
   if (region.closingUrl) applyComponentLink(cta, region.closingUrl, false);
 }
 
+// --- Gallagher logo (top navigation, and the footer one if it has a locator) ---------------
+// Links to the region's home, like the closing button.
+const LOGO_LOCATORS = ['nav-logo', 'footer-logo'];
+
+function applyLogoLinks() {
+  if (!all('nav-logo').length) warn('Logo: no SDK locator nav-logo.');
+  if (!region.closingUrl) return;
+  LOGO_LOCATORS.forEach(locator => all(locator).forEach(logo => applyComponentLink(logo, region.closingUrl, false)));
+}
+
 // --- Delegated clicks (links without <a>, Cookie Policy, dead links) ----
 
 function bindClicks(root, signal) {
@@ -1389,6 +1399,7 @@ async function bindPage() {
 
   if (region) {
     try { applyClosingCta(); } catch (error) { warn('Closing button:', error); }
+    try { applyLogoLinks(); } catch (error) { warn('Logo:', error); }
     try { applyFooter(signal); } catch (error) { warn('Footer:', error); }
     try { applySocial(); } catch (error) { warn('Social links:', error); }
   }

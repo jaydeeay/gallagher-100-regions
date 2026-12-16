@@ -14,6 +14,10 @@ Test at 1500 px, 768 px and 375 px (DevTools → device mode). Reload with Ctrl+
 - [ ] Goes to the region's home page (US → `https://www.ajg.com/home/`).
 - [ ] Works with the keyboard (Tab + Enter).
 
+## Gallagher logo (top)
+- [ ] Goes to the region's home page, the same as the closing button (US → `https://www.ajg.com/home/`), on desktop and mobile.
+- [ ] Works with the keyboard (Tab + Enter).
+
 ## Footer
 - [ ] Number, text and URL of the links match `regions.json` (labels in the region language).
 - [ ] No stray "|" dividers at the start or end of a line (check 375 px especially).
