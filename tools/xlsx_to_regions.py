@@ -10,7 +10,7 @@ Sheet read: "Footer Links"
     tooltip of the cell hyperlink; the column header is used as the English label.
   - Cols AS..AW = social links (Facebook, Instagram, LinkedIn, X (Twitter), YouTube).
 The spreadsheet has no Cookie Policy column, no translations of the link texts and no link
-order: the "cookiePolicy" settings (top level and per region), "footerLabels" and each region's
+order: the "cookiePolicy" settings (top level and per region), "footerLabels", "homeLink" and each region's
 "footerOrder" (the order of the region's official footer) of the current regions.json are kept
 when it is regenerated, and the footer links are sorted by "footerOrder" (new links go last).
 
@@ -152,6 +152,7 @@ def main(xlsx_path, out_path):
         "languageFallbacks": LANGUAGE_FALLBACKS,
         **({"cookiePolicy": previous["cookiePolicy"]} if previous.get("cookiePolicy") else {}),
         **({"footerLabels": previous["footerLabels"]} if previous.get("footerLabels") else {}),
+        **({"homeLink": previous["homeLink"]} if previous.get("homeLink") else {}),
         "regions": regions,
     }
     with open(out_path, "w", encoding="utf-8", newline="\n") as fh:

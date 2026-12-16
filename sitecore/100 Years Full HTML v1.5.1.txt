@@ -51,7 +51,7 @@ the Custom HTML stored in the experience.
 
 import { connect } from 'https://assets.ceros.site/js/flex-experience-sdk.js';
 
-const VERSION = '1.5.0';
+const VERSION = '1.5.1';
 
 // ==========================================================
 // 1. CONFIGURATION
@@ -842,17 +842,20 @@ function applySocial() {
 function applyClosingCta() {
   const cta = all('closing-cta')[0] || groupOf(all('closing-button')[0]);
   if (!cta) { warn('Closing button: no SDK locator closing-cta.'); return; }
-  if (region.closingUrl) applyComponentLink(cta, region.closingUrl, false);
+  if (region.closingUrl) applyComponentLink(cta, region.closingUrl, homeLinkNewTab());
 }
+// The closing button and the logos open the region home in a new tab unless regions.json
+// sets "homeLink": { "newTab": false }.
+function homeLinkNewTab() { return regionsData.homeLink?.newTab !== false; }
 
 // --- Gallagher logo (top navigation, and the footer one if it has a locator) ---------------
-// Links to the region's home, like the closing button.
+// Links to the region's home, like the closing button (same tab setting).
 const LOGO_LOCATORS = ['nav-logo', 'footer-logo'];
 
 function applyLogoLinks() {
   if (!all('nav-logo').length) warn('Logo: no SDK locator nav-logo.');
   if (!region.closingUrl) return;
-  LOGO_LOCATORS.forEach(locator => all(locator).forEach(logo => applyComponentLink(logo, region.closingUrl, false)));
+  LOGO_LOCATORS.forEach(locator => all(locator).forEach(logo => applyComponentLink(logo, region.closingUrl, homeLinkNewTab())));
 }
 
 // --- Delegated clicks (links without <a>, Cookie Policy, dead links) ----

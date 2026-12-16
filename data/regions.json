@@ -760,6 +760,9 @@
       "zh": "TOBA SME"
     }
   },
+  "homeLink": {
+    "newTab": true
+  },
   "regions": {
     "uk": {
       "name": "AJG United Kingdom",

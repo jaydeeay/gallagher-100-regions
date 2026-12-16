@@ -11,11 +11,11 @@ Test at 1500 px, 768 px and 375 px (DevTools → device mode). Reload with Ctrl+
 - [ ] The selector shows the right language ("ES | Español", "FR | Français"…).
 
 ## "Get started with Gallagher" button
-- [ ] Goes to the region's home page (US → `https://www.ajg.com/home/`).
+- [ ] Opens the region's home page in a new tab (US → `https://www.ajg.com/home/`).
 - [ ] Works with the keyboard (Tab + Enter).
 
 ## Gallagher logo (top)
-- [ ] Goes to the region's home page, the same as the closing button (US → `https://www.ajg.com/home/`), on desktop and mobile.
+- [ ] Opens the region's home page in a new tab, the same as the closing button (US → `https://www.ajg.com/home/`), on desktop and mobile.
 - [ ] Works with the keyboard (Tab + Enter).
 
 ## Footer

@@ -22,6 +22,16 @@
     "defaultRegion": {
       "$ref": "#/$defs/regionId"
     },
+    "homeLink": {
+      "description": "The region home link of the closing button and the Gallagher logos (closingUrl). newTab: open it in a new tab (default true).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "newTab": {
+          "type": "boolean"
+        }
+      }
+    },
     "languageFallbacks": {
       "description": "General language to use when there is no specific translation, e.g. fr-ch -> fr-be. If not listed here, the base language is tried (es-pe -> es) and finally the Ceros English.",
       "type": "object",

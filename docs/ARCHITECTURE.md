@@ -76,7 +76,7 @@ A URL ending in `#timeline` (e.g. `/co/100/#timeline`, the target of the printed
 
 
 ### Component links (CTA and logo)
-The closing button (`closing-cta`) and the Gallagher logo (`nav-logo`, and `footer-logo` if present) link to the region home, `closingUrl`.
+The closing button (`closing-cta`) and the Gallagher logo (`nav-logo`, and `footer-logo` if present) link to the region home, `closingUrl`, in a new tab. `"homeLink": { "newTab": false }` in `regions.json` opens it in the same tab instead (no HTML change needed).
 If the component has an "Add link" in Ceros, the Lit property `currentNavigationHref` and the `href` are updated. Otherwise the script makes it clickable (`role=link`, `tabindex`, Enter/Space) and navigates itself.
 
 ### Ceros workarounds
