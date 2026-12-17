@@ -1,5 +1,4 @@
 {
-  "$schema": "./regions.schema.json",
   "version": 1,
   "source": "AJG regional sites spreadsheet (Footer Links sheet)",
   "defaultRegion": "us",

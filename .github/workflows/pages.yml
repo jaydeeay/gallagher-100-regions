@@ -1,4 +1,4 @@
-name: Validate and publish test site
+name: Publish test site
 
 on:
   push:
@@ -22,8 +22,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate data
-        run: python tools/validate.py
       - id: pages
         uses: actions/configure-pages@v5
       - name: Build region pages

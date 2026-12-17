@@ -119,7 +119,7 @@ def main():
     if os.path.isdir(out):
         shutil.rmtree(out)
     os.makedirs(os.path.join(out, "data"))
-    for name in ("regions.json", "translations.json", "regions.schema.json", "translations.schema.json"):
+    for name in ("regions.json", "translations.json"):
         shutil.copy(os.path.join(ROOT, "data", name), os.path.join(out, "data", name))
     open(os.path.join(out, ".nojekyll"), "w").close()
 
