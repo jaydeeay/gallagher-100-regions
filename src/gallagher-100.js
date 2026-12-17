@@ -32,7 +32,7 @@ the Custom HTML stored in the experience.
 
 import { connect } from 'https://assets.ceros.site/js/flex-experience-sdk.js';
 
-const VERSION = '1.6.0';
+const VERSION = '1.6.1';
 
 // ==========================================================
 // 1. CONFIGURATION
@@ -159,13 +159,6 @@ function visual(component) {
   const el = component?.getElement?.();
   if (!el) return null;
   return el.querySelector(':scope > .cml-visual') || el.querySelector('.cml-visual') || el;
-}
-// A button whose SDK locator sits on its text: the link goes on the whole button, the group
-// around that text (reached from the located element, never by element id).
-function buttonElement(component) {
-  const el = component?.getElement?.();
-  if (!el) return null;
-  return el.tagName === 'CML-TEXT' ? el.parentElement?.closest('cml-group') || el : el;
 }
 function show(component) { try { component?.visibility?.show(); } catch {} }
 function hide(component) { try { component?.visibility?.hide(); } catch {} }
@@ -813,17 +806,17 @@ function applySocial() {
 // --- Closing button ------------------------------------------
 
 // Primary button: the region's "Connect with us" page (connectUrl). Secondary button: the
-// region home (closingUrl). SDK locator closing-cta / closing-cta-2 on the button, or
-// closing-button / closing-button-2 on its text.
+// region home (closingUrl). SDK locators: closing-button-1 / closing-button-2 on the buttons
+// (the link), closing-cta-1 / closing-cta-2 on their texts (translated).
 const CLOSING_BUTTONS = [
-  { button: 'closing-cta', text: 'closing-button', url: () => region.connectUrl || region.closingUrl },
-  { button: 'closing-cta-2', text: 'closing-button-2', url: () => region.closingUrl },
+  { locator: 'closing-button-1', url: () => region.connectUrl || region.closingUrl },
+  { locator: 'closing-button-2', url: () => region.closingUrl },
 ];
 function applyClosingCta() {
-  CLOSING_BUTTONS.forEach(({ button, text, url }) => {
-    const el = all(button)[0]?.getElement() || buttonElement(all(text)[0]);
-    if (!el) { warn('Closing button: no SDK locator', button, 'or', text + '.'); return; }
-    applyElementLink(el, url(), homeLinkNewTab());
+  CLOSING_BUTTONS.forEach(({ locator, url }) => {
+    const button = all(locator)[0];
+    if (!button) { warn('Closing button: no SDK locator', locator + '.'); return; }
+    applyComponentLink(button, url(), homeLinkNewTab());
   });
 }
 // The closing buttons and the logos open in a new tab unless regions.json sets
