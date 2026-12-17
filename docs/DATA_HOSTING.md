@@ -52,7 +52,7 @@ When the visitor picks a language other than the region's, these texts are used;
 ```json
 "timeline-heading": "<strong>A century</strong> built one relationship at a time."
 ```
-For an embed (e.g. `storybook-embed`) the value is its player URL; a language without one shows the Ceros embed. A new text needs its locator in Ceros (see `docs/CEROS_CHANGES.md`).
+For an embed (e.g. `storybook-embed`) the value is its player URL; a language without one shows the Ceros embed. A region-specific edition goes in `translations.json` when the region has its own language code (`en-au`), or in that region's `overrides` in `regions.json` when the code is shared (the UK edition: `regions.uk.overrides.en-gb`). A new text needs its locator in Ceros (see `docs/CEROS_CHANGES.md`).
 
 ## English variants
 `translations.json` can have English variants such as `en-gb` with only the texts that differ from `en` (e.g. British spelling).

@@ -105,6 +105,7 @@
         "storybook-body-1",
         "storybook-body-2",
         "storybook-button",
+        "storybook-embed",
         "pillars-title-1",
         "pillars-title-2",
         "pillars-title-3",
@@ -320,7 +321,7 @@
           }
         },
         "overrides": {
-          "description": "Region-specific texts per language (optional), e.g. overrides['es-pe']['closing-body'].",
+          "description": "Region-specific texts per language (optional), e.g. overrides['es-pe']['closing-body'], or a region-specific embed player URL, e.g. overrides['en-gb']['storybook-embed'].",
           "type": "object",
           "propertyNames": {
             "$ref": "#/$defs/lang"

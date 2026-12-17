@@ -10,8 +10,8 @@ Sheet read: "Footer Links"
     tooltip of the cell hyperlink; the column header is used as the English label.
   - Cols AS..AW = social links (Facebook, Instagram, LinkedIn, X (Twitter), YouTube).
 The spreadsheet has no Cookie Policy column, no translations of the link texts and no link
-order: the "cookiePolicy" settings (top level and per region), "footerLabels", "homeLink" and each region's
-"footerOrder" (the order of the region's official footer) of the current regions.json are kept
+order: the "cookiePolicy" settings (top level and per region), "footerLabels", "homeLink", each region's
+"overrides" and "footerOrder" (the order of the region's official footer) of the current regions.json are kept
 when it is regenerated, and the footer links are sorted by "footerOrder" (new links go last).
 
 Requires openpyxl (pip install openpyxl).
@@ -143,6 +143,8 @@ def main(xlsx_path, out_path):
             new_ids = [link["id"] for link in r["footer"] if link["id"] not in rank]
             if new_ids:
                 report.append(f"{sid}: not in footerOrder (shown last): {', '.join(new_ids)}")
+        if old.get("overrides"):
+            regions[sid]["overrides"] = old["overrides"]
 
     data = {
         "$schema": "./regions.schema.json",

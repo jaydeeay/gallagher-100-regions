@@ -32,7 +32,8 @@ Test at 1500 px, 768 px and 375 px (DevTools → device mode). Reload with Ctrl+
 - [ ] Changing language keeps the Cookie Policy `href` on the region's page, and its label names that language (e.g. Colombia in English: "Cookie Policy (in Spanish)"; in Spanish, no note).
 - [ ] Picking another language: loading screen, translated texts and decades, every footer link in that language, the "Do Not Sell…" link included (URLs do not change).
 - [ ] Going back to English: the bold phrases are back (e.g. "A century" in the timeline heading).
-- [ ] Spanish: the flipbook (`storybook-embed`) shows the Spanish edition; other languages show the English one.
+- [ ] The flipbook (`storybook-embed`) shows the edition of the language shown (each language has its own).
+- [ ] Australia (`/au/100/`) and the UK (`/uk/100/`) show their regional editions in English; other English sites (e.g. US, Caribbean) show the general English one.
 - [ ] Going back to the region language shows the region's own footer texts again.
 - [ ] The page animations are not replayed: the hero stays as it was, and the page stays where it was.
 - [ ] The timeline keeps its position (mobile strip and desktop carousel).

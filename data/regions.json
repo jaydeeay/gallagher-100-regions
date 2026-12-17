@@ -803,6 +803,11 @@
         "linkedin": "https://www.linkedin.com/showcase/gallagher-uk/",
         "x": "https://twitter.com/gallagheruk",
         "youtube": "https://www.youtube.com/GallagherGlobal"
+      },
+      "overrides": {
+        "en-gb": {
+          "storybook-embed": "https://player.flipsnack.com/index.html?hash=Njc4RUFBN0E5RjcrMWphN2wwNWNqbA=="
+        }
       }
     },
     "us": {
