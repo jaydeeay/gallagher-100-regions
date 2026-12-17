@@ -768,6 +768,7 @@
       "path": "/uk/100/",
       "defaultLanguage": "en-gb",
       "closingUrl": "https://www.ajg.com/uk/",
+      "connectUrl": "https://www.ajg.com/uk/connect-with-an-expert/",
       "footerOrder": [
         "global-privacy-notice",
         "cookie-policy",
@@ -814,6 +815,7 @@
       "path": "/100/",
       "defaultLanguage": "en-us",
       "closingUrl": "https://www.ajg.com/home/",
+      "connectUrl": "https://www.ajg.com/contact-us/",
       "footerOrder": [
         "contact-us",
         "terms-of-use",
@@ -867,6 +869,7 @@
       "path": "/au/100/",
       "defaultLanguage": "en-au",
       "closingUrl": "https://www.ajg.com/au/",
+      "connectUrl": "https://www.ajg.com/au/connect-with-us/",
       "footerOrder": [
         "cookie-policy",
         "global-privacy-notice",
@@ -940,6 +943,7 @@
       "path": "/ca/100/",
       "defaultLanguage": "en-ca",
       "closingUrl": "https://www.ajg.com/ca/",
+      "connectUrl": "https://www.ajg.com/ca/connect-with-an-expert/",
       "footerOrder": [
         "global-privacy-notice",
         "terms-of-use",
@@ -1010,6 +1014,7 @@
       "path": "/ca-fr/100/",
       "defaultLanguage": "fr-ca",
       "closingUrl": "https://www.ajg.com/ca-fr/",
+      "connectUrl": "https://www.ajg.com/ca-fr/connect-with-an-expert/",
       "footerOrder": [
         "global-privacy-notice",
         "cookie-policy",
@@ -1086,6 +1091,7 @@
       "path": "/be/100/",
       "defaultLanguage": "en-be",
       "closingUrl": "https://www.ajg.com/be/",
+      "connectUrl": "https://www.ajg.com/be/contact-us/",
       "footerOrder": [
         "cookie-policy",
         "complaints",
@@ -1120,6 +1126,7 @@
       "path": "/be-fr/100/",
       "defaultLanguage": "fr-be",
       "closingUrl": "https://www.ajg.com/be-fr/",
+      "connectUrl": "https://www.ajg.com/be-fr/contact-us/",
       "footerOrder": [
         "global-privacy-notice",
         "cookie-policy",
@@ -1156,6 +1163,7 @@
       "path": "/be-nl/100/",
       "defaultLanguage": "nl-be",
       "closingUrl": "https://www.ajg.com/be-nl/",
+      "connectUrl": "https://www.ajg.com/be-nl/contact-us/",
       "footerOrder": [
         "global-privacy-notice",
         "cookie-policy",
@@ -1192,6 +1200,7 @@
       "path": "/br/100/",
       "defaultLanguage": "pt-br",
       "closingUrl": "https://www.ajg.com/br/",
+      "connectUrl": "https://www.ajg.com/br/fale-conosco/",
       "footerOrder": [
         "global-privacy-notice",
         "cookie-policy",
@@ -1235,6 +1244,7 @@
       "path": "/caribbean-islands/100/",
       "defaultLanguage": "en-gb",
       "closingUrl": "https://www.ajg.com/caribbean-islands/",
+      "connectUrl": "https://www.ajg.com/caribbean-islands/contact-us/",
       "footerOrder": [
         "compensation-disclosure",
         "complaints",
@@ -1301,6 +1311,7 @@
       "path": "/cl/100/",
       "defaultLanguage": "es-cl",
       "closingUrl": "https://www.ajg.com/cl/",
+      "connectUrl": "https://www.ajg.com/cl/contacto/",
       "footerOrder": [
         "cookie-policy",
         "cumplimiento-y-responsabilidad-corporativa",
@@ -1331,6 +1342,7 @@
       "path": "/co/100/",
       "defaultLanguage": "es-co",
       "closingUrl": "https://www.ajg.com/co/",
+      "connectUrl": "https://www.ajg.com/co/conectate-con-nosotros/",
       "footerOrder": [
         "cookie-policy",
         "terms-of-use",
@@ -1379,6 +1391,7 @@
       "path": "/ae/100/",
       "defaultLanguage": "en-ae",
       "closingUrl": "https://www.ajg.com/ae/",
+      "connectUrl": "https://www.ajg.com/ae/contact-us/",
       "footerOrder": [
         "cookie-policy",
         "global-privacy-notice"
@@ -1405,6 +1418,7 @@
       "path": "/gallagherre/100/",
       "defaultLanguage": "en-gb",
       "closingUrl": "https://www.ajg.com/gallagherre/",
+      "connectUrl": "https://www.ajg.com/gallagherre/contact-us/",
       "footerOrder": [
         "gallagher-securities-global-privacy-notice",
         "cookie-policy",
@@ -1455,6 +1469,7 @@
       "path": "/gg/100/",
       "defaultLanguage": "en-gg",
       "closingUrl": "https://www.ajg.com/gg/",
+      "connectUrl": "https://www.ajg.com/gg/contact-us/",
       "footerOrder": [
         "complaints",
         "cookie-policy",
@@ -1496,6 +1511,7 @@
       "path": "/in/100/",
       "defaultLanguage": "en-in",
       "closingUrl": "https://www.ajg.com/in/",
+      "connectUrl": "https://www.ajg.com/in/contact-us/",
       "footerOrder": [
         "global-privacy-notice",
         "cookie-policy",
@@ -1546,6 +1562,7 @@
       "path": "/im/100/",
       "defaultLanguage": "en-im",
       "closingUrl": "https://www.ajg.com/im/",
+      "connectUrl": "https://www.ajg.com/im/contact-us/",
       "footerOrder": [
         "complaints",
         "cookie-policy",
@@ -1587,6 +1604,7 @@
       "path": "/je/100/",
       "defaultLanguage": "en-je",
       "closingUrl": "https://www.ajg.com/je/",
+      "connectUrl": "https://www.ajg.com/je/contact-us/",
       "footerOrder": [
         "complaints",
         "cookie-policy",
@@ -1628,6 +1646,7 @@
       "path": "/mt/100/",
       "defaultLanguage": "en-mt",
       "closingUrl": "https://www.ajg.com/mt/",
+      "connectUrl": "https://www.ajg.com/mt/contact-us/",
       "footerOrder": [
         "global-privacy-notice",
         "cookie-policy",
@@ -1677,6 +1696,7 @@
       "path": "/no/100/",
       "defaultLanguage": "en-no",
       "closingUrl": "https://www.ajg.com/no/",
+      "connectUrl": "https://www.ajg.com/no/contact-us/",
       "footerOrder": [
         "global-privacy-notice",
         "cookie-policy"
@@ -1710,6 +1730,7 @@
       "path": "/pe/100/",
       "defaultLanguage": "es-pe",
       "closingUrl": "https://www.ajg.com/pe/",
+      "connectUrl": "https://www.ajg.com/pe/contact-us/",
       "footerOrder": [
         "terms-of-use",
         "codigo-de-conducta-de-apecose",
@@ -1814,6 +1835,7 @@
       "path": "/ph/100/",
       "defaultLanguage": "en-ph",
       "closingUrl": "https://www.ajg.com/ph/",
+      "connectUrl": "https://www.ajg.com/ph/connect-with-us/",
       "footerOrder": [
         "global-privacy-notice",
         "legal-regulatory-information",
@@ -1850,6 +1872,7 @@
       "path": "/sg/100/",
       "defaultLanguage": "en-sg",
       "closingUrl": "https://www.ajg.com/sg/",
+      "connectUrl": "https://www.ajg.com/sg/contact-us/",
       "footerOrder": [
         "global-privacy-notice",
         "cookie-policy",
@@ -1886,6 +1909,7 @@
       "path": "/gallagher-specialty/100/",
       "defaultLanguage": "en-gb",
       "closingUrl": "https://www.ajg.com/gallagher-specialty/",
+      "connectUrl": "https://www.ajg.com/gallagher-specialty/contact-us/",
       "footerOrder": [
         "cookie-policy",
         "global-privacy-notice",
@@ -1935,6 +1959,7 @@
       "path": "/se/100/",
       "defaultLanguage": "sv-se",
       "closingUrl": "https://www.ajg.com/se/",
+      "connectUrl": "https://www.ajg.com/se/fa-kontakt-med-en-expert/",
       "footerOrder": [
         "cookie-policy",
         "global-privacy-notice",
@@ -1970,6 +1995,7 @@
       "path": "/se-en/100/",
       "defaultLanguage": "en-se",
       "closingUrl": "https://www.ajg.com/se-en/",
+      "connectUrl": "https://www.ajg.com/se-en/kontakta-oss/",
       "footerOrder": [
         "cookie-policy",
         "global-privacy-notice",
@@ -2003,6 +2029,7 @@
       "path": "/se-fi/100/",
       "defaultLanguage": "fi-se",
       "closingUrl": "https://www.ajg.com/se-fi/",
+      "connectUrl": "https://www.ajg.com/se-fi/kontakta-oss/",
       "footerOrder": [
         "global-privacy-notice"
       ],
@@ -2029,6 +2056,7 @@
       "path": "/ch/100/",
       "defaultLanguage": "en-ch",
       "closingUrl": "https://www.ajg.com/ch/",
+      "connectUrl": "https://www.ajg.com/ch/contact-us/",
       "footerOrder": [
         "cookie-policy",
         "global-privacy-notice",
@@ -2071,6 +2099,7 @@
       "path": "/ch-fr/100/",
       "defaultLanguage": "fr-ch",
       "closingUrl": "https://www.ajg.com/ch-fr/",
+      "connectUrl": "https://www.ajg.com/ch-fr/contact-us/",
       "footerOrder": [
         "cookie-policy",
         "global-privacy-notice",
@@ -2116,6 +2145,7 @@
       "path": "/ch-de/100/",
       "defaultLanguage": "de-ch",
       "closingUrl": "https://www.ajg.com/ch-de/",
+      "connectUrl": "https://www.ajg.com/ch-de/contact-us/",
       "footerOrder": [
         "cookie-policy",
         "global-privacy-notice",
@@ -2161,6 +2191,7 @@
       "path": "/tw/100/",
       "defaultLanguage": "zh-tw",
       "closingUrl": "https://www.ajg.com/tw/",
+      "connectUrl": "https://www.ajg.com/tw/contact-us/",
       "footerOrder": [
         "global-privacy-notice",
         "legal-information",
@@ -2209,6 +2240,7 @@
       "path": "/tr/100/",
       "defaultLanguage": "tr-tr",
       "closingUrl": "https://www.ajg.com/tr/",
+      "connectUrl": "https://www.ajg.com/tr/contact-us/",
       "footerOrder": [
         "cookie-policy",
         "global-privacy-notice"
@@ -2236,6 +2268,7 @@
       "path": "/tr-en/100/",
       "defaultLanguage": "en-tr",
       "closingUrl": "https://www.ajg.com/tr-en/",
+      "connectUrl": "https://www.ajg.com/tr-en/contact-us/",
       "footerOrder": [
         "cookie-policy",
         "global-privacy-notice",

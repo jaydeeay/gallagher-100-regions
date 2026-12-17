@@ -24,7 +24,7 @@ GALLAGHER 100 YEARS — HOST SCRIPT (Sitecore + Ceros Flex Inline)
 Replaces the previous scripts (full height, timeline, language
 dropdown scroll, translations and regional configuration) with a
 SINGLE Ceros connection, and adds:
-  - Region: initial language, closing button and logo links, meta-footer
+  - Region: initial language, closing buttons and logo links, meta-footer
     links, Cookie Policy and social links, from regions.json.
   - A link with #timeline (e.g. /co/100/#timeline, the target of the
     ajg.com/timeline redirects) opens the page and scrolls down to the timeline.
@@ -51,7 +51,7 @@ the Custom HTML stored in the experience.
 
 import { connect } from 'https://assets.ceros.site/js/flex-experience-sdk.js';
 
-const VERSION = '1.5.1';
+const VERSION = '1.6.0';
 
 // ==========================================================
 // 1. CONFIGURATION
@@ -134,7 +134,7 @@ const FALLBACK_REGIONS = {
   cookiePolicy: { url: 'https://policy.cookiereports.com/7ec1a71b-en-gb.html', labels: { en: 'Cookie Policy' } },
   regions: {
     us: {
-      path: '/100/', defaultLanguage: 'en-us', closingUrl: 'https://www.ajg.com/home/',
+      path: '/100/', defaultLanguage: 'en-us', closingUrl: 'https://www.ajg.com/home/', connectUrl: 'https://www.ajg.com/contact-us/',
       footer: [
         { id: 'global-privacy-notice', url: 'https://www.ajg.com/global-privacy-notice/', labels: { en: 'Global Privacy Notice' } },
         { id: 'contact-us', url: 'https://www.ajg.com/contact-us/', labels: { en: 'Contact Us' } },
@@ -174,27 +174,17 @@ function all(locator) {
   if (!experience) return [];
   try { return experience.findByLocator(locator).toArray(); } catch { return []; }
 }
-function byId(cmlId) {
-  if (!experience || !cmlId) return null;
-  try {
-    const found = experience.findById(cmlId);
-    const one = typeof found?.first === 'function' ? found.first() : found;
-    return one && one.getElement?.() ? one : null;
-  } catch { return null; }
-}
 function visual(component) {
   const el = component?.getElement?.();
   if (!el) return null;
   return el.querySelector(':scope > .cml-visual') || el.querySelector('.cml-visual') || el;
 }
-// If a locator sits on the text instead of its group, go up to the group (found from the
-// located element at run time: no element id is stored in the script).
-function groupOf(component) {
+// A button whose SDK locator sits on its text: the link goes on the whole button, the group
+// around that text (reached from the located element, never by element id).
+function buttonElement(component) {
   const el = component?.getElement?.();
   if (!el) return null;
-  if (el.tagName !== 'CML-TEXT') return component;
-  const group = el.parentElement?.closest('cml-group');
-  return (group && byId(group.getAttribute('cml-id'))) || component;
+  return el.tagName === 'CML-TEXT' ? el.parentElement?.closest('cml-group') || el : el;
 }
 function show(component) { try { component?.visibility?.show(); } catch {} }
 function hide(component) { try { component?.visibility?.hide(); } catch {} }
@@ -506,7 +496,9 @@ function selectorLanguage(code, seen = new Set()) {
 // --- Component links (CTA and social) ----------------------
 
 function applyComponentLink(component, url, newTab) {
-  const el = component?.getElement?.();
+  applyElementLink(component?.getElement?.(), url, newTab);
+}
+function applyElementLink(el, url, newTab) {
   if (!el || !url) return;
   const target = newTab ? '_blank' : '_self';
   const anchor = [...el.querySelectorAll('a.cml-navigation')].find(a => a.parentElement?.closest('[cml-id]') === el);
@@ -546,9 +538,9 @@ function findFooterSlots() {
     const link = all('footer-link-' + n)[0];
     if (!link) break;
     slots.push({
-      group: groupOf(link),
+      group: link,
       text: all('footer-text-' + n)[0] || null,
-      divider: groupOf(all('footer-divider-' + n)[0]),
+      divider: all('footer-divider-' + n)[0] || null,
     });
   }
   if (!slots.length) { warn('Footer: no SDK locators footer-link-1, footer-link-2… in the experience.'); return slots; }
@@ -678,7 +670,7 @@ function applyFooter(signal) {
   // Personal Information"): its URL stays as in Ceros. It is shown only in the regions whose
   // footer has a link with the same text (US, Gallagher Re, Gallagher Specialty) and hidden in the rest.
   const fixedText = all('cookie-policy')[0];
-  const fixed = fixedText ? groupOf(fixedText) : null;
+  const fixed = fixedText || null;
   // Its original Ceros text (kept on the element, as the script translates it).
   const fixedEl = fixedText?.getElement();
   let fixedSource = fixedEl?.dataset.g100Source || '';
@@ -819,8 +811,8 @@ function openCookiePolicy(url) {
 function applySocial() {
   const social = region.social || {};
   const heading = all('footer-social-heading')[0];
-  const group = groupOf(all('footer-social')[0]);
-  const icons = Object.fromEntries(SOCIAL_NETWORKS.map(net => [net, groupOf(all('footer-social-' + net)[0])]));
+  const group = all('footer-social')[0] || null;
+  const icons = Object.fromEntries(SOCIAL_NETWORKS.map(net => [net, all('footer-social-' + net)[0] || null]));
   const missing = SOCIAL_NETWORKS.filter(net => !icons[net]).map(net => 'footer-social-' + net);
   if (missing.length) warn('Social links: no SDK locator', missing.join(', '), '— those icons keep their Ceros link.');
   const available = SOCIAL_NETWORKS.filter(net => social[net]);
@@ -839,13 +831,22 @@ function applySocial() {
 
 // --- Closing button ------------------------------------------
 
+// Primary button: the region's "Connect with us" page (connectUrl). Secondary button: the
+// region home (closingUrl). SDK locator closing-cta / closing-cta-2 on the button, or
+// closing-button / closing-button-2 on its text.
+const CLOSING_BUTTONS = [
+  { button: 'closing-cta', text: 'closing-button', url: () => region.connectUrl || region.closingUrl },
+  { button: 'closing-cta-2', text: 'closing-button-2', url: () => region.closingUrl },
+];
 function applyClosingCta() {
-  const cta = all('closing-cta')[0] || groupOf(all('closing-button')[0]);
-  if (!cta) { warn('Closing button: no SDK locator closing-cta.'); return; }
-  if (region.closingUrl) applyComponentLink(cta, region.closingUrl, homeLinkNewTab());
+  CLOSING_BUTTONS.forEach(({ button, text, url }) => {
+    const el = all(button)[0]?.getElement() || buttonElement(all(text)[0]);
+    if (!el) { warn('Closing button: no SDK locator', button, 'or', text + '.'); return; }
+    applyElementLink(el, url(), homeLinkNewTab());
+  });
 }
-// The closing button and the logos open the region home in a new tab unless regions.json
-// sets "homeLink": { "newTab": false }.
+// The closing buttons and the logos open in a new tab unless regions.json sets
+// "homeLink": { "newTab": false }.
 function homeLinkNewTab() { return regionsData.homeLink?.newTab !== false; }
 
 // --- Gallagher logo (top navigation, and the footer one if it has a locator) ---------------
