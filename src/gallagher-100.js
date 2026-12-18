@@ -32,7 +32,7 @@ the Custom HTML stored in the experience.
 
 import { connect } from 'https://assets.ceros.site/js/flex-experience-sdk.js';
 
-const VERSION = '1.6.1';
+const VERSION = '1.7.0';
 
 // ==========================================================
 // 1. CONFIGURATION
@@ -46,7 +46,6 @@ const CONFIG = {
   ALLOW_QA_OVERRIDE: false,      // ?g100-region=xx (testing only)
   CONNECT_TIMEOUT: 15000,
   REVEAL_TIMEOUT: 3000,          // max time hidden while translating on load
-  LOADING_TIME: 1200,            // loading screen when switching language
   BOLD_RENDER_DELAY: 150,
   BOLD_RETRIES: 6,
   BOLD_RETRY_DELAY: 100,
@@ -1198,34 +1197,38 @@ async function setLanguage(logical, { initial = false } = {}) {
   const dictKey = contentLanguage(logical);
   if (dictKey !== 'en' && !translations[dictKey]) { warn('Language not available:', logical); return false; }
   const version = ++formattingVersion;
-  if (!initial) all('loading-screen').forEach(show);
-  const start = performance.now();
   try {
-    if (!initial) await sleep(50); // let the loading screen show
+    // Let the loading screen (shown on the click) render before translating.
+    if (!initial) await nextFrames();
     contentKeys.forEach(l => all(l).forEach(clearCustomMarks));
     if (!(initial && dictKey === 'en' && !englishVariant(logical))) applyTranslations(dictKey, logical);
     currentLanguage = logical;
     updateLanguageSelector(selectorLanguage(logical), logical);
     if (region) { updateFooterLabels(); scheduleDividerFix(); }
     const bold = applyFormatting(dictKey, logical, version);
-    if (!initial) {
-      await bold;
-      await sleep(Math.max(0, CONFIG.LOADING_TIME - (performance.now() - start)));
-    }
+    if (!initial) await bold;
     log('Language:', logical, '→ texts', dictKey);
     return true;
   } catch (error) {
     warn('Error switching language:', error);
     return false;
   } finally {
-    if (!initial) {
-      all('loading-screen').forEach(hide);
-      isChangingLanguage = false;
-    }
+    // The loading screen is not hidden here: Ceros animates it and hides it.
+    if (!initial) isChangingLanguage = false;
   }
 }
+// Two frames (at most 100 ms: frames stop in a background tab).
+function nextFrames() {
+  return Promise.race([
+    new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    sleep(100),
+  ]);
+}
 
+// Every click on a language button shows the loading screen; its animation and when it
+// disappears are set in Ceros.
 function onLanguageClick(selectorCode) {
+  all('loading-screen').forEach(show);
   if (isChangingLanguage) return;
   // If the button is the region's "general" language, use the regional variant (ES in Peru → es-pe).
   const logical = selectorLanguage(region?.defaultLanguage) === selectorCode && region ? region.defaultLanguage : selectorCode;
