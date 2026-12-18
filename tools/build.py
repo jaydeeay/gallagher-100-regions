@@ -1,13 +1,14 @@
 """
 Builds, from src/gallagher-100.js and data/:
-  1. sitecore/100 Years Full HTML v<VERSION> - <SOURCE> data.txt
+  1. sitecore/100 Years Full HTML v<VERSION>[ - GitHub data].txt
                                        -> what is sent to the web team (embed + script, ready to paste,
                                           the same on every regional page), in two versions that only
                                           differ in where the page reads regions.json and translations.json:
-                                            - GitHub data: this repo's GitHub Pages (--data-base), to test
-                                              changes to the data straight from the repo.
-                                            - ajg.com data: the files in the ajg.com media library
-                                              (PRODUCTION_DATA_BASE).
+                                            - 100 Years Full HTML v<VERSION>.txt: the files in the ajg.com
+                                              media library (PRODUCTION_DATA_BASE).
+                                            - 100 Years Full HTML v<VERSION> - GitHub data.txt: this repo's
+                                              GitHub Pages (--data-base), to test changes to the data
+                                              straight from the repo.
                                           <VERSION> is the VERSION constant of the script: raise it whenever
                                           the script changes, so each file sent to the web team has its own
                                           name. Only the current version is kept in sitecore/ (older ones
@@ -109,8 +110,8 @@ def main():
         os.makedirs(os.path.join(ROOT, "sitecore"), exist_ok=True)
         version = re.search(r"const VERSION = '([^']+)';", script).group(1)
         outputs = {
+            f"100 Years Full HTML v{version}.txt": PRODUCTION_DATA_BASE,
             f"100 Years Full HTML v{version} - GitHub data.txt": a.data_base,
-            f"100 Years Full HTML v{version} - ajg.com data.txt": PRODUCTION_DATA_BASE,
         }
         for old in glob.glob(os.path.join(ROOT, "sitecore", "100 Years Full HTML*.txt")):
             if os.path.basename(old) not in outputs:
