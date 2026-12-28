@@ -1420,6 +1420,7 @@
       "closingUrl": "https://www.ajg.com/gallagherre/",
       "connectUrl": "https://www.ajg.com/gallagherre/contact-us/",
       "footerOrder": [
+        "global-privacy-notice",
         "gallagher-securities-global-privacy-notice",
         "cookie-policy",
         "do-not-sell-or-share-my-personal-information-us-residents",
@@ -1427,6 +1428,13 @@
         "oneplace-login"
       ],
       "footer": [
+        {
+          "id": "global-privacy-notice",
+          "url": "https://www.ajg.com/gallagherre/privacy-notice/",
+          "labels": {
+            "en": "Global Privacy Notice"
+          }
+        },
         {
           "id": "gallagher-securities-global-privacy-notice",
           "url": "https://www.ajg.com/gallagherre/gallagher-securities-global-privacy-notice/",

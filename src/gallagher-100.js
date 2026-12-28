@@ -32,7 +32,7 @@ the Custom HTML stored in the experience.
 
 import { connect } from 'https://assets.ceros.site/js/flex-experience-sdk.js';
 
-const VERSION = '1.7.0';
+const VERSION = '1.7.1';
 
 // ==========================================================
 // 1. CONFIGURATION
@@ -620,15 +620,24 @@ function writeSlot(slot) {
 }
 function updateFooterLabels() { [...footerSlots, ...(footerFixed ? [footerFixed] : [])].forEach(writeSlot); }
 
+// Hide the dividers left at the end or at the start of a line when the row wraps.
+// One at the end only turns invisible: without its space the next link could move up to that
+// line and lose its divider. One at the start is removed, so the line keeps its left edge.
 function fixDividerWraps() {
-  // Hide the divider left at the end of a line when the row wraps (mobile/tablet).
   const used = [...footerSlots.filter(s => s.link), ...(footerFixed ? [footerFixed] : [])];
-  used.forEach(s => { const v = visual(s.divider); if (v) v.style.removeProperty('display'); });
+  used.forEach(s => {
+    const v = visual(s.divider);
+    if (v) { v.style.removeProperty('display'); v.style.removeProperty('visibility'); }
+  });
+  const isBelow = (rect, other) => rect.top >= other.bottom - 2;
+  // In order and measuring each time: removing a divider can move the links after it.
   for (let i = 0; i < used.length - 1; i++) {
-    const a = visual(used[i].group)?.getBoundingClientRect();
-    const b = visual(used[i + 1].group)?.getBoundingClientRect();
     const v = visual(used[i].divider);
-    if (a && b && v && b.top > a.top + 2) v.style.setProperty('display', 'none', 'important');
+    const link = visual(used[i].group)?.getBoundingClientRect();
+    const next = visual(used[i + 1].group)?.getBoundingClientRect();
+    if (!v || !link || !next || !isBelow(next, link)) continue;
+    if (isBelow(v.getBoundingClientRect(), link)) v.style.setProperty('display', 'none', 'important');
+    else v.style.setProperty('visibility', 'hidden', 'important');
   }
 }
 function scheduleDividerFix() {
@@ -709,8 +718,12 @@ function applyFooter(signal) {
     const el = s.group?.getElement();
     if (el) footerObserver.observe(el, { childList: true, subtree: true });
   });
-  const row = visual(footerSlots[0]?.group)?.parentElement;
-  if (row) { footerResize = new ResizeObserver(scheduleDividerFix); footerResize.observe(row); }
+  // The lines change with the width of the row and of each link (fonts, language). Only .cml-visual
+  // elements have a size: their Ceros parents are "display: contents" and never report a resize.
+  footerResize = new ResizeObserver(scheduleDividerFix);
+  const items = [...footerSlots.filter(s => s.link), ...(footerFixed ? [footerFixed] : [])].map(s => visual(s.group)).filter(Boolean);
+  const row = items[0]?.parentElement?.closest('.cml-visual');
+  [row, ...items].forEach(el => { if (el) footerResize.observe(el); });
   signal.addEventListener('abort', () => { footerObserver?.disconnect(); footerResize?.disconnect(); });
   scheduleDividerFix();
   log('Footer:', used, 'of', footerSlots.length, 'slots used');
